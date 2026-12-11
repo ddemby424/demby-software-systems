@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor codes · Reference · Demby Software Systems</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/pico.min.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/learn/learn.css">
+<link rel="stylesheet" href="/learn/reference/reference.css">
+</head>
+<body class="learn-body ref-body">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#070d18"/><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="6" fill="none" stroke="#e4b53c" stroke-width="1.4"/><rect x="10" y="10" width="12" height="12" rx="2" fill="#0e4636" stroke="#d5dee8" stroke-width="1.2"/><path d="M13 10V6M16 10V5M19 10V6M13 22v4M16 22v5M19 22v4M10 13H6M10 16H5M10 19H6M22 13h4M22 16h5M22 19h4" fill="none" stroke="#e4b53c" stroke-width="1.4"/><circle cx="16" cy="16" r="1.7" fill="#e4b53c"/></svg><span class="brand-name">DembySoftwareSystems</span></a>
+<nav class="learn-links" aria-label="Learn"><a href="/learn/">Course</a><a href="/learn/reference/" aria-current="page">Reference</a><a href="/learn/credits.html">Credits</a><a href="/ide.html">Aetherium</a><a href="/">Dashboard</a></nav>
+</header>
+<main id="content" class="learn-main">
+<p class="kicker">Learn · Reference</p>
+<h1>Capacitor codes</h1>
+<p class="byline">Reference handbook. Curriculum design by <strong>Darcy Demby, Core Curriculum Designer</strong>, DembySoftwareSystems. Pinouts are original drawings of public package facts. Confirm every pin on the manufacturer datasheet before you build.</p>
+<ul class="ref-nav"><li><a href="/learn/reference/">Overview</a></li><li><a href="/learn/reference/resistors.html">Resistors</a></li><li><a href="/learn/reference/capacitors.html" aria-current="page">Capacitors</a></li><li><a href="/learn/reference/formulas.html">Formulas</a></li><li><a href="/learn/reference/parts.html">Parts</a></li><li><a href="/learn/reference/workshop.html">Workshop</a></li></ul>
+<p class="lede">A three-digit ceramic code is two significant digits and a multiplier, in picofarads. 104 means 10 followed by four zeros: 100,000 pF, which is 100 nF, which is 0.1 µF. A trailing letter is the tolerance. J is ±5%, K is ±10%, M is ±20%.</p><form class="calc" id="cap-calc"><h2>Code reader</h2><label>Marking <input id="cap-code" value="104" maxlength="8" autocomplete="off" spellcheck="false"></label><p class="calc-result" id="cap-result" role="status">100 nF · 0.1 µF · 100000 pF</p><p>A multiplier digit of 8 means ×0.01, and 9 means ×0.1. Those show up on values under 10 pF.</p></form><h2>Common codes</h2><div class="table-wrap"><table><thead><tr><th>Code</th><th>Value</th></tr></thead><tbody><tr><td>100</td><td>10 pF</td></tr><tr><td>220</td><td>22 pF</td></tr><tr><td>102</td><td>1 nF</td></tr><tr><td>103</td><td>10 nF</td></tr><tr><td>104</td><td>100 nF (0.1 µF)</td></tr><tr><td>105</td><td>1 µF</td></tr><tr><td>224</td><td>220 nF</td></tr><tr><td>474</td><td>470 nF</td></tr></tbody></table></div><h2>Ceramic, electrolytic, tantalum</h2><div class="table-wrap"><table><thead><tr><th></th><th>Ceramic</th><th>Aluminum electrolytic</th><th>Tantalum</th></tr></thead><tbody><tr><td>Polarity</td><td>None. Either way.</td><td>Polarized. The stripe marks the negative lead.</td><td>Polarized. On a dipped bead the bar usually marks the positive lead. That is the opposite of the aluminum stripe.</td></tr><tr><td>Where it shines</td><td>Decoupling and timing. C0G/NP0 stays put. X7R is the everyday dielectric and loses capacitance as DC bias and heat rise.</td><td>Bulk energy on a supply. Large capacitance in a big can.</td><td>Large capacitance in a small body, with lower series resistance than a similar aluminum can.</td></tr><tr><td>What hurts it</td><td>Class II parts (X7R, Y5V) are not precision timing parts. Y5V swings wildly with temperature.</td><td>Reverse voltage, overvoltage, and old age. They dry out and can vent.</td><td>Reverse voltage, spikes, and running near the rated voltage. They fail short and can burn. A common habit is to use them at half the rated voltage or less.</td></tr><tr><td>Beginner default</td><td>0.1 µF ceramic across a chip’s supply pins.</td><td>Tens or hundreds of microfarads on a regulator output, stripe to ground.</td><td>Skip them until a datasheet asks. A ceramic plus an aluminum electrolytic covers most breadboards.</td></tr></tbody></table></div>
+</main>
+<script src="/learn/learn.js"></script>
+<script src="/learn/reference/calc.js"></script>
+<script src="/learn/reference/reference.js"></script>
+</body>
+</html>
