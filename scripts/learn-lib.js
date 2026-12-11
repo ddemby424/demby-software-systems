@@ -52,14 +52,14 @@ function shell(opts) {
 
 function creditBanner(note) {
   return '<aside class="credit-banner">' +
-    '<p class="credit-name">Darcy Demby, Core Curriculum Designer</p>' +
+    '<p class="credit-name">Darcy Demby, Course Program Designer</p>' +
     '<p class="credit-org">DembySoftwareSystems</p>' +
     (note ? '<p>' + note + '</p>' : '') +
     '</aside>';
 }
 
 function byline() {
-  return '<p class="byline">Curriculum design and adaptation by <strong>Darcy Demby, Core Curriculum Designer</strong>, DembySoftwareSystems. The source textbooks are by Tony R. Kuphaldt, not by Darcy.</p>';
+  return '<p class="byline">Course program by <strong>Darcy Demby, Course Program Designer</strong>, DembySoftwareSystems.</p>';
 }
 
 function formulas(items) {
@@ -93,7 +93,7 @@ function watch(items) {
 function attribution() {
   return '<aside class="license"><h2>Source and license</h2>' +
     '<p>Adapted from Tony R. Kuphaldt, <a href="https://www.ibiblio.org/kuphaldt/electricCircuits/">Lessons in Electric Circuits</a>, Copyright (C) 2000-2023, Tony R. Kuphaldt, and the <a href="https://www.ibiblio.org/kuphaldt/socratic/model/">Modular Electronics Learning project</a>, Copyright © 2016-2026, Tony R. Kuphaldt. Both are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Commercial reuse is allowed. Give credit, link the license, and say what changed. No warranties are given.</p>' +
-    '<p>What changed: this page is a condensed rewrite for a crash course, designed and adapted by Darcy Demby, Core Curriculum Designer, DembySoftwareSystems. The wording, worked problems, practice sets, and SVG figures are new. It is not a verbatim copy. Tony R. Kuphaldt wrote the source textbooks; Darcy did not, and Kuphaldt has not endorsed this site. CC BY 4.0 is not a share-alike license, so this page is not required to stay under CC BY. The credit above is still required. <a href="/learn/credits.html">Credits and licenses</a>.</p></aside>';
+    '<p>What changed: this page is a condensed rewrite for a crash course, designed and adapted by Darcy Demby, Course Program Designer, DembySoftwareSystems. The wording, worked problems, practice sets, and SVG figures are new. It is not a verbatim copy. Kuphaldt has not endorsed this site. CC BY 4.0 is not a share-alike license, so this page is not required to stay under CC BY. The credit above is still required. <a href="/learn/credits.html">Credits and licenses</a>.</p></aside>';
 }
 
 function lessonNav(prev, next) {
