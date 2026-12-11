@@ -20,7 +20,7 @@
             <a href="#ide" data-tab="ide-tab" onclick="launchIde(); return false;">Aetherium IDE</a>
             <a href="#games" data-tab="games-tab" onclick="switchTab('games-tab'); return false;">Games</a>
             <a href="#shop" data-tab="shop-tab" onclick="switchTab('shop-tab'); return false;">Shop</a>
-            <a href="#learn" data-tab="learn-tab" onclick="switchTab('learn-tab'); return false;">Learn</a>
+            <a href="/learn/">Learn</a>
             <a href="#news" data-tab="news-tab" onclick="switchTab('news-tab'); return false;">News</a>
         </nav>
         <span id="userStatus" class="user-chip" hidden>Guest</span>
@@ -49,10 +49,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16l-1.2 11H5.2L4 7Z"/><path d="M8 7V6a4 4 0 0 1 8 0v1"/></svg>
                 <span>Shop</span>
             </button>
-            <button type="button" data-tab="learn-tab" onclick="switchTab('learn-tab')">
+            <a href="/learn/">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6.5 12 4l8 2.5V18l-8 2.5L4 18Z"/><path d="M12 4v16.5"/></svg>
                 <span>Learn</span>
-            </button>
+            </a>
             <button type="button" data-tab="news-tab" onclick="switchTab('news-tab')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5h11v14H6a1 1 0 0 1-1-1Z"/><path d="M16 8h3v10a1 1 0 0 1-1 1h-2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
                 <span>News</span>
@@ -93,10 +93,10 @@
                         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.2 11H5.2L4 7Z"/><path d="M8 7V6a4 4 0 0 1 8 0v1"/></svg></span>
                         <div class="tool-copy"><h2>Maker Shop</h2><p>Components, modules, and tools for makers and builders.</p></div>
                     </button>
-                    <button type="button" class="tool-card" onclick="switchTab('learn-tab')">
+                    <a class="tool-card" href="/learn/">
                         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 7V4.5M12 7V4M15 7V4.5M9 17v2.5M12 17V20M15 17v2.5M7 9.5H4.5M7 12H4M7 14.5H4.5M17 9.5h2.5M17 12h3M17 14.5h2.5"/></svg></span>
-                        <div class="tool-copy"><h2>Kids STEM Corner</h2><p>Fun projects and guided learning for young makers.</p></div>
-                    </button>
+                        <div class="tool-copy"><h2>Kids STEM Corner</h2><p>A fast electronics crash course: formulas, worked problems, and practice.</p></div>
+                    </a>
                 </div>
                 <p class="site-credit">Making cool tools with AI. Darcy Demby, Chief Software Architect.</p>
             </section>
@@ -157,9 +157,10 @@
 
             <section id="learn-tab" class="view">
                 <div class="page-intro">
-                    <p class="kicker">Coming soon</p>
-                    <h1>Kids STEM Corner</h1>
-                    <p class="lede">Fun projects and guided learning for young makers. This corner is not open yet.</p>
+                    <p class="kicker">Learn</p>
+                    <h1>Electronics crash course</h1>
+                    <p class="lede">Twelve short units: the idea, the formulas, worked problems, then practice with answers you reveal.</p>
+                    <p><a class="btn-line" href="/learn/">Open the course</a></p>
                 </div>
             </section>
 
@@ -290,6 +291,10 @@
 
         function openTabFromHash() {
             const h = (location.hash || '').replace('#', '').toLowerCase();
+            if (h === 'learn') {
+                location.replace('/learn/');
+                return;
+            }
             const tabId = HASH_TAB[h];
             if (!tabId) return;
             if (tabId === 'ide-tab') launchIde();

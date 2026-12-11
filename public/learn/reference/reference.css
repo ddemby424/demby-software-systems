@@ -1,0 +1,169 @@
+/* Reference handbook. Printable tables and cards on the PCB theme. */
+
+.ref-body .learn-main { max-width: 46rem; }
+
+.ref-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid rgba(197, 208, 218, 0.35);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--dss-silver);
+  background: rgba(8, 16, 28, 0.72);
+}
+
+.ref-nav a[aria-current="page"] {
+  border-color: var(--dss-gold);
+  color: #f7f9fb;
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+a.ref-card {
+  display: block;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(8, 16, 28, 0.78);
+  border: 1px solid rgba(197, 208, 218, 0.35);
+  border-radius: 12px;
+}
+
+a.ref-card:hover { border-color: rgba(228, 181, 60, 0.7); }
+a.ref-card strong { display: block; color: #f7f9fb; margin-bottom: 4px; }
+a.ref-card span { color: var(--dss-silver-dim); font-size: 0.9rem; }
+
+.calc, .part-card, .note-card {
+  background: rgba(12, 22, 36, 0.92);
+  border: 1px solid rgba(197, 208, 218, 0.32);
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  margin: 14px 0;
+}
+
+.calc label, .band-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  color: var(--dss-silver-dim);
+  font-size: 0.88rem;
+}
+
+.band-row, .field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ref-body select, .ref-body input {
+  min-height: 44px;
+  margin: 0;
+  max-width: 100%;
+}
+
+.band-field select { min-width: 7.5rem; font-weight: 700; }
+
+.calc-result {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--dss-gold);
+  background: rgba(228, 181, 60, 0.1);
+  color: #f7f9fb;
+}
+
+.table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+
+.ref-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.ref-body th, .ref-body td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(213, 222, 232, 0.22);
+  vertical-align: top;
+}
+
+.ref-body th { color: var(--dss-gold); font-weight: 700; }
+
+.swatch {
+  display: inline-block;
+  min-width: 4.5rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.pinout { margin: 8px 0; }
+.pinout svg { width: 100%; height: auto; display: block; }
+
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.symbol-grid figure {
+  margin: 0;
+  padding: 8px;
+  background: rgba(8, 16, 28, 0.78);
+  border: 1px solid rgba(197, 208, 218, 0.28);
+  border-radius: 10px;
+}
+
+.symbol-grid svg { width: 100%; height: 72px; }
+.symbol-grid figcaption { color: var(--dss-silver-dim); font-size: 0.82rem; text-align: center; }
+
+.part-card h2 { margin-top: 0; }
+.part-card ul { margin-bottom: 8px; }
+
+@media (max-width: 700px) {
+  .ref-grid { grid-template-columns: 1fr; }
+  .ref-body .learn-main { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (min-width: 1100px) {
+  .ref-body {
+    background-image:
+      linear-gradient(90deg, #070d18 0 820px, rgba(7, 13, 24, 0.25) 1000px),
+      url("/schematic.svg");
+    background-repeat: no-repeat;
+    background-position: left top, right center;
+    background-size: auto, 520px auto;
+  }
+}
+
+@media print {
+  .ref-body, .ref-body .learn-main { background: #fff !important; color: #111 !important; max-width: none; }
+  .ref-nav, .topbar, .skip { display: none !important; }
+  .part-card, .calc, .note-card, .credit-banner, .symbol-grid figure {
+    break-inside: avoid;
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #bbb !important;
+  }
+  .ref-body h1, .ref-body h2, .ref-body h3, .ref-body a, .credit-name { color: #111 !important; }
+  .ref-body th { color: #333 !important; }
+}
