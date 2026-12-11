@@ -28,22 +28,38 @@ const UNITS = [
   '12-arduino.html'
 ];
 
-test('Darcy is credited as curriculum designer, and Kuphaldt stays the source author', () => {
+test('Darcy is credited as course program designer, and Kuphaldt stays the source author', () => {
   const index = read('public/learn/index.html');
   const credits = read('public/learn/credits.html');
   const ref = read('public/learn/reference/index.html');
-  const phrase = /Darcy Demby, Core Curriculum Designer/;
+  const phrase = /Darcy Demby, Course Program Designer/;
+  const byline = /Course program by <strong>Darcy Demby, Course Program Designer<\/strong>, DembySoftwareSystems\./;
+  const denial = /not by Darcy|Darcy did not|did not write|not the author of the source|not an extract from the Kuphaldt/i;
   assert.match(index, phrase);
   assert.match(credits, phrase);
   assert.match(ref, phrase);
+  assert.match(index, /Darcy designed this course and chose what it teaches\./);
+  assert.match(credits, /Darcy designed this course and chose what it teaches\./);
+  assert.match(ref, /Darcy designed this handbook and chose what it covers\./);
   assert.match(index, /DembySoftwareSystems/);
-  assert.match(credits, /not the author of the source textbooks/);
-  assert.match(ref, /not an extract from the Kuphaldt textbooks/);
+  assert.match(index, /Tony R\. Kuphaldt/);
+  assert.match(credits, /Copyright \(C\) 2000-2023, Tony R\. Kuphaldt/);
+  assert.doesNotMatch(index, denial);
+  assert.doesNotMatch(credits, denial);
+  assert.doesNotMatch(ref, denial);
   UNITS.forEach((file) => {
     const html = read('public/learn/' + file);
     assert.match(html, phrase, file);
-    assert.match(html, /Tony R\. Kuphaldt, not by Darcy/, file);
+    assert.match(html, byline, file);
     assert.match(html, /Copyright \(C\) 2000-2023, Tony R\. Kuphaldt/, file);
+    assert.match(html, /creativecommons\.org\/licenses\/by\/4\.0/, file);
+    assert.match(html, /What changed/, file);
+    assert.doesNotMatch(html, denial, file);
+  });
+  ['resistors.html', 'capacitors.html', 'formulas.html', 'parts.html', 'workshop.html'].forEach((file) => {
+    const html = read('public/learn/reference/' + file);
+    assert.match(html, byline, file);
+    assert.doesNotMatch(html, denial, file);
   });
 });
 
@@ -239,12 +255,12 @@ test('server serves the course index, a lesson, and credits', async () => {
     const credits = await get(port, '/learn/credits.html');
     assert.equal(credits.status, 200);
     assert.match(credits.body, /CC BY 4\.0/);
-    assert.match(credits.body, /Darcy Demby, Core Curriculum Designer/);
+    assert.match(credits.body, /Darcy Demby, Course Program Designer/);
 
     const ref = await get(port, '/learn/reference/');
     assert.equal(ref.status, 200);
     assert.match(ref.body, /Maker reference/);
-    assert.match(ref.body, /Darcy Demby, Core Curriculum Designer/);
+    assert.match(ref.body, /Darcy Demby, Course Program Designer/);
 
     const resistors = await get(port, '/learn/reference/resistors.html');
     assert.equal(resistors.status, 200);

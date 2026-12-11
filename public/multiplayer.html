@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer relay | Demby Software Systems</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/vendor/pico.min.css">
+    <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><span class="brand-name">DembySoftwareSystems</span></a>
+        <nav class="site-links" aria-label="Primary">
+            <a href="/">Dashboard</a>
+            <a href="/games/">Games</a>
+            <a href="/multiplayer.html">Relay</a>
+        </nav>
+    </header>
+    <main class="page">
+        <p class="kicker">WebSocket</p>
+        <h1>Game relay</h1>
+        <p class="lede">The server at <code>/ws</code> does not run the game. It gives each player an id, keeps them in a room, and forwards positions and shots to the other people in that room. Browsers on this site, and on localhost, may connect. Other sites may not.</p>
+        <article class="story" id="status"><p>Checking the relay…</p></article>
+    </main>
+    <script>
+        fetch('/api/ws').then(function (r) { return r.json(); }).then(function (data) {
+            var box = document.getElementById('status');
+            box.textContent = '';
+            var p = document.createElement('p');
+            p.textContent = 'Path ' + (data.path || '/ws') + '. Connected sockets: ' + data.clients + '. Rooms: ' + data.rooms + '. Message cap: ' + data.maxPayload + ' bytes. Rate cap: ' + data.maxRate + ' messages a second. Sockets per address: ' + data.maxPerIp + '.';
+            box.appendChild(p);
+        }).catch(function () {
+            document.getElementById('status').textContent = 'The status check failed.';
+        });
+    </script>
+</body>
+</html>

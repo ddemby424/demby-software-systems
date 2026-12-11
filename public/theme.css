@@ -515,6 +515,24 @@ html body .dss-ad-frame {
   border-radius: 10px;
 }
 
+html body .dss-newsletter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 8px;
+}
+html body .dss-newsletter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--dss-gold);
+  border-radius: 8px;
+  color: var(--dss-gold);
+}
+
 html body .wrap .brand,
 html body .logo { color: var(--dss-silver); letter-spacing: 0; }
 html body .top {
@@ -559,6 +577,59 @@ html body button:focus-visible {
   outline-color: var(--dss-gold);
   border-color: var(--dss-gold);
 }
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-left: auto;
+}
+.site-links a {
+  color: var(--dss-silver-dim);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-links a:hover { color: #fff; }
+
+body:has(.page) .topbar {
+  height: auto;
+  min-height: var(--dss-top);
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 28px 18px 72px;
+}
+.page h1 { margin: 0 0 10px; color: #f7f9fb; letter-spacing: -0.03em; }
+.page .lede, .page li, .page p { color: var(--dss-silver-dim); line-height: 1.5; }
+.page a { color: #f7f9fb; }
+.story, .product, .kid-card {
+  background: rgba(12, 22, 36, 0.92);
+  border: 1px solid rgba(197, 208, 218, 0.32);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.story h2, .product h2, .kid-card h2 { margin: 0 0 6px; color: #f7f9fb; font-size: 1.1rem; }
+.product img { width: 72px; height: 72px; }
+.sample-flag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--dss-gold);
+  border-radius: 999px;
+  color: var(--dss-gold);
+  font-size: 0.78rem;
+}
+.kid-page { font-size: 1.05rem; }
+.kid-page .kid-card a { display: inline-flex; min-height: 44px; align-items: center; margin-right: 12px; }
 
 @media (max-width: 1100px) {
   .card-grid { grid-template-columns: 1fr 1fr; }

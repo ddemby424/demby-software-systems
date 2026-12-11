@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Post an announcement | Demby Software Systems</title>
+  <link rel="stylesheet" href="/vendor/pico.min.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/announce.css">
+  <link rel="stylesheet" href="/admin/announce.css">
+  <script src="/announce.js" defer></script>
+  <script src="/admin/announce.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="logo">DEMBY SOFTWARE SYSTEMS</div>
+    <a href="/">Back to the site</a>
+  </header>
+  <main class="wrap">
+    <h1>Site announcement</h1>
+    <p class="lead">Post one message in the bar at the top of the site, or clear it. Visitors can dismiss the bar. It comes back when a new message is posted.</p>
+    <noscript><p class="warning">This page needs JavaScript to post an announcement.</p></noscript>
+
+    <section class="card" id="login-panel">
+      <form id="login-form">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <div class="row">
+          <button class="btn" type="submit">Unlock</button>
+        </div>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card editor" id="editor-panel" hidden>
+      <div id="preview-slot" class="preview-slot"></div>
+      <div class="editor-body">
+        <p id="storage-warning" class="warning" hidden></p>
+        <p class="meta">On the site now: <span id="current">Checking…</span></p>
+        <label for="message">Message</label>
+        <textarea id="message" maxlength="280" required></textarea>
+        <p id="count" class="count">0 / 280</p>
+        <label for="href">Link <span class="optional">(optional)</span></label>
+        <input id="href" type="url" inputmode="url" maxlength="500" placeholder="https://" autocomplete="off">
+        <label for="link-label">Link text <span class="optional">(optional)</span></label>
+        <input id="link-label" type="text" maxlength="40" placeholder="Learn more" autocomplete="off">
+        <label for="style">Style</label>
+        <select id="style">
+          <option value="info">Info</option>
+          <option value="warning">Warning</option>
+          <option value="success">Success</option>
+        </select>
+        <div class="row">
+          <button class="btn" id="post-btn" type="button">Post announcement</button>
+          <button class="btn secondary" id="clear-btn" type="button">Clear announcement</button>
+          <button class="btn secondary" id="lock-btn" type="button">Lock this page</button>
+        </div>
+        <p id="editor-status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

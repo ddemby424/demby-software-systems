@@ -24,7 +24,7 @@ function refNav(currentHref) {
 function page(opts) {
   const banner = opts.banner
     ? lib.creditBanner(opts.banner)
-    : '<p class="byline">Reference handbook. Curriculum design by <strong>Darcy Demby, Core Curriculum Designer</strong>, DembySoftwareSystems. Pinouts are original drawings of public package facts. Confirm every pin on the manufacturer datasheet before you build.</p>';
+    : '<p class="byline">Course program by <strong>Darcy Demby, Course Program Designer</strong>, DembySoftwareSystems. Pinouts are original drawings of public package facts. Confirm every pin on the manufacturer datasheet before you build.</p>';
   return lib.shell({
     title: opts.title + ' · Reference · Demby Software Systems',
     current: 'reference',
@@ -481,7 +481,7 @@ const workshopPage = page({
 const indexPage = page({
   href: '/learn/reference/',
   title: 'Maker reference',
-  banner: 'Darcy designed this handbook as part of the Learn curriculum. It is original reference writing, not an extract from the Kuphaldt textbooks. Those books are credited on the course units.',
+  banner: 'Darcy designed this handbook and chose what it covers.',
   body: '<p class="lede">A lookup bench for the crash course: color codes, the formulas, pinouts, and the numbers you otherwise hunt for in the middle of a build. The calculators run in this browser. The tables print.</p>' +
     '<ul class="ref-grid">' +
     '<li><a class="ref-card" href="/learn/reference/resistors.html"><strong>Resistors</strong><span>4, 5, and 6-band calculator, plus E12 and E24.</span></a></li>' +

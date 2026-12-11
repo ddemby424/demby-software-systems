@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Demby Software Systems</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/vendor/pico.min.css">
+    <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><span class="brand-name">DembySoftwareSystems</span></a>
+        <nav class="site-links" aria-label="Primary">
+            <a href="/">Dashboard</a>
+            <a href="/shop.html">Shop</a>
+            <a href="/learn/">Learn</a>
+            <a href="/news.html">News</a>
+            <a href="/kids.html">Kids</a>
+        </nav>
+    </header>
+    <main class="page">
+        <p class="kicker">Shop</p>
+        <h1>Maker gear</h1>
+        <p class="sample-flag">Sample data</p>
+        <p class="lede" id="disclosure">As an Amazon Associate, Demby Software Systems earns from qualifying purchases.</p>
+        <p class="lede">These rows are placeholders so the page has a shape. There are no prices. When <code>AMAZON_ASSOC_TAG</code> is set, the links pick up that tag. Until then they are ordinary Amazon searches.</p>
+        <div id="products"></div>
+    </main>
+    <script>
+        fetch('/api/shop').then(function (r) { return r.json(); }).then(function (data) {
+            var note = document.getElementById('disclosure');
+            note.textContent = data.disclosure + (data.tagConfigured ? ' Affiliate tag is on.' : ' Affiliate tag is not configured.');
+            var host = document.getElementById('products');
+            (data.products || []).forEach(function (item) {
+                var card = document.createElement('article');
+                card.className = 'product';
+                var img = document.createElement('img');
+                img.src = item.image;
+                img.alt = '';
+                var h = document.createElement('h2');
+                var a = document.createElement('a');
+                a.href = item.url;
+                a.rel = 'noopener sponsored';
+                a.target = '_blank';
+                a.textContent = item.name;
+                h.appendChild(a);
+                var p = document.createElement('p');
+                p.textContent = item.category + '. ' + item.blurb;
+                card.appendChild(img);
+                card.appendChild(h);
+                card.appendChild(p);
+                host.appendChild(card);
+            });
+        }).catch(function () {
+            document.getElementById('products').textContent = 'The shop list could not be loaded.';
+        });
+    </script>
+</body>
+</html>

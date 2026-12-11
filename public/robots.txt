@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Endpoints that are not pages
+Disallow: /compile
+Disallow: /ws
+Disallow: /admin
+
+Sitemap: https://dembysoftwaresystems.com/sitemap.xml

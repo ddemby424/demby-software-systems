@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News | Demby Software Systems</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/vendor/pico.min.css">
+    <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/"><span class="brand-name">DembySoftwareSystems</span></a>
+        <nav class="site-links" aria-label="Primary">
+            <a href="/">Dashboard</a>
+            <a href="/shop.html">Shop</a>
+            <a href="/learn/">Learn</a>
+            <a href="/news.html">News</a>
+            <a href="/kids.html">Kids</a>
+        </nav>
+    </header>
+    <main class="page">
+        <p class="kicker">News</p>
+        <h1>Maker news</h1>
+        <p class="lede">Headlines from Hackaday, Adafruit, Hacker News, Arduino, and Raspberry Pi. The server caches them for 15 minutes. Each link leaves this site.</p>
+        <div id="newsletter"></div>
+        <h2>This day in computing</h2>
+        <div id="this-day"><p>Loading…</p></div>
+        <h2>Latest</h2>
+        <div id="stories"><p>Loading…</p></div>
+    </main>
+    <script>
+        function card(title, meta, href) {
+            var article = document.createElement('article');
+            article.className = 'story';
+            var h = document.createElement('h2');
+            var a = document.createElement('a');
+            a.href = href;
+            a.rel = 'noopener';
+            a.target = '_blank';
+            a.textContent = title;
+            h.appendChild(a);
+            var p = document.createElement('p');
+            p.textContent = meta;
+            article.appendChild(h);
+            article.appendChild(p);
+            return article;
+        }
+        fetch('/api/config').then(function (r) { return r.json(); }).then(function (cfg) {
+            if (!cfg.newsletterUrl) return;
+            var box = document.getElementById('newsletter');
+            box.className = 'story';
+            var p = document.createElement('p');
+            p.textContent = 'Maker notes, occasionally.';
+            var a = document.createElement('a');
+            a.href = cfg.newsletterUrl;
+            a.textContent = 'Join the newsletter';
+            box.appendChild(p);
+            box.appendChild(a);
+        }).catch(function () {});
+        fetch('/api/news').then(function (r) { return r.json(); }).then(function (data) {
+            var day = document.getElementById('this-day');
+            day.textContent = '';
+            (data.thisDay || []).forEach(function (item) {
+                var label = (item.year ? item.year + '. ' : '') + item.text;
+                var note = data.thisDaySource === 'curated'
+                    ? 'Standing milestone. Wikipedia was unavailable, so this is not tied to today’s date.'
+                    : 'From Wikipedia. CC BY-SA 4.0.';
+                day.appendChild(card(label, note, item.href));
+            });
+            var list = document.getElementById('stories');
+            list.textContent = '';
+            if (!data.items || !data.items.length) {
+                var empty = document.createElement('p');
+                empty.textContent = 'No headlines cached yet. The feeds will fill in on the next refresh.';
+                list.appendChild(empty);
+                return;
+            }
+            data.items.forEach(function (item) {
+                list.appendChild(card(item.title, item.source + (item.published ? ' · ' + item.published : ''), item.url));
+            });
+        }).catch(function () {
+            document.getElementById('stories').textContent = 'News could not be loaded.';
+        });
+    </script>
+</body>
+</html>
