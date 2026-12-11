@@ -803,7 +803,7 @@ function indexPage(list) {
   const body =
     '<p class="kicker">Learn</p>\n' +
     '<h1>Electronics crash course</h1>\n' +
-    lib.creditBanner('Darcy designed and adapted this course. The source textbooks are by Tony R. Kuphaldt. Darcy did not write those books.') +
+    lib.creditBanner('Darcy designed this course and chose what it teaches.') +
     '\n<p class="lede">Twelve short units. Each one is the idea, the formulas, fully worked problems, then practice. Reveal the answer after you have tried it. A 9 V battery or a USB 5 V supply is the only power you need.</p>\n' +
     '<p><a class="btn-gold" href="/learn/reference/">Open the reference handbook</a></p>\n' +
     '<p class="progress-line" id="progress-count">0 of ' + list.length + ' units marked complete in this browser.</p>\n' +
@@ -823,7 +823,7 @@ function creditsPage() {
   const body =
     '<p class="kicker">Learn</p>\n' +
     '<h1>Credits and licenses</h1>\n' +
-    lib.creditBanner('Curriculum design and adaptation. Darcy is the designer of this course and the reference handbook. He is not the author of the source textbooks below.') +
+    lib.creditBanner('Darcy designed this course and chose what it teaches.') +
     '\n<p class="lede">This course is an adaptation. The electronics was learned from open textbooks that allow commercial reuse with attribution. The pages on this site are a condensed rewrite, not a mirror of those books.</p>\n' +
     '<h2>Sources</h2>\n' +
     '<ul>\n' +
@@ -831,7 +831,7 @@ function creditsPage() {
     '<li><a href="https://www.ibiblio.org/kuphaldt/socratic/model/">Modular Electronics Learning (ModEL) project</a>, Tony R. Kuphaldt. Copyright © 2016-2026, Tony R. Kuphaldt. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The project page says every file may be reused if original authorship is attributed to him.</li>\n' +
     '</ul>\n' +
     '<h2>What changed</h2>\n' +
-    '<p>Darcy Demby, Core Curriculum Designer (DembySoftwareSystems), designed the unit sequence and adapted the material into this crash course and the reference handbook. The lesson text was rewritten and shortened into twelve units. The worked problems, the practice sets, and the SVG schematics are original to this site. Nothing here is a verbatim chapter. Tony R. Kuphaldt wrote the source textbooks. Darcy did not. Kuphaldt has not reviewed these pages and has not endorsed Demby Software Systems.</p>\n' +
+    '<p>Darcy Demby, Course Program Designer (DembySoftwareSystems), designed the unit sequence and adapted the material into this crash course and the reference handbook. The lesson text was rewritten and shortened into twelve units. The worked problems, the practice sets, and the SVG schematics are original to this site. Nothing here is a verbatim chapter. Tony R. Kuphaldt wrote the source textbooks. Kuphaldt has not reviewed these pages and has not endorsed Demby Software Systems.</p>\n' +
     '<h2>Share-alike, and the licenses that were not used</h2>\n' +
     '<p>CC BY 4.0 is not a share-alike license. These lessons are not required to be relicensed under CC BY. They are required to carry the credit on each unit and on this page, and they do. No CC BY-SA text was adapted, so there is no share-alike duty to mark. NonCommercial material was not used, including MIT OpenCourseWare, because this site is allowed to show ads. All About Circuits pages were not copied. That site hosts its own edition of the books and its own terms. The sources above are the author’s copies on ibiblio.</p>\n' +
     '<p>The Lessons in Electric Circuits homepage still has a link labeled as the Creative Commons license that points at an old Design Science License file (<a href="https://www.ibiblio.org/kuphaldt/electricCircuits/Devel/dsl.html">Devel/dsl.html</a>). The appendix the homepage tells readers to consult is CC BY 4.0. This course follows that appendix.</p>\n' +
