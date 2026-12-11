@@ -434,7 +434,7 @@ test('a GitHub failure does not take down the public site', async () => {
     assert.equal(live.data.announcement, null);
     const home = await send(base + '/');
     assert.equal(home.status, 200);
-    assert.match(home.text, /DEMBY SOFTWARE SYSTEMS/);
+    assert.match(home.text, /DembySoftwareSystems/);
 
     const login = await jsonPost(base + '/api/announce/login', { password: 'test-password' });
     const save = await jsonPost(base + '/api/announce', { text: 'Hello' }, login.data.token);

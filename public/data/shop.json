@@ -1,0 +1,68 @@
+{
+  "products": [
+    {
+      "name": "Solderless breadboard",
+      "image": "/shop/part.svg",
+      "blurb": "A 400-point breadboard for the crash course. Sample listing, not a live catalog price.",
+      "category": "Bench",
+      "url": "https://www.amazon.com/s?k=solderless+breadboard",
+      "sample": true
+    },
+    {
+      "name": "Jumper wire pack",
+      "image": "/shop/part.svg",
+      "blurb": "Male-to-male jumpers for breadboard rows. Sample listing.",
+      "category": "Bench",
+      "url": "https://www.amazon.com/s?k=breadboard+jumper+wires",
+      "sample": true
+    },
+    {
+      "name": "Digital multimeter",
+      "image": "/shop/part.svg",
+      "blurb": "A meter that reads volts, milliamps, and ohms. Sample listing.",
+      "category": "Tools",
+      "url": "https://www.amazon.com/s?k=digital+multimeter",
+      "sample": true
+    },
+    {
+      "name": "Resistor assortment",
+      "image": "/shop/part.svg",
+      "blurb": "E12 values from 100 ohms through 1 megohm. Sample listing.",
+      "category": "Parts",
+      "url": "https://www.amazon.com/s?k=resistor+assortment+kit",
+      "sample": true
+    },
+    {
+      "name": "LED assortment",
+      "image": "/shop/part.svg",
+      "blurb": "5 mm red, green, and yellow LEDs for the first sketches. Sample listing.",
+      "category": "Parts",
+      "url": "https://www.amazon.com/s?k=5mm+led+assortment",
+      "sample": true
+    },
+    {
+      "name": "Arduino Uno",
+      "image": "/shop/part.svg",
+      "blurb": "A 5 V Uno-compatible board. Compile for it in Aetherium and download a .hex. Sample listing.",
+      "category": "Boards",
+      "url": "https://www.amazon.com/s?k=arduino+uno",
+      "sample": true
+    },
+    {
+      "name": "ESP32 DevKit",
+      "image": "/shop/part.svg",
+      "blurb": "A 3.3 V ESP32 board. Its pins are not 5 V tolerant. Sample listing.",
+      "category": "Boards",
+      "url": "https://www.amazon.com/s?k=esp32+devkit",
+      "sample": true
+    },
+    {
+      "name": "9 V battery clip",
+      "image": "/shop/part.svg",
+      "blurb": "A snap clip for the battery used in the course. Sample listing.",
+      "category": "Power",
+      "url": "https://www.amazon.com/s?k=9v+battery+clip",
+      "sample": true
+    }
+  ]
+}

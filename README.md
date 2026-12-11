@@ -1,56 +1,49 @@
 # demby-software-systems
 
-Demby Software Systems — Central Engine, Aetherium IDE, and Games.
+Demby Software Systems — Central Engine, Aetherium IDE, Games, and the electronics course.
 
 Live site: https://dembysoftwaresystems.com/
 
-## Site announcements
+## Go-live checklist
 
-A bar at the top of the public pages shows the current announcement. With nothing posted, the bar stays hidden. Visitors can dismiss it, and a new post shows it again.
+Set these on the Render web service, then save so Render redeploys. Nothing here needs a paid Render plan. Leave a variable unset when you do not want that feature. The site still runs.
 
-Open `/admin/announce` to write the message, preview it, and post or clear it. The page sends `noindex`. The password is the Render environment variable `ADMIN_PASSWORD`.
+The contact line in `public/privacy.html` and `public/terms.html` is still a `TODO`. There is no contact email in this repository. Replace that line with a real address before you apply to AdSense.
 
-`GET /api/announce` returns `{ "announcement": null }` or the current message as JSON, with `Cache-Control: public, max-age=15`.
-
-### Keep announcements across restarts
-
-Render's disk is wiped on restart and redeploy. The server stores the announcement as one JSON file on a separate GitHub branch (`announce-data`) through the GitHub API. Keep Render auto-deploy pointed at `main`. Posts go to `announce-data`, so the running site stays up. Leave that branch as storage: do not merge it into `main`, and do not point Render at it.
-
-When `ANNOUNCE_GITHUB_TOKEN` is missing, the server keeps the announcement in memory, writes a warning to the log, and says so on the admin page. The site, the IDE, and `/ws` keep running. A restart clears a memory-only announcement.
-
-No extra hosted account is required.
-
-### Render environment
-
-| Variable | Required | Purpose |
+| Variable | Required | What it does |
 | --- | --- | --- |
-| `ADMIN_PASSWORD` | Yes, to post | Long random password for `/admin/announce` |
-| `ANNOUNCE_GITHUB_TOKEN` | Yes, to survive restarts | Fine-grained GitHub personal access token |
-| `ANNOUNCE_GITHUB_REPO` | No | Defaults to `ddemby424/demby-software-systems` |
-| `ANNOUNCE_GITHUB_BRANCH` | No | Defaults to `announce-data` |
-| `ANNOUNCE_GITHUB_PATH` | No | Defaults to `announcement.json` |
-| `ANNOUNCE_GITHUB_BASE` | No | Branch the data branch is created from. Defaults to `main` |
+| `ADMIN_PASSWORD` | Only to post announcements | Password for `/admin/announce`. Compared in constant time. Never written to disk. |
+| `ANNOUNCE_GITHUB_TOKEN` | Only to keep announcements across restarts | Fine-grained GitHub token. Contents: Read and write, this repository only. Without it, the announcement stays in memory and a restart clears it. |
+| `ANNOUNCE_GITHUB_REPO` | No | Defaults to `ddemby424/demby-software-systems`. |
+| `ANNOUNCE_GITHUB_BRANCH` | No | Defaults to `announce-data`. That branch is storage. Do not merge it into `main`, and do not point Render at it. |
+| `ANNOUNCE_GITHUB_PATH` | No | Defaults to `announcement.json`. |
+| `ANNOUNCE_GITHUB_BASE` | No | Branch the data branch is created from. Defaults to `main`. |
+| `ADSENSE_CLIENT_ID` | No | `ca-pub-` plus 16 digits. Unset means no ad script and `/ads.txt` is 404. |
+| `ADSENSE_SLOT_CONTENT` | No | Numeric id for the horizontal unit in the hub. Ignored until the client id is valid. |
+| `ADSENSE_SLOT_FOOTER` | No | Numeric id for the footer unit. The IDE page and the kids page do not get ads. |
+| `AMAZON_ASSOC_TAG` | No | Amazon Associates tag, like `yoursite-20`. Unset means the shop still lists the sample products, without an affiliate tag on the links. |
+| `MAILERLITE_FORM_URL` | No | `https` URL of the newsletter form. Unset means the signup box is not rendered. |
+| `CLERK_PUBLISHABLE_KEY` | No | Clerk publishable key (`pk_...`). Sign-in stays hidden unless this and the secret are both set. |
+| `CLERK_SECRET_KEY` | No | Clerk secret (`sk_...`). Both keys are required before the sign-in button appears. The secret is not sent to the browser. |
+| `PORT` | No | Render sets this. Local default is 3000. |
 
-Create the token under GitHub → Settings → Developer settings → Fine-grained personal access tokens:
+Create the GitHub token under Settings → Developer settings → Fine-grained personal access tokens. Repository access: only this repo. Permission: Contents, Read and write.
 
-1. Repository access: only `demby-software-systems`.
-2. Permissions: Contents, Read and write. That covers the JSON file and creating the `announce-data` branch.
-3. Put the token in Render → the web service → Environment → `ANNOUNCE_GITHUB_TOKEN`.
-4. Add `ADMIN_PASSWORD` in the same place. Use a long random password.
-5. Save the environment so Render redeploys once and picks up the variables.
-6. Open `https://dembysoftwaresystems.com/admin/announce` and post. The first post creates `announce-data`.
+After `ADSENSE_CLIENT_ID` is set, turn on Google’s free consent message for the EEA and the UK in AdSense under Privacy & messaging.
 
-Sign-in is limited to 15 attempts per 15 minutes per address, and posts to 30. When the token expires, create a new one and update `ANNOUNCE_GITHUB_TOKEN`. Keep both values in Render only.
+`/kids.html` is marked child-directed and does not get ad code or the newsletter box.
 
-If a post says GitHub rejected the token, replace `ANNOUNCE_GITHUB_TOKEN` with a fine-grained token that has Contents read and write on this repository.
-
-### Local check
+## Local check
 
 ```bash
 npm test
+npm start
+```
+
+With no optional variables set, the home page, news, shop (sample products), kids page, course, IDE, and `/multiplayer.html` all load. `/admin/announce` will not accept a post until `ADMIN_PASSWORD` is set.
+
+```bash
 ADMIN_PASSWORD='a-local-password' npm start
 ```
 
-Open `http://localhost:3000/admin/announce`, post a message, then reload `/` and `/ide.html`. The bar should show on both. Dismiss it, post a different message, and confirm the bar comes back. Clear it and confirm the bar is gone.
-
-Without `ANNOUNCE_GITHUB_TOKEN`, this local server uses memory only. Copy `.env.example` if you want the variable names in one place. Do not commit a filled-in `.env`.
+Post from `http://localhost:3000/admin/announce`, then reload `/`. Without `ANNOUNCE_GITHUB_TOKEN` the post lives in memory only. Copy `.env.example` for the variable names. Do not commit a filled-in `.env`.

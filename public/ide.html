@@ -24,6 +24,10 @@
         body.mode-js #previewPane { display: block; }
         #previewFrame { width: 100%; height: 100%; border: none; background: #070d0b; }
         .console { height: 120px; background: #050a08; color: #c5d0da; font-family: ui-monospace, Consolas, monospace; padding: 8px; overflow-y: auto; font-size: 12px; border-top: 1px solid rgba(228, 181, 60, 0.45); flex-shrink: 0; }
+        .serial { flex-shrink: 0; background: #070d18; border-top: 1px solid rgba(228, 181, 60, 0.45); padding: 8px; }
+        .serial-bar, .serial-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .serial-out { height: 88px; overflow: auto; margin: 8px 0; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #e8eef4; white-space: pre-wrap; }
+        .serial input, .serial select { min-height: 36px; }
         #downloadBtn { display: none; }
         body.mode-js #downloadBtn { display: inline-block; }
         body.mode-js #boardSelect { display: none; }
@@ -76,6 +80,23 @@ void loop() {
     </div>
 
     <div class="console" id="terminal">Aetherium Compiler Engine Ready.<br></div>
+    <section id="serial" class="serial">
+        <div class="serial-bar">
+            <strong>Serial monitor</strong>
+            <label>Baud <select id="serialBaud">
+                <option>9600</option>
+                <option selected>115200</option>
+                <option>230400</option>
+            </select></label>
+            <button type="button" id="serialConnect">Connect</button>
+            <button type="button" id="serialClose">Disconnect</button>
+        </div>
+        <div id="serialOut" class="serial-out" aria-live="polite">Web Serial opens a USB port from this browser. It needs Chrome, Edge, or another Chromium browser on a computer.</div>
+        <form id="serialForm" class="serial-form">
+            <input id="serialLine" type="text" placeholder="Line to send" autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </section>
 
     <script type="text/plain" id="dmbtech1Starter">// DMB Tech 1 starter — DembySoftwareSystems / Aetherium
 // Press Run Preview to play this tiny map in the pane on the right (or below, on a phone).
@@ -270,10 +291,12 @@ ${escapeForScript(userCode)}
 
                 const blob = await res.blob();
                 const a = document.createElement('a');
+                const disposition = res.headers.get('Content-Disposition') || '';
+                const named = /filename="([^"]+)"/.exec(disposition);
                 a.href = window.URL.createObjectURL(blob);
-                a.download = 'firmware.bin';
+                a.download = named ? named[1] : (board === 'uno' ? 'firmware.hex' : 'firmware.bin');
                 a.click();
-                printLog("✅ Build Successful! Firmware downloading.");
+                printLog('Build succeeded. Downloading ' + a.download + '. Load it with a USB cable. This IDE does not flash over the air.');
             } catch (err) {
                 printLog(`❌ Error: ${err.message}`);
             }
@@ -285,6 +308,75 @@ ${escapeForScript(userCode)}
         });
 
         downloadBtn.addEventListener('click', downloadHtml);
+
+        (function serialMonitor() {
+            const out = document.getElementById('serialOut');
+            const connectBtn = document.getElementById('serialConnect');
+            const closeBtn = document.getElementById('serialClose');
+            const form = document.getElementById('serialForm');
+            let port = null;
+            let reader = null;
+            let writer = null;
+            let running = false;
+
+            function note(line) {
+                out.textContent += (out.textContent ? '\n' : '') + line;
+                out.scrollTop = out.scrollHeight;
+            }
+
+            if (!navigator.serial) {
+                connectBtn.disabled = true;
+                closeBtn.disabled = true;
+                form.querySelector('button').disabled = true;
+                note('This browser has no Web Serial API. Use Chrome, Edge, or Opera on a computer, then plug the board in with USB.');
+                return;
+            }
+            out.textContent = 'Choose a baud rate and connect. Grant the port when the browser asks.';
+
+            connectBtn.addEventListener('click', async function () {
+                try {
+                    port = await navigator.serial.requestPort();
+                    await port.open({ baudRate: Number(document.getElementById('serialBaud').value) });
+                    writer = port.writable.getWriter();
+                    running = true;
+                    note('Connected.');
+                    const textDecoder = new TextDecoder();
+                    reader = port.readable.getReader();
+                    (async function readLoop() {
+                        try {
+                            while (running) {
+                                const result = await reader.read();
+                                if (result.done) break;
+                                out.textContent += textDecoder.decode(result.value, { stream: true });
+                                out.scrollTop = out.scrollHeight;
+                            }
+                        } catch (err) {
+                            note('Read stopped: ' + err.message);
+                        }
+                    })();
+                } catch (err) {
+                    note(err && err.message ? err.message : 'Could not open the port.');
+                }
+            });
+
+            closeBtn.addEventListener('click', async function () {
+                running = false;
+                try { if (reader) await reader.cancel(); } catch (e) { /* ignore */ }
+                try { if (writer) writer.releaseLock(); } catch (e) { /* ignore */ }
+                try { if (port) await port.close(); } catch (e) { /* ignore */ }
+                port = null;
+                note('Disconnected.');
+            });
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                const line = document.getElementById('serialLine');
+                if (!writer) { note('Connect a port before sending.'); return; }
+                const data = new TextEncoder().encode(line.value + '\n');
+                try { await writer.write(data); line.value = ''; }
+                catch (err) { note(err.message); }
+            });
+        })();
         modeSelect.addEventListener('change', () => setMode(modeSelect.value));
         editor.on('change', scheduleSave);
         window.addEventListener('beforeunload', persistCurrent);
