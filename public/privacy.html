@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Demby Software Systems</title>
+    <meta name="description" content="Privacy policy for Demby Software Systems, including Google AdSense cookies, analytics, and how to opt out.">
+    <style>
+        body { margin: 0; background: #0a0e12; color: #d1e0ec; font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; }
+        .wrap { max-width: 740px; margin: 0 auto; padding: 22px 18px 8px; overflow-wrap: anywhere; }
+        .brand { color: #F2CC8F; font-weight: 900; letter-spacing: 1px; text-decoration: none; font-size: 1.05rem; }
+        .brand:hover { text-decoration: underline; }
+        .who { margin: 6px 0 0; color: #8CA8BF; font-size: 0.85rem; }
+        h1 { color: #F2CC8F; font-size: 1.85rem; line-height: 1.2; margin: 22px 0 8px; }
+        h2 { color: #F2CC8F; font-size: 1.15rem; margin: 1.7em 0 0.4em; }
+        p, li { font-size: 1rem; }
+        a { color: #F2CC8F; }
+        .meta { color: #8CA8BF; font-size: 0.92rem; margin-top: 0; }
+        ul { padding-left: 1.2rem; }
+        li { margin: 0.35em 0; }
+        address { font-style: normal; }
+        .contact-todo { background: #2a2116; border: 1px dashed #A67C52; color: #F2CC8F; padding: 10px 12px; border-radius: 4px; }
+        code { color: #F2CC8F; font-size: 0.92em; }
+        @media (max-width: 640px) {
+            .wrap { padding: 16px 14px 4px; }
+            h1 { font-size: 1.45rem; }
+            p, li { font-size: 0.98rem; }
+        }
+        @media print {
+            body { background: #fff; color: #111; }
+            .brand, h1, h2, a, code { color: #111; }
+            .who, .meta { color: #333; }
+            .contact-todo { border-color: #666; color: #111; background: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="/">⚙️ DEMBY SOFTWARE SYSTEMS</a>
+            <p class="who">Darcy Demby / DembySoftwareSystems</p>
+        </header>
+
+        <main>
+            <h1>Privacy Policy</h1>
+            <p class="meta">Effective date: December 11, 2026<br>Site: <a href="https://dembysoftwaresystems.com/">https://dembysoftwaresystems.com/</a></p>
+
+            <p>This policy explains what happens to information when you use the Demby Software Systems site: the Central Engine, the Aetherium IDE, the games, the chat embed, and the other public pages.</p>
+
+            <!-- dss-ad:content -->
+
+            <h2>Who we are</h2>
+            <p>The site is operated by Darcy Demby, under the name DembySoftwareSystems. In this policy, “we” means Darcy Demby / DembySoftwareSystems.</p>
+
+            <h2>Information this site handles</h2>
+            <p><strong>Developer name stored in your browser.</strong> If you choose Sign In / Register and enter a username, that name is saved in your browser’s local storage under the key <code>demby_user</code>. It stays on your device. The site does not create a server account from it, and it does not send that name to us as a login.</p>
+            <p><strong>IDE drafts.</strong> The Aetherium IDE can save your sketch or JavaScript in local storage on your device so it is still there when you come back. That code stays in your browser until you clear the site’s storage.</p>
+            <p><strong>Compiler requests.</strong> When you compile a sketch, the browser sends the source code and the board you selected to the <code>/compile</code> endpoint on this site. The server writes that code to a temporary build folder, runs the compile, returns the firmware file if the build succeeds, and then deletes the build folder. Do not submit secrets you would not want processed on the server for the length of that build.</p>
+            <p><strong>Multiplayer relay.</strong> Games that use the <code>/ws</code> WebSocket relay send room and gameplay messages, such as a display name, a position, and shots. The server forwards those messages to other players in the same room. They are held in memory for the connection. They are not stored as an account history.</p>
+            <p><strong>Global Comms.</strong> The chat tab embeds <a href="https://cbox.ws/" rel="noopener">Cbox</a>, a third-party chat service. Messages you type there are handled by Cbox under its own privacy policy. This site does not store them.</p>
+            <p><strong>Games.</strong> Some games load from GitHub Pages inside a frame. Those pages are separate sites and follow their own practices.</p>
+            <p><strong>Logs.</strong> The site is hosted on Render and served through Cloudflare. Those providers receive the usual technical data for a web request, such as IP address, user agent, and the URL requested, so they can deliver, secure, and debug the site.</p>
+
+            <h2>Cookies and advertising</h2>
+            <p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.</p>
+            <p>Google’s use of advertising cookies enables Google and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.</p>
+            <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads">Google Ads Settings</a>. You can opt out of a third-party vendor’s use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices">www.aboutads.info</a>.</p>
+            <p>Google describes these cookies in <a href="https://policies.google.com/technologies/ads">How Google uses cookies in advertising</a>.</p>
+            <p>When advertising is turned on for this site, public pages load a Google AdSense script. That script can set or read advertising cookies, and it can measure whether an ad was viewed or clicked. The Aetherium IDE editor (<a href="/ide.html">ide.html</a>) does not load that script.</p>
+            <p>Visitors in the European Economic Area and the United Kingdom should get a choice before personalized ads use cookies. That choice is Google’s consent message, which the site owner turns on for those regions in AdSense under Privacy &amp; messaging.</p>
+
+            <h2>Analytics</h2>
+            <p>This site does not currently embed a separate analytics tag such as Google Analytics.</p>
+            <p>When ads are enabled, Google’s advertising measurement (described above) can count ad views and clicks. Render and Cloudflare keep server and security logs, which can include IP address, browser type, and request time. Those logs are used to operate and protect the site. We do not use them to build an advertising profile of our own.</p>
+            <p>If a separate analytics tool is added later, this page will be updated before it is used.</p>
+
+            <h2>Choices you have</h2>
+            <ul>
+                <li>You can skip the developer name. The public pages still open.</li>
+                <li>You can clear this site’s local storage in your browser to remove the saved name and IDE drafts.</li>
+                <li>You can block third-party cookies in your browser. Ads, if any are shown, may be less relevant.</li>
+                <li>You can opt out of personalized ads at <a href="https://www.google.com/settings/ads">Google Ads Settings</a> and at <a href="https://www.aboutads.info/choices">www.aboutads.info</a>.</li>
+                <li>Where Google’s consent message is shown, you can refuse cookies that are not required to deliver the page.</li>
+            </ul>
+
+            <h2>Children</h2>
+            <p>This is a general software and games site. It is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+
+            <h2>Changes</h2>
+            <p>If this policy changes, the new version will be posted on this page with a new effective date. The rules for using the site are in the <a href="/terms.html">Terms of Use</a>.</p>
+
+            <h2>Contact</h2>
+            <address>
+                Darcy Demby<br>
+                DembySoftwareSystems<br>
+                <a href="https://dembysoftwaresystems.com/">https://dembysoftwaresystems.com/</a>
+            </address>
+            <p class="contact-todo"><strong>TODO:</strong> add a public contact email for Darcy Demby (no contact email is set in this repository).</p>
+            <p>Questions about this policy or about advertising on the site can be sent to that address once it is published.</p>
+        </main>
+    </div>
+</body>
+</html>

@@ -4,7 +4,8 @@
   "description": "Demby Software Systems Central Engine & Aetherium IDE",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node test/site-ready.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
