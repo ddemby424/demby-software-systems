@@ -610,6 +610,8 @@ body:has(.page) .topbar {
 .page h1 { margin: 0 0 10px; color: #f7f9fb; letter-spacing: -0.03em; }
 .page .lede, .page li, .page p { color: var(--dss-silver-dim); line-height: 1.5; }
 .page a { color: #f7f9fb; }
+.page a.btn-gold { color: var(--dss-ink); }
+.page a.btn-line { color: var(--dss-silver); }
 .story, .product, .kid-card {
   background: rgba(12, 22, 36, 0.92);
   border: 1px solid rgba(197, 208, 218, 0.32);
