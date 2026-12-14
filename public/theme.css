@@ -620,6 +620,9 @@ body:has(.page) .topbar {
   margin: 12px 0;
 }
 .story h2, .product h2, .kid-card h2 { margin: 0 0 6px; color: #f7f9fb; font-size: 1.1rem; }
+.page .story .take { margin: 0 0 8px; color: var(--dss-silver); }
+.page .meta { margin: 0; font-size: 0.85rem; }
+.page .meta a { color: var(--dss-gold); }
 .product img { width: 72px; height: 72px; }
 .sample-flag {
   display: inline-block;
