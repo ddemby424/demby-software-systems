@@ -26,12 +26,27 @@ The contact line in `public/privacy.html` and `public/terms.html` is still a `TO
 | `CLERK_PUBLISHABLE_KEY` | No | Clerk publishable key (`pk_...`). Sign-in stays hidden unless this and the secret are both set. |
 | `CLERK_SECRET_KEY` | No | Clerk secret (`sk_...`). Both keys are required before the sign-in button appears. The secret is not sent to the browser. |
 | `PORT` | No | Render sets this. Local default is 3000. |
+| `NEWS_REFRESH_MINUTES` | No | Minutes between headline refreshes. Default 90. Values outside 60–120 are clamped. |
+| `NEWS_ARCHIVE_FILE` | No | Path for the headline archive. Unset means the server disk is not used. Render's disk is wiped on restart unless a persistent disk is attached. |
+| `NEWS_GITHUB_BRANCH` | No | Branch for `news-archive.json`. Defaults to the announcement branch (`announce-data`). Must not be the deployed branch. |
+| `NEWS_GITHUB_PATH` | No | Defaults to `news-archive.json`. Must not be the announcement file. |
+| `SITE_ORIGIN` | No | Public origin written into feed links. Default `https://dembysoftwaresystems.com`. |
 
 Create the GitHub token under Settings → Developer settings → Fine-grained personal access tokens. Repository access: only this repo. Permission: Contents, Read and write.
 
 After `ADSENSE_CLIENT_ID` is set, turn on Google’s free consent message for the EEA and the UK in AdSense under Privacy & messaging.
 
 `/kids.html` is marked child-directed and does not get ad code or the newsletter box.
+
+## Headline feed
+
+`/feed.xml` is an RSS feed of the maker headlines. `/feed.json` is the same list as JSON Feed. Each item links to a short page on this site, at `/news/` plus an id. That page names the original source and links to it.
+
+The process refreshes the source feeds about every 90 minutes. An in-process timer runs while the server is up, and a request for the feed or the news page refreshes the list when the last refresh is older than that. A Render free instance sleeps when it is idle. The next poll from an autoposter wakes it and refreshes if the 90 minutes have passed. No Render cron job and no GitHub Action are required.
+
+Render's filesystem is ephemeral. With no extra settings, the list lives in memory and is rebuilt from the source feeds after a restart. Each story link is a hash of the original URL, so the same story keeps the same address. If `ANNOUNCE_GITHUB_TOKEN` is already set for announcements, the list is also written to `news-archive.json` on the announcement data branch. That branch is not what Render deploys. `NEWS_ARCHIVE_FILE` is the alternative when a persistent disk is mounted. A disk file wins over GitHub when both are set.
+
+Point an autoposter at `https://dembysoftwaresystems.com/feed.xml`. In dlvr.it or IFTTT, turn off posting of existing items if the current headlines should not all go out at once.
 
 ## Local check
 

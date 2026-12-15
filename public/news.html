@@ -23,7 +23,8 @@
     <main class="page">
         <p class="kicker">News</p>
         <h1>Maker news</h1>
-        <p class="lede">Headlines from Hackaday, Adafruit, Hacker News, Arduino, and Raspberry Pi. The server caches them for 15 minutes. Each link leaves this site.</p>
+        <p class="lede">Headlines from Hackaday, Adafruit, Hacker News, Arduino, and Raspberry Pi, each with a short take. Each story lives on this site and links the original source. The server refreshes them about every <span id="refresh-mins">90</span> minutes.</p>
+        <p><a href="/feed.xml">RSS feed</a> · <a href="/feed.json">JSON feed</a></p>
         <div id="newsletter"></div>
         <h2>This day in computing</h2>
         <div id="this-day"><p>Loading…</p></div>
@@ -59,7 +60,41 @@
             box.appendChild(p);
             box.appendChild(a);
         }).catch(function () {});
+        function storyCard(item) {
+            var article = document.createElement('article');
+            article.className = 'story';
+            if (item.id) article.id = 's-' + item.id;
+            var h = document.createElement('h2');
+            var a = document.createElement('a');
+            a.href = item.path || ('/news/' + item.id);
+            a.textContent = item.title;
+            h.appendChild(a);
+            article.appendChild(h);
+            if (item.take) {
+                var take = document.createElement('p');
+                take.className = 'take';
+                take.textContent = item.take;
+                article.appendChild(take);
+            }
+            var meta = document.createElement('p');
+            meta.className = 'meta';
+            if (item.url) {
+                var src = document.createElement('a');
+                src.href = item.url;
+                src.rel = 'noopener noreferrer';
+                src.target = '_blank';
+                src.textContent = item.source || 'Source';
+                meta.appendChild(src);
+            } else {
+                meta.appendChild(document.createTextNode(item.source || ''));
+            }
+            if (item.published) meta.appendChild(document.createTextNode(' · ' + item.published));
+            article.appendChild(meta);
+            return article;
+        }
         fetch('/api/news').then(function (r) { return r.json(); }).then(function (data) {
+            var mins = document.getElementById('refresh-mins');
+            if (mins && data.refreshMinutes) mins.textContent = String(data.refreshMinutes);
             var day = document.getElementById('this-day');
             day.textContent = '';
             (data.thisDay || []).forEach(function (item) {
@@ -78,7 +113,7 @@
                 return;
             }
             data.items.forEach(function (item) {
-                list.appendChild(card(item.title, item.source + (item.published ? ' · ' + item.published : ''), item.url));
+                list.appendChild(storyCard(item));
             });
         }).catch(function () {
             document.getElementById('stories').textContent = 'News could not be loaded.';

@@ -9,9 +9,10 @@ const http = require('http');
 const { attach } = require('./lib/mp-server');
 const { mountAnnounce } = require('./lib/announce');
 const { securityHeaders } = require('./lib/headers');
-const { createAdsMiddleware, newsletterUrl } = require('./lib/adsense');
+const { createAdsMiddleware, newsletterUrl, transformHtml } = require('./lib/adsense');
 const { createCompileGuard, redactOutput, clientIp } = require('./lib/compile-guard');
 const { createNews } = require('./lib/news');
+const { createNewsStoreFromEnv } = require('./lib/news-store');
 
 const publicDir = path.join(__dirname, 'public');
 const shopFile = path.join(publicDir, 'data', 'shop.json');
@@ -72,7 +73,14 @@ function createApp(options) {
   const env = options.env || process.env;
   const app = express();
   const guard = options.compileGuard || createCompileGuard(options.compile);
-  const news = options.news || createNews({ fetch: options.fetch });
+  const news = options.news || createNews({
+    fetch: options.fetch,
+    ttlMs: options.newsTtlMs,
+    store: options.newsStore,
+    origin: options.siteOrigin,
+    env: env,
+    log: options.log
+  });
 
   app.set('trust proxy', 1);
   app.locals.wss = null;
@@ -101,18 +109,70 @@ function createApp(options) {
     void previous;
   });
 
+  function sendFeed(res, body, type) {
+    res.status(200);
+    res.set('Content-Type', type);
+    res.set('Cache-Control', 'public, max-age=300');
+    res.set('X-Robots-Tag', 'noindex');
+    res.send(body);
+  }
+
+  function sendMissingStory(res) {
+    res.status(404);
+    res.set('Cache-Control', 'no-store');
+    res.set('X-Robots-Tag', 'noindex');
+    res.type('html').send(transformHtml(news.missingHtml(), '/news/missing'));
+  }
+
   app.get('/api/news', function (req, res) {
     news.load(Date.now()).then(function (cached) {
-      res.set('Cache-Control', 'public, max-age=60');
+      res.set('Cache-Control', 'public, max-age=300');
       res.json(cached.body);
     }).catch(function () {
       res.status(200).json({
         fetchedAt: new Date().toISOString(),
+        refreshMinutes: 90,
         items: [],
         thisDay: [],
         thisDaySource: 'curated',
         thisDayLicense: 'CC BY-SA 4.0'
       });
+    });
+  });
+
+  app.get('/feed.xml', function (req, res) {
+    news.load(Date.now()).then(function (cached) {
+      sendFeed(res, cached.rss, 'application/rss+xml; charset=utf-8');
+    }).catch(function () {
+      sendFeed(res, news.fallbackRss(), 'application/rss+xml; charset=utf-8');
+    });
+  });
+
+  app.get('/feed.json', function (req, res) {
+    news.load(Date.now()).then(function (cached) {
+      sendFeed(res, JSON.stringify(cached.jsonFeed), 'application/feed+json; charset=utf-8');
+    }).catch(function () {
+      sendFeed(res, JSON.stringify(news.fallbackJson()), 'application/feed+json; charset=utf-8');
+    });
+  });
+
+  app.get('/news/:id', function (req, res) {
+    const id = String(req.params.id || '');
+    if (!/^[a-f0-9]{12}$/.test(id)) {
+      sendMissingStory(res);
+      return;
+    }
+    news.load(Date.now()).then(function () {
+      const item = news.itemById(id);
+      if (!item) {
+        sendMissingStory(res);
+        return;
+      }
+      res.status(200);
+      res.set('Cache-Control', 'public, max-age=300');
+      res.type('html').send(transformHtml(news.storyHtml(item), '/news/' + item.id));
+    }).catch(function () {
+      sendMissingStory(res);
     });
   });
 
@@ -189,7 +249,11 @@ function createApp(options) {
 }
 
 function start() {
-  const app = createApp();
+  const news = createNews({
+    env: process.env,
+    store: createNewsStoreFromEnv(process.env)
+  });
+  const app = createApp({ news: news });
   const PORT = process.env.PORT || 3000;
   const server = http.createServer(app);
   const wss = attach(server, { path: '/ws' });
@@ -198,9 +262,11 @@ function start() {
   server.listen(PORT, function () {
     console.log('Demby Software Systems running on port ' + PORT);
     console.log('Multiplayer WebSocket at /ws');
+    news.start();
   });
 
   function shutdown() {
+    news.stop();
     wss.clients.forEach(function (ws) {
       try { ws.close(1012, 'server restart'); } catch (e) { /* ignore */ }
     });
