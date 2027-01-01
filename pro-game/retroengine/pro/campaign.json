@@ -1,0 +1,5422 @@
+{
+  "id": "pro",
+  "name": "PRO",
+  "version": "2.1.0",
+  "saveKey": "retroengine.pro.campaign.v2",
+  "legacySaveKeys": [
+    "retroengine.pro.campaign.v1"
+  ],
+  "_survival": "1.6.3: points / score (kills by tier, pickups, chapter clears; shown on the HUD and every chapter summary). Pro runs points only: inventory false = no Pack, Suit Rebuild or item drops; regen false = no health regeneration (set either to true to turn it back on). safeSpawn moves anyone who could see the start out of sight and gives a short get-ready window.",
+  "pack": {
+    "inventory": false,
+    "regen": false,
+    "pickupPts": 25,
+    "clearPts": 1000
+  },
+  "safeSpawn": {
+    "grace": 4
+  },
+  "_toughness": "1.6.4: Pro is harder than the editor's Normal. On top of the player's difficulty setting: enemies have 30% more HP, hit 25% harder, fire 20% more often, react 35% faster, run 10% faster, flank more, and their shots fly 15% faster. Every chapter adds a little more (chapter 7: about 1.5x HP, 1.43x damage). bossHp 1 = the Minotaur keeps exactly his own HP (his 4x is in enemyMods). The get-ready window at each chapter start is unchanged. 2.0: bossDmg 1 = the Minotaur's damage is not ramped per chapter (his own numbers are already tuned for the finale).",
+  "toughness": {
+    "hp": 1.3,
+    "dmg": 1.25,
+    "cd": 0.8,
+    "speed": 1.1,
+    "react": 0.65,
+    "flank": 0.15,
+    "projSpeed": 1.15,
+    "bossHp": 1,
+    "perChapter": {
+      "hp": 0.035,
+      "dmg": 0.03,
+      "cd": -0.02
+    },
+    "bossDmg": 1
+  },
+  "_lighting": "1.6.4: brighter, easier-to-read rooms in every chapter (multipliers on each map's own lighting, so every chapter keeps its mood): ambient sky light x1.9, floor / wall bounce +0.18, moonlight x1.4, the light around you x2 reaching 1.8x as far, room fixtures x1.35 reaching 1.35x as far, exposure x1.15, glowing panels / strips x1.4, fog 30% thinner with its colour lifted a touch (corridors no longer fade to black).",
+  "lighting": {
+    "ambient": 1.4,
+    "bounce": 0.08,
+    "sun": 1.4,
+    "body": 1.6,
+    "bodyRange": 1.8,
+    "fixtures": 1.45,
+    "fixtureRange": 1.3,
+    "exposure": 1.08,
+    "glow": 1.4,
+    "fog": 0.8,
+    "fogLift": 0.05
+  },
+  "_sizes": "1.6.2 enemy sizes. A DMB Tech 1 map unit is about 1.76 m: Pro's chapters have 1.55-1.9 unit ceilings (about 2.7-3.3 m) and the player's eye is 0.62. Model 'h' is the height in units: sentinel 1.02 (1.8 m), trooper 0.99 (1.75 m) floating 0.2 up, drone 0.42 (0.74 m), Warden 1.25 (2.2 m), Minotaur 2.8 (1.6.5, about 4.9 m: he towers over the 1.95-unit marble statues; closeR 3.3 makes him stop 3.3 away, where the 75-degree view still fits his horns, and meleeR 3.4 lets his long arms reach you). 'maxW' caps the width so nothing is wider than a corridor.",
+  "viewModel": {
+    "slot": "weapon_1",
+    "src": "assets/pro_cannon.glb",
+    "len": 0.62,
+    "off": [
+      0.02,
+      -0.02,
+      0
+    ]
+  },
+  "_cannon": "2.0 round 2: ONE arm cannon with a mode selector (DMB Tech 1 1.5.0 opts.cannon). PULSE (endless, default), ROCKETS (splash, ammo from rocket pickups), EMP (10 cells a blast: stuns machines for up to 3.6 s, barely scratches flesh), .50 CAL (fast, 1.9x against armour, overheats: 2.2 s vent). Old gun pickups in the maps become cannon ammo. emp = how much EMP affects each enemy (0.5+ also stuns); armor = enemies the .50 cal shreds.",
+  "cannon": {
+    "radial": true,
+    "start": {
+      "bullets": 150,
+      "rockets": 4,
+      "cells": 20
+    },
+    "emp": {
+      "ddrone": 1,
+      "drone": 1,
+      "turret": 1,
+      "grunt": 0.9,
+      "trooper": 0.8,
+      "sentinel": 0.6,
+      "heavy": 0.6,
+      "warden": 0.3,
+      "titan": 0.3,
+      "guard": 0.12,
+      "minotaur": 0.05
+    },
+    "armor": {
+      "sentinel": true,
+      "warden": true,
+      "heavy": true,
+      "titan": true,
+      "turret": true,
+      "trooper": false,
+      "minotaur": false,
+      "grunt": false,
+      "guard": false,
+      "ddrone": false,
+      "drone": false
+    }
+  },
+  "_tactics": "2.0 r2: smarter enemies (DMB Tech 1 1.5.0 opts.tactics). Soldiers duck into cover after firing and peek out, pair up to flank, lob a frag at a player who stays in one spot (Easy 9 s / Normal 6 s / Hard 4.5 s; then 16 / 10 / 7 s before the next), fall back once when under 30% health, and shout call-outs. Drones strafe fast. A heavy hit (28% of an enemy's health, 30+) staggers it back a step and cancels its shot. The frag lands where you stood after about 1 s and goes off 1.5 s later: 24 damage on Normal (times the chapter's damage ramp), scaled by difficulty.",
+  "tactics": {
+    "nadeDmg": 24
+  },
+  "_checkpoints": "2.0 r2: two checkpoints per chapter (at 40% and 75% of its kills) plus one when you meet a boss. Dying offers Retry from checkpoint: the fallen stay down, pickups stay taken, and you keep your keys, ammo and score, with at least 50 health. Restart chapter clears it.",
+  "checkpoints": {
+    "at": [
+      0.4,
+      0.75
+    ]
+  },
+  "intro": {
+    "kicker": "PANDEMONIUM INC. HQ — SUBLEVEL 9",
+    "title": "PRO",
+    "lines": [
+      "You are Sgt. Protagonist — Protag to the brass, Pro or Sgt Taggs to his squad. Elite weapons specialist and mechatronics engineer.",
+      "The armor you wake up in is yours. You designed it. Pandemonium Inc. stole it, and built this whole AI facility on your work.",
+      "Their New Age cult wants your brain to seed a self-growing AI soldier chip. What is left of you goes on the altar of their horned god, AntiLegend.",
+      "Not today. Break out. Take the proof. Expose them."
+    ]
+  },
+  "levels": [
+    {
+      "slug": "site12-dataworks",
+      "file": "site12-dataworks.retro",
+      "name": "1 · The Lab",
+      "brief": "THE LAB. Their servers hold Project SEED, the chip grown from your brain scans. Fight out of the lab wing. The Warden, a walking Bulletforge armory, carries the exit codes: put it down, then reach the south yard exit pad.",
+      "goal": {
+        "type": "kill",
+        "enemy": "warden",
+        "msg": "EXIT SEALED — the Warden still holds the codes"
+      },
+      "after": "Project SEED files copied. Your scans. Their signatures. The only way out is through the holding yard.",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 3,
+          "nearest": 2
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 2,
+          "nearest": 1
+        },
+        {
+          "from": "titan",
+          "to": "warden",
+          "every": 1
+        }
+      ],
+      "bossTrack": "volatile_reaction",
+      "add": [
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 23.5,
+          "y": 75.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 124.68,
+          "y": 30.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 117.5,
+          "y": 124.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 12.5,
+          "y": 3.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 91.32,
+          "y": 74.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 58.5,
+          "y": 125.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 71.5,
+          "y": 4.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 4.5,
+          "y": 124.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 36.5,
+          "y": 36.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 124.68,
+          "y": 89.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 3.32,
+          "y": 43.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 91.32,
+          "y": 37.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 91.32,
+          "y": 105.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 32.5,
+          "y": 105.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 107.5,
+          "y": 5.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 3.32,
+          "y": 96.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 116.5,
+          "y": 55.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 35.68,
+          "y": 9.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 3.32,
+          "y": 66.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 57.32,
+          "y": 69.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 83.5,
+          "y": 125.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 36.5,
+          "y": 58.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 10.5,
+          "y": 23.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate",
+          "x": 89.5,
+          "y": 16.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate",
+          "x": 25.5,
+          "y": 124.68,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 22.5,
+          "y": 65.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 4.5,
+          "y": 114.5,
+          "r": 4.712
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 113.5,
+          "y": 99.5,
+          "r": 4.712
+        }
+      ],
+      "grade": {
+        "_mood": "sterile R&D cold",
+        "tint": "#e6f0ee",
+        "lift": "#0b1a1a",
+        "sat": 0.9,
+        "con": 1.12,
+        "gain": 1.06,
+        "gam": 1.14,
+        "hi": 0.35
+      },
+      "lighting": {
+        "fogTint": "#10201f",
+        "fogTintK": 0.55
+      },
+      "_atmos": "2.1: server-room alarm (red beacon, siren, PA voice) and sweeping searchlights over the open-sky ground. See pro/atmos.js.",
+      "atmos": {
+        "alarm": true,
+        "searchlights": 4
+      }
+    },
+    {
+      "slug": "cellblock-yard",
+      "file": "cellblock-yard.retro",
+      "name": "2 · The Yard",
+      "brief": "THE YARD. Test subjects were held here before you. None walked out. Take the yard key, then the red sally-port key. The exit pad stays sealed without it.",
+      "goal": {
+        "type": "key",
+        "key": "red",
+        "msg": "EXIT SEALED — you need the red sally-port key"
+      },
+      "after": "Cell logs recovered: names, dates, and the word DONOR on every file. The yard drains feed the plant's coolant tunnels. You go under.",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 3,
+          "nearest": 1
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 2,
+          "nearest": 0
+        }
+      ],
+      "add": [
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 10.5,
+          "y": 13.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 47.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 46.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 28.5,
+          "y": 28.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 25.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 36.68,
+          "y": 14.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 25.5,
+          "y": 17.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 48.5,
+          "y": 13.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 38.32,
+          "y": 5.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 29.5,
+          "y": 11.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 20.5,
+          "y": 28.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 36.68,
+          "y": 25.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "locker",
+          "x": 20.5,
+          "y": 8.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 16.32,
+          "y": 20.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 25.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 30.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 41.5,
+          "y": 34.5,
+          "r": 4.712
+        }
+      ],
+      "grade": {
+        "_mood": "sodium-lit yard",
+        "tint": "#fff0d8",
+        "lift": "#1a1208",
+        "sat": 0.95,
+        "con": 1.12,
+        "gain": 1,
+        "gam": 1.16,
+        "hi": 0.35
+      },
+      "lighting": {
+        "fogTint": "#2a1d10",
+        "fogTintK": 0.55
+      },
+      "_atmos": "2.1: sweeping searchlights over the open-sky ground. See pro/atmos.js.",
+      "atmos": {
+        "searchlights": 3
+      }
+    },
+    {
+      "slug": "drainworks-overflow",
+      "file": "drainworks-overflow.retro",
+      "name": "3 · The Drains",
+      "brief": "THE DRAINS. Pandemonium dumps its failures down here. Something in red armor is hunting in the dark: twin-cannon troopers, built from your stolen suit. One cannon fires and the other keeps them in the air. Pull the gate keys. The outflow hatch needs the red one.",
+      "goal": {
+        "type": "key",
+        "key": "red",
+        "msg": "EXIT SEALED — the outflow hatch needs the red key"
+      },
+      "after": "You surface inside Plant 4, right under the assembly line.",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 3,
+          "nearest": 1
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 2,
+          "nearest": 0
+        }
+      ],
+      "add": [
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 50.68,
+          "y": 35.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 2.5,
+          "y": 26.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 37.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 24.32,
+          "y": 35.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 18.5,
+          "y": 8.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 47.5,
+          "y": 14.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 32.5,
+          "y": 16.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate",
+          "x": 7.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate",
+          "x": 19.5,
+          "y": 22.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "locker",
+          "x": 39.5,
+          "y": 26.68,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 43.5,
+          "y": 14.5,
+          "r": 0.0
+        }
+      ],
+      "grade": {
+        "_mood": "sick green outflow",
+        "tint": "#e8f0d0",
+        "lift": "#0d1408",
+        "sat": 0.85,
+        "con": 1.12,
+        "gain": 1,
+        "gam": 1.18,
+        "hi": 0.35
+      },
+      "lighting": {
+        "fogTint": "#121a0c",
+        "fogTintK": 0.55
+      }
+    },
+    {
+      "slug": "plant4-lockdown",
+      "file": "plant4-lockdown.retro",
+      "name": "4 · The Factory",
+      "brief": "THE FACTORY. The chip soldiers and the red troopers come off this line, built from your designs. Grab the red keycard and reach the loading-dock escape pad.",
+      "goal": {
+        "type": "key",
+        "key": "red",
+        "msg": "EXIT SEALED — you need the red keycard"
+      },
+      "after": "Assembly line wrecked. A cult gunship is fuelling on the HQ roof to carry the SEED master chip to the shrine.",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 3,
+          "nearest": 1
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 1,
+          "nearest": 1
+        },
+        {
+          "from": "titan",
+          "to": "warden",
+          "every": 1
+        }
+      ],
+      "bossTrack": "pro_bass_angel",
+      "add": [
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 32.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 5.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 49.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 5.5,
+          "y": 13.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 28.5,
+          "y": 27.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 47.5,
+          "y": 13.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 13.5,
+          "y": 26.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 18.5,
+          "y": 13.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 18.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 20.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "locker",
+          "x": 35.32,
+          "y": 16.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "locker",
+          "x": 44.5,
+          "y": 1.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 1.32,
+          "y": 27.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 33.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 45.5,
+          "y": 25.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 36.5,
+          "y": 27.32,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 8.5,
+          "y": 23.5,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 41.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 47.5,
+          "y": 28.5,
+          "r": 3.142
+        }
+      ],
+      "grade": {
+        "_mood": "furnace orange",
+        "tint": "#fff0dc",
+        "lift": "#1e0c04",
+        "sat": 1.05,
+        "con": 1.14,
+        "gain": 1,
+        "gam": 1.14,
+        "hi": 0.35
+      },
+      "lighting": {
+        "fogTint": "#2a1408",
+        "fogTintK": 0.55
+      }
+    },
+    {
+      "slug": "nightwatch-helipad",
+      "file": "nightwatch-helipad.retro",
+      "name": "5 · The Roof",
+      "brief": "THE ROOF. Climb the block to the helipad before the gunship lifts off. The sky is full of drones. The helipad gate needs the red keycard.",
+      "goal": {
+        "type": "key",
+        "key": "red",
+        "msg": "EXIT SEALED — the helipad gate needs the red keycard"
+      },
+      "after": "The gunship got away, but its flight log didn't. It isn't flying up. It's flying down, to a relay under the old catacombs.",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 2,
+          "nearest": 1
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 2,
+          "nearest": 0
+        }
+      ],
+      "add": [
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 15.68,
+          "y": 21.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 50.68,
+          "y": 34.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 41.5,
+          "y": 6.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 29.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 6.5,
+          "y": 8.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 12.5,
+          "y": 38.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 47.5,
+          "y": 20.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "barrel",
+          "x": 21.5,
+          "y": 8.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 3.5,
+          "y": 28.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 8.32,
+          "y": 21.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 10.5,
+          "y": 14.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 23.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 41.5,
+          "y": 32.5,
+          "r": 0.0
+        }
+      ],
+      "grade": {
+        "_mood": "night-blue rooftop",
+        "tint": "#dde6ff",
+        "lift": "#060a18",
+        "sat": 0.9,
+        "con": 1.1,
+        "gain": 1,
+        "gam": 1.16,
+        "hi": 0.35
+      },
+      "lighting": {
+        "fogTint": "#0b1020",
+        "fogTintK": 0.55
+      },
+      "_atmos": "2.1: sweeping searchlights over the open-sky ground. See pro/atmos.js.",
+      "atmos": {
+        "searchlights": 3
+      }
+    },
+    {
+      "slug": "catacomb-relay",
+      "file": "catacomb-relay.retro",
+      "name": "6 · Catacomb Relay",
+      "brief": "THE CATACOMB RELAY. Bone vaults and humming relay racks. This is where they beam the SEED chip to AntiLegend's altar. Destroy every twin-cannon trooper guarding the relay. When the last one drops, the signal traces back up through Pandemonium's offices — the only way to the shrine.",
+      "goal": {
+        "type": "kill",
+        "enemy": "trooper",
+        "msg": "EXIT SEALED — twin-cannon troopers still guard the relay"
+      },
+      "after": "Relay burned and the signal is dead. Its last packet traces back up to Pandemonium Inc.'s own offices, so the way to the shrine runs through the executive floors.",
+      "swap": [
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 1,
+          "nearest": 1
+        }
+      ],
+      "add": [
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 13.5,
+          "y": 28.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 55.68,
+          "y": 54.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 54.5,
+          "y": 14.32,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 20.5,
+          "y": 60.68,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 34.32,
+          "y": 38.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 57.68,
+          "y": 34.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 34.32,
+          "y": 17.5,
+          "r": 1.571
+        }
+      ],
+      "grade": {
+        "_mood": "candle-lit bone vaults",
+        "tint": "#ffe6cc",
+        "lift": "#22100a",
+        "sat": 0.86,
+        "con": 1.14,
+        "gain": 1.06,
+        "gam": 1.04,
+        "hi": 0.35,
+        "liftK": 0.05
+      },
+      "lighting": {
+        "_why": "2.0 r3: was too dark to read (76% of the frame near black). More ambient and fixture light, thinner fog and a gentler shadow curve: still candle-lit, but walls, floor and enemies read.",
+        "fogTint": "#1a0c08",
+        "fogTintK": 0.45,
+        "ambient": 2.3,
+        "bounce": 0.14,
+        "fixtures": 1.9,
+        "fixtureRange": 1.55,
+        "exposure": 1.24,
+        "fog": 0.6
+      },
+      "_atmos": "2.1: server-room alarm (red beacon, siren, PA voice) . See pro/atmos.js.",
+      "atmos": {
+        "alarm": true
+      }
+    },
+    {
+      "slug": "tower-lobby",
+      "file": "tower-lobby.retro",
+      "name": "7 · The Lobby",
+      "brief": "PANDEMONIUM INC., FRONT OFFICE. Clean tile, humming vending machines and a reception desk nobody is behind. Security guards walk their beats and Dystopia drones sweep over the cubicles. The red keycard is in the server room. Take it to the executive lift.",
+      "goal": {
+        "type": "key",
+        "key": "red",
+        "msg": "EXIT SEALED — the executive lift needs the red keycard"
+      },
+      "after": "The lift is open, but the next floor is a cubicle farm and every guard on it has heard you coming.",
+      "add": [
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 8.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 9.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 10.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 11.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 12.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 13.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 14.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 9.5,
+          "y": 3.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 11.5,
+          "y": 3.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 13.5,
+          "y": 3.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 1.5,
+          "y": 7.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 1.5,
+          "y": 9.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 4.5,
+          "y": 9.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 6.5,
+          "y": 9.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 5.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 15.5,
+          "y": 9.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 20.5,
+          "y": 8.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 26.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 27.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 30.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 31.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 30.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 34.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 35.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 38.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 39.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 38.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 42.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 43.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 42.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 46.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 47.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 46.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 50.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 51.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 50.5,
+          "y": 4.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 26.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 27.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 30.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 31.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 30.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 34.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 35.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 42.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 43.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 42.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 46.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 47.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 46.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 50.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 51.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 50.5,
+          "y": 10.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 1.5,
+          "y": 25.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 4.5,
+          "y": 36.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 7.5,
+          "y": 36.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 10.5,
+          "y": 36.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 4.5,
+          "y": 28.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 8.5,
+          "y": 28.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 12.5,
+          "y": 28.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 8.5,
+          "y": 31.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 7.5,
+          "y": 31.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 9.5,
+          "y": 31.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 22.5,
+          "y": 26.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 23.5,
+          "y": 26.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 22.5,
+          "y": 27.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 22.5,
+          "y": 33.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 23.5,
+          "y": 33.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 22.5,
+          "y": 34.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 25.5,
+          "y": 37.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 36.5,
+          "y": 37.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 39.5,
+          "y": 37.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 42.5,
+          "y": 37.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 41.5,
+          "y": 25.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 35.5,
+          "y": 24.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 52.5,
+          "y": 25.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 53.5,
+          "y": 37.5,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 14.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 32.5,
+          "y": 15.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 10.5,
+          "y": 19.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 44.5,
+          "y": 20.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 25.5,
+          "y": 31.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 38.5,
+          "y": 30.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 16.5,
+          "y": 6.5,
+          "r": 1.532
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 36.5,
+          "y": 6.5,
+          "r": -0.004
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 46.5,
+          "y": 12.5,
+          "r": -2.412
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 10.5,
+          "y": 29.5,
+          "r": 0.308
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 38.5,
+          "y": 26.5,
+          "r": -1.601
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 6.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 7.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 6.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 16.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 17.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 16.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 28.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 29.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 28.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 43.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 44.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 43.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 11.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 12.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 11.5,
+          "y": 6.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 48.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 49.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 48.5,
+          "y": 6.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 32.5,
+          "y": 6.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 33.5,
+          "y": 6.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 32.5,
+          "y": 7.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 3.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 4.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 3.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 16.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 17.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 16.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 26.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 27.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 37.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 38.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 37.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 10.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 11.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 10.5,
+          "y": 10.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 48.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 49.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 48.5,
+          "y": 10.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 31.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 32.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 31.5,
+          "y": 11.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 43.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 44.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 43.5,
+          "y": 11.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 26.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 27.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        }
+      ],
+      "lighting": {
+        "ambient": 0.58,
+        "bounce": 0.06,
+        "sun": 0.8,
+        "exposure": 0.9,
+        "fixtures": 0.85,
+        "fixtureRange": 1.0,
+        "fog": 0.9,
+        "fogLift": 0.04,
+        "_why": "1.6.6: office floors cancel most of the campaign brightness boost so carpet and dark panels read, and the rooms stay a bit grimy."
+      },
+      "grade": {
+        "_mood": "flat corporate daylight",
+        "tint": "#f2f0ea",
+        "lift": "#0c0c0c",
+        "sat": 0.9,
+        "con": 1.1,
+        "gain": 1,
+        "gam": 1.12,
+        "hi": 0.4
+      },
+      "_atmos": "2.1: server-room alarm (red beacon, siren, PA voice) . See pro/atmos.js.",
+      "atmos": {
+        "alarm": true
+      }
+    },
+    {
+      "slug": "tower-bullpen",
+      "file": "tower-bullpen.retro",
+      "name": "8 · The Bullpen",
+      "brief": "THE BULLPEN. An open-plan cubicle farm ringed by meeting rooms, one long loop of desks, benches and glass. Every guard on this floor is armed and on patrol. Clear them all and the lift unlocks.",
+      "goal": {
+        "type": "kill",
+        "enemy": "guard",
+        "msg": "EXIT SEALED — security guards are still on shift"
+      },
+      "after": "Floor cleared. Payroll, donor ledgers, a seating chart with your name on a chair. One floor left.",
+      "add": [
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 16.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 17.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 16.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 20.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 21.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 20.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 24.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 25.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 28.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 29.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 28.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 32.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 33.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 32.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 40.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 41.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 44.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 45.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 44.5,
+          "y": 13.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 20.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 21.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 20.5,
+          "y": 18.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 24.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 25.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 18.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 18.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 40.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 41.5,
+          "y": 17.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 18.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 20.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 21.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 20.5,
+          "y": 23.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 24.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 25.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 23.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 23.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 40.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 41.5,
+          "y": 22.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 23.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 16.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 17.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 16.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 20.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 21.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 20.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 24.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 25.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 40.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 41.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 44.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 45.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 44.5,
+          "y": 28.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 1.5,
+          "y": 14.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 62.5,
+          "y": 28.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 16.5,
+          "y": 1.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 24.5,
+          "y": 1.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 40.5,
+          "y": 1.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 48.5,
+          "y": 1.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 16.5,
+          "y": 42.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 24.5,
+          "y": 42.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 40.5,
+          "y": 42.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 48.5,
+          "y": 42.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 1.5,
+          "y": 10.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 1.5,
+          "y": 32.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 62.5,
+          "y": 10.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 62.5,
+          "y": 32.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 1.5,
+          "y": 13.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 62.5,
+          "y": 13.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 62.5,
+          "y": 29.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 1.5,
+          "y": 29.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 22.5,
+          "y": 4.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 26.5,
+          "y": 4.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 36.5,
+          "y": 38.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 40.5,
+          "y": 38.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 5.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 6.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 7.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 5.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 7.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 56.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 57.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 58.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 56.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 58.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 5.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 6.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 7.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 5.5,
+          "y": 38.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 7.5,
+          "y": 38.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 56.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 57.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 58.5,
+          "y": 39.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 56.5,
+          "y": 38.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 58.5,
+          "y": 38.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 3.5,
+          "y": 2.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 60.5,
+          "y": 2.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 3.5,
+          "y": 41.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 60.5,
+          "y": 41.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 8.5,
+          "y": 14.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 55.5,
+          "y": 26.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 8.5,
+          "y": 30.5,
+          "r": 3.142
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 4.5,
+          "y": 12.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 4.5,
+          "y": 30.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 31.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 40.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 59.5,
+          "y": 12.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 59.5,
+          "y": 30.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 20.5,
+          "y": 40.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 44.5,
+          "y": 41.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 8.5,
+          "y": 20.5,
+          "r": 1.645
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 28.5,
+          "y": 4.5,
+          "r": 1.816
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 34.5,
+          "y": 41.5,
+          "r": -2.256
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 56.5,
+          "y": 20.5,
+          "r": 2.436
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 22.5,
+          "y": 22.5,
+          "r": 2.062
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 40.5,
+          "y": 26.5,
+          "r": 2.035
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 47.5,
+          "y": 14.5,
+          "r": 1.289
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 18.5,
+          "y": 31.5,
+          "r": 2.902
+        },
+        {
+          "t": "enemy",
+          "s": "sentinel",
+          "x": 31.5,
+          "y": 20.5,
+          "r": 1.966
+        },
+        {
+          "t": "enemy",
+          "s": "sentinel",
+          "x": 4.5,
+          "y": 40.5,
+          "r": 2.49
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 14.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 15.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 14.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 19.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 20.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 19.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 25.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 26.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 25.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 46.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 47.5,
+          "y": 3.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 46.5,
+          "y": 4.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 36.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 37.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 6.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 41.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 42.5,
+          "y": 5.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 41.5,
+          "y": 6.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 6.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 7.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 6.5,
+          "y": 11.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 53.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 54.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 53.5,
+          "y": 11.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 26.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 27.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 34.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 35.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 42.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 43.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 42.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 22.5,
+          "y": 13.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 23.5,
+          "y": 13.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 22.5,
+          "y": 14.5,
+          "r": 3.141592653589793
+        }
+      ],
+      "lighting": {
+        "ambient": 0.58,
+        "bounce": 0.06,
+        "sun": 0.8,
+        "exposure": 0.9,
+        "fixtures": 0.85,
+        "fixtureRange": 1.0,
+        "fog": 0.9,
+        "fogLift": 0.04,
+        "_why": "1.6.6: office floors cancel most of the campaign brightness boost so carpet and dark panels read, and the rooms stay a bit grimy.",
+        "fogTint": "#12150e",
+        "fogTintK": 0.55
+      },
+      "grade": {
+        "_mood": "flickering fluorescent",
+        "tint": "#eef2e2",
+        "lift": "#0a0f08",
+        "sat": 0.82,
+        "con": 1.1,
+        "gain": 1,
+        "gam": 1.14,
+        "hi": 0.4
+      }
+    },
+    {
+      "slug": "tower-executive",
+      "file": "tower-executive.retro",
+      "name": "9 · The Executive Floor",
+      "brief": "THE EXECUTIVE FLOOR. Wood, marble and the boardroom where they voted on your brain. The red keycard is in the east offices. The Warden holds the boardroom lift, and he does not leave his post.",
+      "goal": {
+        "type": "kill",
+        "enemy": "warden",
+        "msg": "EXIT SEALED — the Warden still holds the boardroom lift"
+      },
+      "after": "The board's private lift does not go up. It drops past the catacombs, to the shrine, and to the thing they kneel to.",
+      "bossTrack": "industrial_revolution",
+      "add": [
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 4.5,
+          "y": 46.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 14.5,
+          "y": 46.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 48.5,
+          "y": 46.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 58.5,
+          "y": 46.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 1.5,
+          "y": 38.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending",
+          "x": 62.5,
+          "y": 38.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 1.5,
+          "y": 42.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "vending_food",
+          "x": 62.5,
+          "y": 42.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 22.5,
+          "y": 40.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 26.5,
+          "y": 40.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 36.5,
+          "y": 40.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 40.5,
+          "y": 40.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 41.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 38.5,
+          "y": 41.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 5.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 6.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 5.5,
+          "y": 24.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 5.5,
+          "y": 30.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 6.5,
+          "y": 30.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 5.5,
+          "y": 31.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 57.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 58.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 57.5,
+          "y": 24.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 57.5,
+          "y": 30.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 58.5,
+          "y": 30.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 57.5,
+          "y": 31.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 9.5,
+          "y": 31.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 9.5,
+          "y": 21.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 53.5,
+          "y": 31.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 53.5,
+          "y": 21.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 22.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 23.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 24.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 25.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 26.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 29.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 30.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 31.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 32.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 33.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 34.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 37.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 38.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 39.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 40.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 41.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 20.5,
+          "y": 19.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 20.5,
+          "y": 34.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 24.5,
+          "y": 19.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 24.5,
+          "y": 34.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 38.5,
+          "y": 19.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 38.5,
+          "y": 34.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 42.5,
+          "y": 19.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "bench",
+          "x": 42.5,
+          "y": 34.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 18.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 45.5,
+          "y": 27.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 22.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 23.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 24.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 25.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 26.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 27.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 28.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 29.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 34.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 35.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 36.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 37.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 38.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 39.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 40.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "counter",
+          "x": 41.5,
+          "y": 10.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 22.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 22.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 24.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 26.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 28.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 28.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 36.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 38.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 38.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 12.5,
+          "r": 3.142
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 40.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 1.5,
+          "y": 3.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 62.5,
+          "y": 3.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 1.5,
+          "y": 6.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 62.5,
+          "y": 6.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 1.5,
+          "y": 9.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 62.5,
+          "y": 9.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 1.5,
+          "y": 12.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 62.5,
+          "y": 12.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 1.5,
+          "y": 15.5,
+          "r": 1.571
+        },
+        {
+          "t": "prop",
+          "s": "cabinet",
+          "x": 62.5,
+          "y": 15.5,
+          "r": -1.571
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 4.5,
+          "y": 9.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 6.5,
+          "y": 14.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "crate_tarp",
+          "x": 58.5,
+          "y": 9.5,
+          "r": 0
+        },
+        {
+          "t": "prop",
+          "s": "footlocker",
+          "x": 59.5,
+          "y": 14.5,
+          "r": 0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 10.5,
+          "y": 41.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 52.5,
+          "y": 42.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 24.5,
+          "y": 31.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 40.5,
+          "y": 23.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 5.5,
+          "y": 21.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 58.5,
+          "y": 28.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 13.5,
+          "y": 5.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 49.5,
+          "y": 8.5,
+          "r": 1.571
+        },
+        {
+          "t": "enemy",
+          "s": "guard",
+          "x": 20.5,
+          "y": 14.5,
+          "r": 0.0
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 16.5,
+          "y": 38.5,
+          "r": -2.789
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 46.5,
+          "y": 38.5,
+          "r": -2.141
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 20.5,
+          "y": 23.5,
+          "r": 2.924
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 42.5,
+          "y": 31.5,
+          "r": -1.555
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 7.5,
+          "y": 28.5,
+          "r": -2.618
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 56.5,
+          "y": 22.5,
+          "r": -2.46
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 31.5,
+          "y": 14.5,
+          "r": 0.165
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 26.5,
+          "y": 5.5,
+          "r": -0.659
+        },
+        {
+          "t": "enemy",
+          "s": "ddrone",
+          "x": 38.5,
+          "y": 5.5,
+          "r": 1.388
+        },
+        {
+          "t": "enemy",
+          "s": "sentinel",
+          "x": 22.5,
+          "y": 25.5,
+          "r": -0.997
+        },
+        {
+          "t": "enemy",
+          "s": "sentinel",
+          "x": 41.5,
+          "y": 25.5,
+          "r": -2.099
+        },
+        {
+          "t": "enemy",
+          "s": "trooper",
+          "x": 14.5,
+          "y": 8.5,
+          "r": 1.698
+        },
+        {
+          "t": "enemy",
+          "s": "trooper",
+          "x": 50.5,
+          "y": 8.5,
+          "r": -2.204
+        },
+        {
+          "t": "enemy",
+          "s": "warden",
+          "x": 31.5,
+          "y": 6.5,
+          "r": 0.42
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 15.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 16.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 15.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 25.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 26.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 25.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 34.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 35.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 34.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 39.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 40.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 39.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 46.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 47.5,
+          "y": 4.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 46.5,
+          "y": 5.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 3.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 4.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 3.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 19.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 20.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 19.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 57.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 58.5,
+          "y": 7.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 57.5,
+          "y": 8.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 15.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 16.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 15.5,
+          "y": 9.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 41.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 42.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 41.5,
+          "y": 9.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 46.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 47.5,
+          "y": 8.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 46.5,
+          "y": 9.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 31.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 32.5,
+          "y": 9.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 31.5,
+          "y": 10.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 3.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 4.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 3.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 19.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 20.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 19.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 25.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 26.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 25.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 37.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 38.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 37.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 57.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 58.5,
+          "y": 11.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 57.5,
+          "y": 12.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 12.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 13.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 12.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 42.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 43.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 42.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 47.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 48.5,
+          "y": 12.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 47.5,
+          "y": 13.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 10.5,
+          "y": 21.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 11.5,
+          "y": 21.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 10.5,
+          "y": 22.5,
+          "r": 3.141592653589793
+        },
+        {
+          "t": "prop",
+          "s": "desk",
+          "x": 21.5,
+          "y": 21.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "terminal",
+          "x": 22.5,
+          "y": 21.5,
+          "r": 0.0
+        },
+        {
+          "t": "prop",
+          "s": "chair",
+          "x": 21.5,
+          "y": 22.5,
+          "r": 3.141592653589793
+        }
+      ],
+      "lighting": {
+        "ambient": 0.58,
+        "bounce": 0.06,
+        "sun": 0.8,
+        "exposure": 0.9,
+        "fixtures": 0.85,
+        "fixtureRange": 1.0,
+        "fog": 0.9,
+        "fogLift": 0.04,
+        "_why": "1.6.6: office floors cancel most of the campaign brightness boost so carpet and dark panels read, and the rooms stay a bit grimy."
+      },
+      "grade": {
+        "_mood": "warm executive wood",
+        "tint": "#fff0d8",
+        "lift": "#140c06",
+        "sat": 1.0,
+        "con": 1.12,
+        "gain": 1,
+        "gam": 1.14,
+        "hi": 0.4
+      }
+    },
+    {
+      "slug": "marble-shrine",
+      "lighting": {
+        "ambient": 0.3,
+        "ambientColor": "#cdb8aa",
+        "ground": 0.2,
+        "bounce": 0,
+        "sun": 2.0,
+        "sunColor": "#ffd2b4",
+        "sky": "bloodsky",
+        "exposure": 0.95,
+        "fixtures": 1.6,
+        "fog": 1.3,
+        "fogLift": 0,
+        "fogTint": "#3a1410",
+        "fogTintK": 0.9,
+        "_why": "2.0 r2: the shrine read as flat white. Its map is a white-lab preset (bright near-white sky light from every side). Now: a blood-red overcast sky, a low warm ambient with a dark floor bounce, and one strong raking key light so columns, steps and walls get real light and shadow; the marble veins stay visible under a highlight roll-off.",
+        "sunDir": [
+          0.85,
+          0.38,
+          0.45
+        ],
+        "_why21": "2.1: Darcy: the white marble got way too bright as the lights came on near you. The strongest lab-preset fixtures reached about 5x (2.2 x 1.45 x 1.6) on near-white marble, which blew out to white, worst on phones where Auto quality drops the post stack. Now fixtureMax 2.4 caps only the brightest fixtures (dimmer ones, the body light, exposure and the colour grade are unchanged from 2.0), so the hall is not darker anywhere.",
+        "fixtureMax": 2.4
+      },
+      "file": "marble-shrine.retro",
+      "_floorRetex": "2.0 r2: the shrine floor was pale white marble that washed out under any light. It now uses DMB Tech 1's darker, heavily veined shrine stone (slab joints, blood-red veins); stained marble and the dark marble trims stay.",
+      "floorRetex": {
+        "marble": "marble_shrine",
+        "marble_veined": "marble_shrine"
+      },
+      "marbleTint": {
+        "_why": "2.1: Darcy: changing the colour of the marble may fix it. The shrine marble gets this albedo multiplier on copies of the shared materials (so Catacomb Relay and other chapters do not change): marble_dark walls and trims, marble_veined columns, marble_stained hall floor (water cells too), marble_shrine floor slabs. With marbleRough 0.85 (matte copies, less pale sheen) this is the look Darcy approved on Dec 15 (t3r shots).",
+        "marble_dark": 0.34,
+        "marble_veined": 0.32,
+        "marble_stained": 0.20,
+        "marble_shrine": 0.75
+      },
+      "marbleRough": 0.85,
+      "name": "10 · The Marble Shrine",
+      "brief": "THE MARBLE SHRINE. The cult's altar. The minotaur on the throne is AntiLegend's avatar. Clear the minions and kill the beast. The exit stays sealed until it falls.",
+      "goal": {
+        "type": "boss",
+        "msg": ""
+      },
+      "after": "",
+      "swap": [
+        {
+          "from": "drone",
+          "to": "ddrone",
+          "every": 1
+        },
+        {
+          "from": "grunt",
+          "to": "trooper",
+          "every": 3,
+          "nearest": 0
+        },
+        {
+          "from": "heavy",
+          "to": "sentinel",
+          "every": 2,
+          "nearest": 0
+        }
+      ],
+      "nudge": [
+        {
+          "s": "minotaur",
+          "dx": 0,
+          "dy": -1.3,
+          "_why": "the Meshy Minotaur is 2.9 tall and stands in an A-pose, so he waits in front of the throne instead of inside it"
+        }
+      ],
+      "track": "pro_jungle_slap",
+      "grade": {
+        "_mood": "bleached marble, blood shadows",
+        "tint": "#f4e2d8",
+        "lift": "#1a0405",
+        "sat": 0.95,
+        "con": 1.16,
+        "gain": 0.9,
+        "vig": 0.62,
+        "th": 0.86,
+        "bloom": 0.3,
+        "liftK": 0.05,
+        "gam": 1.3,
+        "hi": 0.9
+      }
+    }
+  ],
+  "ending": {
+    "kicker": "LIVE · ALL CHANNELS · PIRATE SIGNAL",
+    "title": "THIS IS SGT. PROTAGONIST",
+    "lines": [
+      "Pandemonium Inc. stole my work, locked people in cages, and tried to grow a weapon out of my brain.",
+      "Project SEED. The donor logs. The relay. The shrine. Every file is attached to this broadcast. Every name. Every signature.",
+      "Their horned god bled out on his own altar. Now the world gets to see who kneeled to it.",
+      "— Sgt. Protagonist. My squad calls me Pro. Signing off."
+    ]
+  },
+  "enemies": {
+    "trooper": {
+      "name": "Twin-Cannon Trooper",
+      "hp": 80,
+      "speed": 1.5,
+      "range": 10,
+      "dmg": 8,
+      "cd": 1.4,
+      "shots": 1,
+      "h": 0.98,
+      "r": 0.3,
+      "score": 300,
+      "proj": "redring",
+      "lift": 0.2,
+      "bob": 0.05,
+      "model": {
+        "src": "pro/assets/pro_enemy.glb",
+        "h": 0.99,
+        "tint": 1,
+        "maxW": 0.9
+      }
+    },
+    "ddrone": {
+      "name": "Dystopia Drone",
+      "hp": 30,
+      "speed": 2.9,
+      "range": 9,
+      "dmg": 6,
+      "cd": 1.1,
+      "shots": 1,
+      "h": 0.4,
+      "r": 0.24,
+      "score": 120,
+      "proj": "plasma",
+      "hover": 0.72,
+      "bob": 0.14,
+      "model": {
+        "src": "pro/assets/bot_drone.glb",
+        "h": 0.42,
+        "tint": 0.85,
+        "maxW": 0.5
+      }
+    },
+    "sentinel": {
+      "name": "Ballisticus Sentinel",
+      "hp": 180,
+      "speed": 1.1,
+      "range": 11,
+      "dmg": 7,
+      "cd": 1.6,
+      "shots": 3,
+      "h": 0.98,
+      "r": 0.32,
+      "score": 400,
+      "proj": "bolt",
+      "model": {
+        "src": "pro/assets/pro_sentinel.glb",
+        "h": 1.02,
+        "tint": 0.9,
+        "maxW": 0.82
+      },
+      "gunAnim": {
+        "muzzle": [
+          0.274,
+          0.398,
+          0.193
+        ],
+        "lean": 0.14,
+        "kick": 0.26
+      }
+    },
+    "warden": {
+      "name": "The Warden",
+      "hp": 600,
+      "speed": 1.0,
+      "range": 14,
+      "dmg": 14,
+      "cd": 2.2,
+      "shots": 2,
+      "h": 1.2,
+      "r": 0.4,
+      "score": 2000,
+      "proj": "rocket",
+      "model": {
+        "src": "pro/assets/pro_sentinel.glb",
+        "h": 1.25,
+        "tint": 0.75,
+        "maxW": 0.96
+      },
+      "bossMusic": true,
+      "gunAnim": {
+        "muzzle": [
+          0.274,
+          0.398,
+          0.193
+        ],
+        "lean": 0.14,
+        "kick": 0.32,
+        "glow": 1.4
+      },
+      "_why": "2.0: Ch1 and Ch9 boss. 1.6.7 hit 27-33 per rocket, two rockets per volley (55-66 on Normal = two volleys and you are dead with no regen). Now 14 base: about 17 per rocket in Chapter 1 and 21 in Chapter 9 on Normal, a slightly slower cadence (2.2 s) and 600 HP."
+    },
+    "minotaur": {
+      "_why": "1.6.5: rigged on the Mixamo skeleton (idle / run / swipe / roar / die) and 2.8 units tall, clearly over the 1.95-unit marble statues. He wakes when you come within wakeR (14 units, about 25 m) of his throne, step onto his dais (daisR), hurt him, or clear the hall. crisp: no fog haze on him, and a warm ember rim instead of the cool one, so his dark armour reads against the white marble.",
+      "h": 2.7,
+      "r": 0.62,
+      "closeR": 3.3,
+      "meleeR": 3.4,
+      "wakeR": 14,
+      "daisR": 5,
+      "model": {
+        "src": "pro/assets/pro_minotaur.glb",
+        "h": 2.8,
+        "tint": 0.72,
+        "maxW": 2.6,
+        "crisp": true,
+        "rim": "#ff6a3a",
+        "rimK": 0.24
+      }
+    },
+    "guard": {
+      "_why": "1.6.6: a security guard on the SWAT rig with a semi-auto rifle held in both hands (Mixamo idle / run / fire / die). He walks a short beat until he sees you, then fires 3-round semi-auto bursts.",
+      "name": "Security Guard",
+      "hp": 70,
+      "speed": 1.4,
+      "range": 11,
+      "dmg": 5,
+      "cd": 1.5,
+      "shots": 1,
+      "burst": 3,
+      "burstGap": 0.15,
+      "windup": 0.5,
+      "h": 1.0,
+      "r": 0.28,
+      "score": 150,
+      "proj": "bullet",
+      "sfx": "rifle",
+      "patrol": 3,
+      "patrolSpeed": 0.5,
+      "model": {
+        "src": "pro/assets/pro_guard.glb",
+        "h": 1.02,
+        "tint": 0.95
+      },
+      "gunAnim": {
+        "muzzle": [
+          -0.534,
+          0.8025,
+          0.084
+        ],
+        "lean": 0.04,
+        "kick": 0.1,
+        "glow": 0.5,
+        "flash": 16765562,
+        "color": 16756800
+      }
+    }
+  },
+  "enemyMods": {
+    "_about": "1.6.2 powers for the stock enemies in Pro's maps (Pro's runtime only; the editor's enemies are unchanged).",
+    "minotaur": {
+      "_why": "2.0: retuned so a first-time player on Normal wins in 2-4 attempts. 3000 HP (was 3600). Damage is no longer multiplied by Pro's per-chapter ramp (toughness.bossDmg 1), so on Normal a fireball hits 14, a cleave 24, the bull charge 22, a slam ring 10 (1.6.7 on Normal: 33 / 55 / 43 / 24). Longer telegraphs (fireball 0.85 s, cleave 0.8 s, charge roar 1.1 s) with a glowing chest core and a rising warning sound. Three phases: 1 = fireballs + cleave; 2 (below 66%) adds the bull charge and slam rings; 3 (below 33%) adds the three-fireball fan and a faster cadence. Every phase change knocks him reeling for 2 s and drops a medkit near you. He reels for 1.3 s after every 12% of his HP (at most once every 5 s); while reeling his core is exposed and takes 1.5x damage.",
+      "hp": 3000,
+      "dmg": 14,
+      "melee": 24,
+      "cd": 1.5,
+      "speed": 1.35,
+      "palmSpeed": 8.5,
+      "warpCd": 7.5,
+      "windup": 0.85,
+      "meleeWindup": 0.8,
+      "charge": {
+        "windup": 1.1,
+        "dur": 1.0,
+        "speed": 3.0,
+        "dmg": 22,
+        "every": [
+          8,
+          12
+        ],
+        "range": 12,
+        "turn": 0.7
+      },
+      "slam": {
+        "radius": 4.0,
+        "speed": 3.6,
+        "dmg": 10
+      },
+      "stagger": 0.12,
+      "enrage": 0.33,
+      "staggerT": 1.3,
+      "staggerCool": 5,
+      "exposedMul": 1.5,
+      "phases": [
+        0.66,
+        0.33
+      ],
+      "phaseStagger": 2.0,
+      "phaseDrop": "medkit",
+      "phaseDropN": 1
+    },
+    "grunt": {
+      "proj": "zap"
+    },
+    "turret": {
+      "proj": "laser"
+    },
+    "heavy": {
+      "shockwave": {
+        "every": [
+          4,
+          8
+        ],
+        "radius": 3.4,
+        "speed": 3.2,
+        "dmg": 14,
+        "charge": 0.55,
+        "color": 16752704
+      }
+    },
+    "titan": {
+      "bossMusic": true,
+      "shockwave": {
+        "every": [
+          3.5,
+          6.5
+        ],
+        "radius": 4.2,
+        "speed": 3.6,
+        "dmg": 20,
+        "charge": 0.65,
+        "color": 16752704
+      }
+    }
+  },
+  "_retire": "2.1: Darcy asked for the big eyeball Heavy Walkers (robot_legs_gun.glb) to be gone. 2.0 only swapped some of them (10 were left: Lab 4, Yard 1, Drains 2, Roof 1, Shrine 2). Now every enemy listed here becomes its replacement in every chapter, single player and multiplayer, and a retired enemy that still turns up wears the replacement's model.",
+  "retire": {
+    "heavy": "sentinel"
+  },
+  "assetHooks": {
+    "_about": "Drop a file in pro/assets/, set its \"enabled\" to true, and Pro uses it on the next load (1.6.2: disabled hooks are never requested, so there are no 404s).",
+    "prop_pro_prop": {
+      "enabled": false,
+      "src": "pro/assets/pro_prop.glb",
+      "h": 1.2,
+      "tint": 1,
+      "maxW": 1.2
+    }
+  },
+  "music": {
+    "_about": "Darcy D. Demby's own three tracks (flagged rare) plus ten CC0 / CC BY gritty electronic, hip-hop and industrial tracks. 1.6.6: Pro's engine shuffles them (musicShuffle): a rare track about once every 4-5 tracks, and nothing plays twice in a row. Chapters 1-6 have no fixed track now; only the Warden fights (Chapter 1: Volatile Reaction, Chapter 4: Bass Angel) and Chapter 7 (Jungle Slap) are fixed.",
+    "tracks": [
+      {
+        "id": "seismic",
+        "file": "assets/music/seismic.mp3",
+        "title": "Seismic",
+        "artist": "Shane Ivers",
+        "genre": "Trap",
+        "license": "CC BY 4.0",
+        "url": "https://www.silvermansound.com/free-music/seismic"
+      },
+      {
+        "id": "lewis_and_dekalb",
+        "file": "assets/music/lewis_and_dekalb.mp3",
+        "title": "Lewis and Dekalb",
+        "artist": "Kevin MacLeod",
+        "genre": "Trap",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600027"
+      },
+      {
+        "id": "griphop",
+        "file": "assets/music/griphop.mp3",
+        "title": "Griphop",
+        "artist": "Kevin MacLeod",
+        "genre": "Hip-hop",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100413"
+      },
+      {
+        "id": "hitman",
+        "file": "assets/music/hitman.mp3",
+        "title": "Hitman",
+        "artist": "Kevin MacLeod",
+        "genre": "Industrial",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?Search=Hitman"
+      },
+      {
+        "id": "volatile_reaction",
+        "file": "assets/music/volatile_reaction.mp3",
+        "title": "Volatile Reaction",
+        "artist": "Kevin MacLeod",
+        "genre": "Industrial rock",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?Search=Volatile+Reaction"
+      },
+      {
+        "id": "industrial_revolution",
+        "file": "assets/music/industrial_revolution.mp3",
+        "title": "Industrial Revolution",
+        "artist": "Kevin MacLeod",
+        "genre": "Industrial",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?Search=Industrial+Revolution"
+      },
+      {
+        "id": "danger_storm",
+        "file": "assets/music/danger_storm.mp3",
+        "title": "Danger Storm",
+        "artist": "Kevin MacLeod",
+        "genre": "Action industrial",
+        "license": "CC BY 4.0",
+        "url": "https://incompetech.com/music/royalty-free/index.html?Search=Danger+Storm"
+      },
+      {
+        "id": "pro_pyro",
+        "file": "pro/assets/music/pyro.mp3",
+        "title": "Pyro",
+        "artist": "cinameng (James Gargette)",
+        "genre": "Cyberpunk electronic",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/pyro"
+      },
+      {
+        "id": "pro_endochde",
+        "file": "pro/assets/music/endochde.mp3",
+        "title": "endochde",
+        "artist": "cinameng (James Gargette)",
+        "genre": "Dark cyberpunk",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/endochde"
+      },
+      {
+        "id": "pro_corrupt_data_stream",
+        "file": "pro/assets/music/corrupt_data_stream.mp3",
+        "title": "Corrupt Data Stream",
+        "artist": "Tsorthan Grove",
+        "genre": "Dark ambient / cyberpunk",
+        "license": "CC0",
+        "url": "https://opengameart.org/content/corrupt-data-stream"
+      },
+      {
+        "id": "pro_bass_angel",
+        "file": "pro/assets/music/bass_angel.mp3",
+        "title": "Bass Angel",
+        "artist": "Darcy D. Demby",
+        "genre": "Hip-hop",
+        "license": "© Darcy D. Demby (DembySoftwareSystems)",
+        "url": "",
+        "rare": true
+      },
+      {
+        "id": "pro_old_school_flavor",
+        "file": "pro/assets/music/old_school_flavor.mp3",
+        "title": "Old School Flavor",
+        "artist": "Darcy D. Demby",
+        "genre": "Hip-hop",
+        "license": "© Darcy D. Demby (DembySoftwareSystems)",
+        "url": "",
+        "rare": true
+      },
+      {
+        "id": "pro_jungle_slap",
+        "file": "pro/assets/music/jungle_slap.mp3",
+        "title": "Jungle Slap",
+        "artist": "Darcy D. Demby",
+        "genre": "Hip-hop",
+        "license": "© Darcy D. Demby (DembySoftwareSystems)",
+        "url": "",
+        "rare": true
+      }
+    ]
+  },
+  "props": {
+    "_why": "1.6.6: set dressing for the chapters (Pro's runtime only; the editor's palette is untouched). solid = how close you can walk. Placed on flat floor beside walls, never in a doorway or corridor, so no path is blocked. rot: the Kenney furniture and the vending machines face +X in their files, so they are turned a quarter turn to face the way the placement angle points.",
+    "bench": {
+      "name": "Bench",
+      "solid": 0.4,
+      "model": {
+        "src": "pro/assets/props/prop_bench.glb",
+        "h": 0.5,
+        "maxW": 1.0,
+        "tint": 0.4
+      }
+    },
+    "counter": {
+      "name": "Counter",
+      "solid": 0.42,
+      "model": {
+        "src": "pro/assets/props/prop_counter.glb",
+        "h": 0.62,
+        "maxW": 1.1,
+        "tint": 0.3,
+        "rot": [
+          0,
+          1.5708,
+          0
+        ]
+      }
+    },
+    "cabinet": {
+      "name": "Cabinet",
+      "solid": 0.3,
+      "model": {
+        "src": "pro/assets/props/prop_cabinet.glb",
+        "h": 0.95,
+        "maxW": 0.6,
+        "tint": 0.3,
+        "rot": [
+          0,
+          1.5708,
+          0
+        ]
+      }
+    },
+    "vending": {
+      "name": "Vending Machine",
+      "solid": 0.3,
+      "model": {
+        "src": "pro/assets/props/prop_vending.glb",
+        "h": 1.0,
+        "maxW": 0.6,
+        "tint": 0.5,
+        "rot": [
+          0,
+          1.5708,
+          0
+        ]
+      }
+    },
+    "vending_food": {
+      "name": "Snack Machine",
+      "solid": 0.3,
+      "model": {
+        "src": "pro/assets/props/prop_vending_food.glb",
+        "h": 1.0,
+        "maxW": 0.6,
+        "tint": 0.5,
+        "rot": [
+          0,
+          1.5708,
+          0
+        ]
+      }
+    },
+    "chair": {
+      "name": "Chair",
+      "solid": 0.15,
+      "model": {
+        "src": "pro/assets/props/prop_chair.glb",
+        "h": 0.5,
+        "maxW": 0.4,
+        "tint": 0.9
+      }
+    },
+    "footlocker": {
+      "name": "Footlocker",
+      "solid": 0.25,
+      "model": {
+        "src": "pro/assets/props/prop_footlocker.glb",
+        "h": 0.3,
+        "maxW": 0.6,
+        "tint": 0.9
+      }
+    },
+    "crate_tarp": {
+      "name": "Tarp Crate",
+      "solid": 0.32,
+      "model": {
+        "src": "pro/assets/props/prop_crate_tarp.glb",
+        "h": 0.55,
+        "maxW": 0.7,
+        "tint": 0.9
+      }
+    }
+  },
+  "_about10": "1.6.6: ten chapters. Saves store the map slug, so an old save still opens the right chapter after the three office floors were inserted.",
+  "_post": "2.0: DMB Tech 1 1.4.0 post stack (bloom on emissives and muzzle flashes, ACES, per-chapter colour grade, vignette, light film grain, a touch of edge chromatic aberration) and wall-base AO + grime. Each chapter has its own grade (tint, shadow lift, saturation, contrast) and fog tint for a distinct mood. Off on the Low quality setting.",
+  "_look": "2.1: a sleeker, cleaner look (less grit). Film grain 0.035 -> 0.01, edge colour fringing 0.006 -> 0.0015, a lighter vignette, a soft neutral wall-base shadow instead of the brown grime band, and texture grime at half strength. Each chapter keeps its own colour grade and mood.",
+  "look": {
+    "grade": {
+      "grain": 0.01,
+      "ca": 0.0015,
+      "vig": 0.36
+    },
+    "wallAO": "soft",
+    "grime": 0.5
+  },
+  "support": {
+    "_about": "2.0: the 'Support the developer' button in the credits. Off until Darcy fills in a real https link (Ko-fi, itch.io, etc.) and sets enabled to true. See MONETIZATION.md.",
+    "enabled": false,
+    "label": "Support the developer",
+    "url": ""
+  },
+  "credits": {
+    "_about": "2.0: the in-game credits roll (music is listed automatically from music.tracks). Full licences: retroengine/CREDITS.md.",
+    "created": [
+      [
+        "Darcy D. Demby",
+        "Creator · Chief Software Architect, DembySoftwareSystems"
+      ]
+    ],
+    "engine": [
+      [
+        "DMB Tech 1",
+        "engine 1.5.2"
+      ],
+      [
+        "RetroEngine",
+        "level toolset"
+      ],
+      [
+        "Three.js",
+        "MIT"
+      ]
+    ],
+    "sections": [
+      {
+        "h": "Characters & creatures",
+        "items": [
+          [
+            "Sgt. Protagonist's suit",
+            "Darcy D. Demby (Meshy AI)"
+          ],
+          [
+            "The Minotaur",
+            "Darcy D. Demby (Meshy AI)"
+          ],
+          [
+            "Ballisticus / The Warden",
+            "Andfx · CC0"
+          ],
+          [
+            "Soldiers, guards, props",
+            "Quaternius · CC0"
+          ],
+          [
+            "Office furniture",
+            "Kenney · CC0"
+          ],
+          [
+            "Dystopia drone",
+            "Dave404 · CC BY 3.0"
+          ],
+          [
+            "Scratched steel",
+            "ambientCG · CC0"
+          ],
+          [
+            "Animation clips",
+            "Mixamo"
+          ]
+        ]
+      },
+      {
+        "h": "Type",
+        "items": [
+          [
+            "Big Shoulders Display",
+            "XOTypeCo · OFL 1.1"
+          ],
+          [
+            "IBM Plex Mono",
+            "IBM · OFL 1.1"
+          ],
+          [
+            "Black Ops One · Chakra Petch",
+            "OFL 1.1"
+          ]
+        ]
+      },
+      {
+        "h": "Voice",
+        "items": [
+          [
+            "Facility PA voice",
+            "Piper TTS · voice \"kristin\" (public-domain LibriVox data)"
+          ]
+        ]
+      }
+    ]
+  },
+  "_lighting2": "2.0 r2: no washed-out scenes. The campaign-wide brightness boost is cut back (ambient 1.9 -> 1.4, bounce .18 -> .08, fog lift .18 -> .05, exposure 1.15 -> 1.08) so fixtures throw real pools of light and corners go dark; every chapter's grade adds shadow depth (gam) and a highlight roll-off (hi)."
+}
