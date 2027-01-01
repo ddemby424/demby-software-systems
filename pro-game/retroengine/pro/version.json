@@ -1,0 +1,7 @@
+{
+  "_about": "Pro's live version check: the Download / Install App sheet fetches this file fresh (version.json?t=…, never cached) and compares it with the running build. Bump it with every release.",
+  "version": "2.1.1",
+  "engine": "1.5.2",
+  "date": "2027-01-01",
+  "notes": "Pro 2.1.1: multiplayer on Demby Software Systems with up to 8 players."
+}

@@ -1,0 +1,2 @@
+Metal032 (scratched steel) from ambientCG (https://ambientcg.com/view?id=Metal032), CC0 1.0.
+Color, roughness and metalness maps resized to 1024 / 512 JPEG for the Dystopia drones in Pro 1.6.7.

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <title>RetroEngine — 3D FPS Game Maker</title>
+  <!-- Font (optional: falls back to system fonts offline) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+  <!-- Three.js r128 is a peer dependency of DMB Tech 1, loaded as ES modules. Pin r128. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=2.1.0">
+  <link rel="stylesheet" href="mp/lobby.css?v=2.1.0">
+</head>
+<body>
+<!-- SPLASH SCREEN v2 (fixed, id "boot" so it does not clash with the loading screen): stamped "DMB TECH 1" + credits + synthesized hammer sound -->
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet"> <!-- free military stencil font (SIL Open Font License) -->
+<div id="boot">
+  <h1>RETRO<span>ENGINE</span></h1>              <!-- main title, stays the biggest thing -->
+  <div id="stamp"></div>                         <!-- empty box; the script stamps letters into it -->
+  <div id="credits">                             <!-- hidden until the stamping finishes -->
+    <p class="role">Darcy D. Demby</p>
+    <p class="title">Chief Software Architect</p>
+    <p class="co">DembySoftwareSystems</p>
+    <p class="motto">Making cool tools with AI...</p>
+  </div>
+  <small id="prompt">TAP TO BOOT</small>         <!-- first tap = permission to play sound -->
+</div>
+<style>
+  #boot { position: fixed; inset: 0; z-index: 99999; background: #000; /* full black cover above everything */
+    display: flex; flex-direction: column; align-items: center; justify-content: center; /* center the stack */
+    color: #ccc; font-family: monospace; text-align: center; transition: opacity .6s; }   /* fade-out speed */
+  #boot h1 { font-size: 10.5vw; margin: 0; letter-spacing: 4px; }   /* title scales with screen width */
+  #boot h1 span { color: #e33; }
+  #stamp { font-family: 'Black Ops One', monospace;  /* stencil "TOP SECRET" letters */
+    font-size: 7vw; color: #c22;                     /* smaller than the title but loud red */
+    letter-spacing: 6px; min-height: 9vw;            /* reserve space so nothing jumps around */
+    border: 3px solid transparent; padding: 0 12px; margin: 10px 0; }
+  #stamp.done { border-color: #c22; transform: rotate(-3deg); } /* finished = boxed and tilted like an ink stamp */
+  #stamp b { display: inline-block; animation: slam .18s ease-out; } /* each letter gets its own slam */
+  @keyframes slam {                                  /* letter drops from huge and slams down to normal size */
+    0%   { transform: scale(3); opacity: 0; }
+    80%  { transform: scale(.9); opacity: 1; }      /* tiny squash on impact */
+    100% { transform: scale(1); } }
+  #credits { opacity: 0; transition: opacity .8s; }  /* invisible until shown */
+  #credits.show { opacity: 1; }
+  #credits p { margin: 4px; }
+  .role { font-size: 5vw; color: #eee; }
+  .title { font-size: 3.5vw; color: #999; letter-spacing: 2px; }
+  .co { font-size: 4vw; color: #e33; margin-top: 14px !important; }
+  .motto { font-size: 3vw; color: #777; font-style: italic; } /* smaller print */
+  #prompt { margin-top: 30px; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  #boot.hide { opacity: 0; pointer-events: none; }
+</style>
+<script>
+(function () {
+  var s = document.getElementById('boot'), stamp = document.getElementById('stamp');
+  var credits = document.getElementById('credits'), prompt = document.getElementById('prompt');
+  var TEXT = 'DMB TECH 1';                 // the engine's name, drawn on the boot screen
+  if (location.hash === '#multiplayer') { s.remove(); return; }   // 1.6.3: Pro's title screen opened the lobby directly: skip the editor's splash
+  var stage = 0, ac;                       // stage 0 = waiting, 1 = stamping, 2 = ready to close
+
+  function hammer() {                      // builds a "THUD-clank" from scratch, like a TI-89 beep but fancier
+    var t = ac.currentTime;                // the audio clock's "now"
+    var o = ac.createOscillator(), g = ac.createGain(); // oscillator = tone maker, gain = volume knob
+    o.frequency.setValueAtTime(150, t);    // start as a low boom...
+    o.frequency.exponentialRampToValueAtTime(40, t + .15); // ...and drop in pitch = heavy impact
+    g.gain.setValueAtTime(1, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .2); // fast fade = short punchy hit
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .2); // wire to speakers, play 0.2 s
+    var buf = ac.createBuffer(1, ac.sampleRate * .05, ac.sampleRate); // 0.05 s of blank audio
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length); // fill with fading static = metal "clank"
+    var n = ac.createBufferSource(), ng = ac.createGain(); ng.gain.value = .5;
+    n.buffer = buf; n.connect(ng).connect(ac.destination); n.start(t);
+  }
+
+  function stampLetters(i) {               // stamps one letter, then calls itself for the next (a loop with pauses)
+    if (i >= TEXT.length) {                // all letters done
+      stamp.classList.add('done');         // box + tilt it like an ink stamp
+      setTimeout(function () { credits.classList.add('show'); }, 300); // fade credits in
+      prompt.textContent = 'TAP TO CONTINUE';
+      stage = 2;
+      setTimeout(close, 5000);             // auto-close 5 s later if nobody taps
+      return;
+    }
+    var b = document.createElement('b');   // new element for this letter
+    b.textContent = TEXT[i] === ' ' ? '\u00A0' : TEXT[i]; // a space would collapse, so use a non-breaking space
+    stamp.appendChild(b);                  // adding it triggers the slam animation
+    if (TEXT[i] !== ' ') hammer();         // no hammer on spaces
+    setTimeout(function () { stampLetters(i + 1); }, TEXT[i] === ' ' ? 250 : 220); // wait, then next letter
+  }
+
+  function close() {
+    if (s.classList.contains('hide')) return;
+    s.classList.add('hide');
+    setTimeout(function () { s.remove(); }, 700);
+  }
+
+  s.addEventListener('pointerdown', function () {
+    if (stage === 0) {                     // first tap: start sound + stamping
+      stage = 1; prompt.textContent = '';
+      ac = new (window.AudioContext || window.webkitAudioContext)(); // webkit name = older iPhones
+      stampLetters(0);
+    } else if (stage === 2) close();       // tap after stamping = skip to the editor
+  });
+})();
+</script>
+
+
+  <div id="splash" style="position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#07090d;color:#e8edf5;font:600 15px 'Chakra Petch',system-ui,sans-serif;transition:opacity .4s"><div style="font-size:34px;letter-spacing:3px"><span style="color:#ff8a3d">&#9670;</span> Retro<b style="color:#ff8a3d">Engine</b></div><div style="opacity:.6;font-size:12px;letter-spacing:2px">FPS GAME MAKER · LOADING…</div></div>
+  <!-- Top bar: project, level picker, undo/redo, play & export -->
+  <header id="topbar">
+    <div class="brand"><span class="logo">&#9670;</span><span class="txt">Retro<b>Engine</b></span><span class="ver">1.2.1</span></div>
+    <button class="tb chip" id="btn-project" title="Projects: save / open"></button>
+    <select id="level-select" title="Current level"></select>
+    <div class="spacer"></div>
+    <button class="tb" data-cmd="undo" title="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="tb" data-cmd="redo" title="Redo (Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
+    <button class="tb sheet-only" data-cmd="explorer" title="Show explorer"><svg class="i"><use href="#i-folder"/></svg></button>
+    <button class="tb sheet-only" data-cmd="sheet" title="Show panel"><svg class="i"><use href="#i-panel"/></svg></button>
+    <button class="tb primary" data-cmd="play" title="Playtest (P)"><svg class="i"><use href="#i-play"/></svg><span class="lbl">Play</span></button>
+    <button class="tb accent" data-cmd="export" title="Export standalone game"><svg class="i"><use href="#i-export"/></svg><span class="lbl lbl-md">Export</span></button>
+    <button class="tb" data-cmd="menu" title="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  </header>
+
+  <div id="main">
+    <!-- Left explorer (project, levels, models, scripts). A sheet on phones. -->
+    <aside id="explorer">
+      <div class="ex-head">Explorer <button class="tb sm sheet-only" data-cmd="explorer" title="Close">✕</button></div>
+      <div id="explorer-body"></div>
+    </aside>
+    <!-- Tool rail (filled by app.js) -->
+    <nav id="toolbar"></nav>
+    <!-- The 2D map -->
+    <section id="stage">
+      <canvas id="grid"></canvas>
+      <div id="sel-bar" class="float hidden"></div>
+      <div id="stamp-bar" class="float hidden"></div>
+      <div id="map-readout" class="float">Cell -</div>
+      <div id="hint" class="float"></div>
+      <div id="zoom-dock" class="float">
+        <button class="tb sm" data-cmd="zoomOut" title="Zoom out (-)"><svg class="i"><use href="#i-minus"/></svg></button>
+        <span id="zoom-lbl">100%</span>
+        <button class="tb sm" data-cmd="zoomIn" title="Zoom in (+)"><svg class="i"><use href="#i-plus"/></svg></button>
+        <button class="tb sm" data-cmd="fit" title="Fit map (0)"><svg class="i"><use href="#i-fit"/></svg></button>
+      </div>
+    </section>
+    <!-- Side panel / bottom sheet (filled by app.js) -->
+    <aside id="panel">
+      <div id="props-dock"></div>
+      <div id="tabs">
+        <button class="tab on" data-tab="build">Build</button>
+        <button class="tab" data-tab="things">Things</button>
+        <button class="tab" data-tab="templates">Rooms</button>
+        <button class="tab" data-tab="level">Level</button>
+        <button class="tab" data-tab="project">Project</button>
+      </div>
+      <div id="panel-body"></div>
+    </aside>
+  </div>
+  <footer id="status"><span id="st-cell">Cell -</span><span id="st-tool"></span><span id="st-count"></span><span class="spacer"></span><span id="st-save"></span></footer>
+
+  <div id="play-host"></div>
+  <div id="mp-lobby-host"></div>
+  <div id="toast-root"></div>
+  <input type="file" id="file-json" accept=".json,application/json" hidden>
+  <input type="file" id="file-retro" accept=".retro,.json,application/json,application/octet-stream,text/plain" hidden>
+  <input type="file" id="file-glb" accept=".glb,.gltf,model/gltf-binary" hidden>
+
+  <!-- Icon set (SVG symbols, used with <use href="#i-name">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6l2 2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-select" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m5 3 14 8-6 1.5L10 19z"/></symbol>
+      <symbol id="i-pan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></symbol>
+      <symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></symbol>
+      <symbol id="i-floor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 17 8 7h8l6 10z"/><path d="M12 7v10M5 12h14"/></symbol>
+      <symbol id="i-ceil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 7l6 10h8l6-10z"/><path d="M12 17v4M9 21h6"/></symbol>
+      <symbol id="i-height" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+      <symbol id="i-erase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m7 21-4-4L14 6l6 6-9 9zM21 21H7M10 10l6 6"/></symbol>
+      <symbol id="i-rect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8" stroke-dasharray="2 2"/></symbol>
+      <symbol id="i-fill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m19 11-8-8-8.5 8.5a2 2 0 0 0 0 2.8L7.7 19.5a2 2 0 0 0 2.8 0z"/><path d="M5 2l5 5M2 13h15M22 17c0 1.7-1.3 3-3 3s-3-1.3-3-3c0-2 3-5 3-5s3 3 3 5z"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-thing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></symbol>
+      <symbol id="i-spawn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 4 21l8-4 8 4z"/></symbol>
+      <symbol id="i-pick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 22 2-1 9-9M15 5l4 4M14 6l-1.5-1.5a2.1 2.1 0 0 1 3-3L17 3l1-1a2.1 2.1 0 0 1 3 3l-1 1 1.5 1.5a2.1 2.1 0 0 1-3 3L17 9"/></symbol>
+      <symbol id="i-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v6M14 17h6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- All editor + game code -->
+  <script type="module" src="app.js?v=2.1.0"></script>
+</body>
+</html>

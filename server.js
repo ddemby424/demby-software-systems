@@ -244,6 +244,23 @@ function createApp(options) {
     });
   });
 
+  // Serve RetroEngine Pro with its original folder layout so relative engine and asset paths still work.
+  const proGameDir = options.proGameDir || path.join(__dirname, 'pro-game');
+  app.get(['/pro', '/pro/'], function (req, res) {
+    const q = req.originalUrl.indexOf('?');
+    res.redirect(302, '/pro/retroengine/pro/' + (q >= 0 ? req.originalUrl.slice(q) : ''));
+  });
+  ['retroengine', 'fonts', 'audio', 'models'].forEach(function (dir) {
+    app.use('/pro/' + dir, function (req, res, next) {
+      res.set('X-Robots-Tag', 'noindex');
+      res.set('Cache-Control', 'no-cache');
+      // Three.js loads embedded model textures through blob: and data: URLs.
+      const csp = res.getHeader('Content-Security-Policy');
+      if (typeof csp === 'string') res.set('Content-Security-Policy', csp.replace("connect-src 'self'", "connect-src 'self' blob: data:"));
+      next();
+    }, express.static(path.join(proGameDir, dir), { index: 'index.html' }));
+  });
+
   app.use(express.static(publicDir));
   return app;
 }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<meta name="robots" content="noindex">                      <!-- keep it out of search engines -->
+<title>Pro</title>
+<!-- Home-screen install: "Add to Home screen" on the Fold opens it full screen as "Pro". -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pro">
+<meta name="application-name" content="Pro">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<!-- Fonts (SIL Open Font License): Chakra Petch for text, Black Ops One for the big stencil title. -->
+<!-- 2.0: every font is self-hosted (SIL OFL): Big Shoulders Display + IBM Plex Mono in front.css; the 1.6.x faces from ../../fonts. -->
+<style>@font-face{font-family:'Black Ops One';src:url(../../fonts/BlackOpsOne-400.woff2) format('woff2');font-display:swap}@font-face{font-family:'Chakra Petch';src:url(../../fonts/ChakraPetch-600.woff2) format('woff2');font-weight:500 700;font-display:swap}</style>
+<!-- Three.js r128 is DMB Tech 1's peer dependency (same pin as the editor). -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/" } }
+</script>
+<link rel="stylesheet" href="pro.css?v=2.1.1">
+<link rel="stylesheet" href="lobby.css?v=2.1.1">
+<link rel="stylesheet" href="front.css?v=2.1.1">
+</head>
+<body class="pro2">
+<!-- SPLASH: plain HTML + CSS so it shows instantly, before any game code loads. pro.js fills the bar. -->
+<!-- 1.6.3: always-visible Download / Install App chip (works before the game code even loads its menu) -->
+<button id="sp-install" type="button" aria-label="Download / Install App"><i>⬇</i>Install App</button>
+<div id="splash">
+  <div class="scan"></div>                                <!-- same CRT scanlines as the story cards -->
+  <div id="sp-stage">                                     <!-- Sgt. Protagonist: still image first, then the live 3D model -->
+    <img id="sp-art" src="assets/pro_splash.webp" alt="Sgt. Protagonist in his armored suit"> <!-- shows instantly -->
+    <canvas id="sp-3d"></canvas>                          <!-- spinning slim suit + ion charge, fades in when loaded -->
+  </div>
+  <div id="sp-text">
+    <div id="sp-kicker">PANDEMONIUM INC. HQ · SUBLEVEL 9</div>
+    <h1 id="sp-title"><span class="sr">PRO</span><canvas id="sp-spray"></canvas></h1> <!-- title is spray-painted onto this canvas -->
+    <div id="sp-sub">Sgt. Protagonist is getting out.</div>
+    <div id="sp-bar"><i id="sp-fill"></i></div>           <!-- loading bar; width set by pro.js -->
+    <div id="sp-status">BOOTING…</div>                    <!-- what is loading right now -->
+    <div id="sp-badge"><small>BUILT WITH</small><b>DMB TECH 1</b><small>AND RETROENGINE</small></div>
+    <div id="sp-credit">Darcy D. Demby · DembySoftwareSystems</div>
+  </div>
+</div>
+<div id="game"></div>
+<div id="mp-lobby-host"></div>                                     <!-- DMB Tech 1 draws the levels in here -->
+<div id="card" class="card">                              <!-- story cards sit on top of the game -->
+  <div class="scan"></div>                                <!-- CRT scanlines, for grit -->
+  <div class="inner">
+    <div id="probox"><canvas id="pro3d"></canvas></div>   <!-- Pro turntable (intro + ending only); the box sets its size -->
+    <div class="text">
+      <div id="kicker" class="kicker"></div>
+      <h1 id="ctitle"></h1>
+      <div id="cbody" class="body"></div>
+      <div id="cbtns" class="btns"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="pro.js?v=2.1.1"></script>
+</body>
+</html>
