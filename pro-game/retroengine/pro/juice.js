@@ -235,6 +235,9 @@ export function installJuice(RT, opts) {
     if (g.type === 'key' && !G.keys[g.key]) { const k = near(G.pickups.filter(p => !p.taken && p.sub === 'key_' + g.key)); if (k) return { x: k.x, y: k.y, label: g.key.toUpperCase() + ' KEY' }; }
     if (g.type === 'kill') { const t = near(G.enemies.filter(e => e.sub === g.enemy && e.state !== 'dead')); if (t) return { x: t.x, y: t.y, label: (NAMES[g.enemy] || g.enemy).toUpperCase() }; }
     if (g.type === 'boss') { const b = G.enemies.find(e => e.def && e.def.boss && e.state !== 'dead'); if (b) return { x: b.x, y: b.y, label: 'THE MINOTAUR' }; }
+    // 2.4: once the chapter goal is done, the compass points at the next prisoner (or the badge that opens the cell).
+    const rs = window.PRO_RESCUE, api = window.PRO_RESCUE_API;
+    if (rs && rs.on && rs.freed < rs.total && api && api.objective) { const p = api.objective(G); if (p) return p; }
     const ex = near(G.exits || []); return ex ? { x: ex.x, y: ex.y, label: 'EXIT' } : null;
   }
 

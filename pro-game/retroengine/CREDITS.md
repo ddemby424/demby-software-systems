@@ -196,6 +196,10 @@ Original work (2.0): the Pandemonium Inc. front end (lit CSS set, film grain gen
 
 Original work (2.0, DMB Tech 1 1.5.0): the arm cannon's four mode icons, collar glow and reconfigure animation, the radial mode selector, the click/clack, EMP charge and discharge, .50 Cal, overheat and vent sounds (all synthesised in code), the new explosion layers (fireball sprite and spark textures drawn on a canvas, shockwave rings, debris, embers, scorch, light flash), the shrine's blood-overcast sky, enemy call-out barks (on-screen text with a synthesised radio blip) and the checkpoint system. No new third-party assets.
 
+## PRO 2.4: medical prisoners
+
+The gowned, masked prisoner figure, cell bars, biometric scanner, ID badges and the access-terminal screen are original procedural work in `pro/rescue.js` and the front end. No new third-party models or textures. Gown tints reuse the same mesh.
+
 ## PRO 2.3: PBR textures, HDRI, visual kit
 
 | Asset | File | Author and source | License |

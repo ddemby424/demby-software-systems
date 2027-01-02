@@ -394,3 +394,18 @@ h1 { margin: 0 0 10px; font-size: clamp(22px, 5vw, 40px); letter-spacing: .12em;
 }
 #mp-waiting button[data-mp="ready"]:not([style*="#3a4250"]) { background: #3b2a12 !important; color: #ffd9a0 !important; border: 1px solid #c08530 !important; }
 #mp-waiting button[data-mp="start"] { background: #14191e !important; color: #dfe6ea !important; border: 1px solid #3a444d !important; }
+
+/* 2.4: prisoner rescue prompts, toasts and the exit reminder */
+#pr-prompt, #pr-toast, #pr-remind {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 40; pointer-events: none;
+  font: 700 12px/1.3 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase;
+  color: #ece4d4; background: rgba(11,10,9,.82); border: 1px solid rgba(236,228,212,.22); padding: 8px 12px;
+  opacity: 0; transition: opacity .15s;
+}
+#pr-prompt { bottom: calc(22% + env(safe-area-inset-bottom)); }
+#pr-toast { top: calc(18% + env(safe-area-inset-top)); border-color: #f2a900; color: #ffc23d; }
+#pr-remind { top: calc(12% + env(safe-area-inset-top)); color: #f2a900; }
+#pr-prompt.on, #pr-toast.on, #pr-remind.on { opacity: 1; }
+@media (max-width: 640px) {
+  #pr-prompt, #pr-toast, #pr-remind { font-size: 10px; max-width: 86vw; text-align: center; }
+}

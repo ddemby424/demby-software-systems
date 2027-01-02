@@ -10,7 +10,8 @@ function emptySlot() {
   return { version: 4, slug: '', done: false, cleared: [], farthest: 0, grades: {},
     mp: { players: 8, mode: 'coop', slug: '' }, checkpoint: null,
     score: 0, ammo: null, keys: {}, hp: 100, armor: 0,
-    difficulty: 'normal', suit: 'pro_cyan', playTime: 0, savedAt: 0, thumb: '' };
+    difficulty: 'normal', suit: 'pro_cyan', playTime: 0, savedAt: 0, thumb: '',
+    rescues: {}, clearance: 0, unlocks: [], hpCap: 100, secrets: {} };
 }
 
 function readAll() {
