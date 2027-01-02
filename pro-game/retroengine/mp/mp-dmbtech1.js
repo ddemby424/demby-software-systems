@@ -28,7 +28,7 @@
  *   session.disconnect();
  */
 
-import { connect } from './mp.js?v=2.1.1';   // 1.6.1: cache-busted, same URL as lobby.js
+import { connect } from './mp.js?v=2.2.0';   // 1.6.1: cache-busted, same URL as lobby.js
 
 function findCreate(engine) {
   if (!engine) return null;
@@ -172,6 +172,7 @@ export function attachMultiplayer(engine, opts) {
         const canHurt = (typeof opts.canDamage !== 'function') || opts.canDamage();
         // Splash weapons (rockets) hurt through their blast instead (see mp-app boom).
         const splash = (typeof opts.weaponSplash === 'function') && opts.weaponSplash(G.cur);
+        // 2.2: co-op never sends a hit at a teammate (shots, melee). Versus is unchanged.
         if (best && canHurt && !splash) mp.sendHit({ targetId: best.id, dmg: dmg });
       }
       prevCd = G.cd || 0;

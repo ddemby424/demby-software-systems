@@ -450,3 +450,22 @@ body.pro2 .pj-bark { font: 600 11px/1.2 var(--mono); color: #ffb3a8; background:
   body.pro2 .pj-mode b { font-size: 14px; }
   body.pro2.lefty .pj-mode { left: auto; right: 10px; }
 }
+
+/* ---------- 2.2: sleeker HUD and menus. Still bone / amber / blood, just thinner and quieter. ---------- */
+body.pro2 .fr, body.pro2 .dfg-panel, body.pro2 .pj-mode, body.pro2 .pj-pts, body.pro2 .pj-track {
+  transition: opacity .18s ease, transform .18s ease, background-color .18s ease, border-color .18s ease;
+}
+body.pro2 .dfg-panel, body.pro2 .fr-panel, body.pro2 .mpl-panel {
+  background: rgba(11, 10, 9, .72) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(236, 228, 212, .16) !important;
+}
+body.pro2 .pj-bar { height: 3px !important; }
+body.pro2 .pj-bars { width: 200px; margin-left: -100px; }
+body.pro2 .pj-ch { letter-spacing: .16em; font-size: 11px; }
+body.pro2 .pj-mode { background: rgba(6, 6, 5, .42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body.pro2 .dfg-cross { opacity: .92; }
+body.pro2 .pj-visor { display: block !important; pointer-events: none; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.38) 100%); }
+body.pro2 .fr-btn, body.pro2 .dfg-btn { letter-spacing: .14em; }
+body.pro2 .fr-ico { stroke-width: 1.6; }

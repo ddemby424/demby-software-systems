@@ -1,5 +1,19 @@
 # Changelog
 
+## Pro 2.2.0 (2027-01-02): shrine light, co-op respawn, no friendly fire, ranged AI, a sleeker hall
+
+Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
+
+Pro **2.2.0** on DMB Tech 1 **1.5.3**. Saves and .retro maps are unchanged.
+
+- **Marble Shrine reads as lit stone.** The shrine map still has a lab sky, so the engine kept the white-lab fill even after the blood-sky swap. That fill is off now. Ambient, sun, body light, fixtures, exposure and marble albedo are lower, and Low / Auto (no post stack) pull exposure down one more notch. Desktop, phone, Low and Auto should show veined marble, not a white-out.
+- **Co-op respawn stays in the match.** Dying and tapping Respawn no longer reloads the chapter. You come back in the same room, next to a living teammate, with the fight still going. Versus respawns on your pad without leaving the session.
+- **No friendly fire in co-op.** Shots, melee, rockets, EMP and splash never hurt a teammate. A stray hit packet is ignored. Versus is unchanged.
+- **AI opens fire from range.** Ranged enemies engage as soon as they have line of sight inside about 16 map units, after a difficulty-scaled reaction delay. Melee types still close in.
+- **Sleeker, still dystopian.** Stronger material bump, a sharper muzzle flash and impact sparks, a thinner HUD and crosshair, glass menu panels, a cheap vignette, and short UI transitions. Auto still drops the post stack when the frame rate falls. No new texture downloads.
+- **In-world wall dressing.** Procedural Pandemonium posters, surveillance notices and resistance graffiti, densest in the Lab, Lobby, Yard and Drains. Fictional slogans only. One 512 atlas, drawn in code.
+- **Cache-busting:** ?v=2.2.0 on every local import, pro-files-2.2.0 service worker (pre-caches dress.js), pro/version.json 2.2.0 / DMB Tech 1 1.5.3.
+
 ## Pro 2.1.0 (2026-12-15): cheap fix round
 
 Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
