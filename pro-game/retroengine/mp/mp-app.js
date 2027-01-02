@@ -11,9 +11,9 @@
  *   3. wss://dembysoftwaresystems.com/ws   on https
  *   4. otherwise, same host as the page, path /ws
  */
-import { mountLobby } from './lobby.js?v=2.3.0';   // 1.6.1: ?v= so phones fetch the new lobby
-import { attachMultiplayer } from './mp-dmbtech1.js?v=2.3.0';
-import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=2.3.0';   // miniature previews (1.6.1: thumbs resolve from this file)
+import { mountLobby } from './lobby.js?v=2.4.0';   // 1.6.1: ?v= so phones fetch the new lobby
+import { attachMultiplayer } from './mp-dmbtech1.js?v=2.4.0';
+import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=2.4.0';   // miniature previews (1.6.1: thumbs resolve from this file)
 
 const NAME_KEY = 'retroengine.playerName';
 
@@ -153,7 +153,7 @@ function levelList(project, pack, starters) {
 function characterList(RT, pro) {
   const models = (RT && RT.PLAYER_MODELS) || {};
   // 1.6.3: Pro's lobby offers only the four Pro suits; the editor's lobby keeps its own cast.
-  return Object.keys(models).filter(function (id) { return pro ? !!models[id].pro : !models[id].pro; }).map(function (id) {
+  return Object.keys(models).filter(function (id) { if (models[id].locked) return false; return pro ? !!models[id].pro : !models[id].pro; }).map(function (id) {
     // 1.6.1: each entry carries its miniature + licence so the Character dropdown can show them.
     return { id: id, name: models[id].name || id, thumb: thumbFor(id, models[id]), license: models[id].license || '' };
   });
@@ -472,6 +472,7 @@ export function installMultiplayer(api) {
         // their client sends the damage as a 'hit'.
         const h = api.getPlayHandle && api.getPlayHandle();
         if (fx && fx.t === 'e') { if (roomMode === 'coop' && h && h.coopHit) h.coopHit(fx.i, fx.dmg); return; }   // 1.6.3: partner's hit on a shared enemy
+        if (fx && fx.t === 'r') { if (roomMode === 'coop' && window.PRO_RESCUE_API) window.PRO_RESCUE_API.remote(fx); return; }   // 2.4: co-op prisoner rescue
         if (h && h.remoteFx) { try { h.remoteFx(fx); } catch (e) { console.warn('remoteFx', e); } }
       },
       onShot: function (shot) {

@@ -2,7 +2,7 @@
 // Art direction: Pandemonium Inc. corporate horror. Near-black, bone white, hazard amber, one blood-red accent.
 // Fonts (SIL OFL, self-hosted in assets/fonts): Big Shoulders Display for display type, IBM Plex Mono for text.
 // Everything here is plain DOM + CSS; the hero is the live 3D suit (viewer.js) standing in a lit CSS set.
-import { mountPro } from './viewer.js?v=2.3.0';
+import { mountPro } from './viewer.js?v=2.4.0';
 
 const ICON = {   // one consistent 24px line-icon set (2px stroke, square caps)
   play: '<path d="M7 4l12 8-12 8z"/>',
@@ -90,9 +90,9 @@ export function installFront(o) {
   const root = document.createElement('div'); root.id = 'front'; root.className = 'fr';
   root.innerHTML = `
     <div class="fr-set" aria-hidden="true"><div class="fr-wall"></div><div class="fr-shaft"></div><div class="fr-strobe"></div><div class="fr-floor"></div><div class="fr-haz"></div><div class="fr-word">PANDEMONIUM</div></div>
-    <div class="fr-stage"><canvas class="fr-hero"></canvas><div class="fr-hero-tag"><b>SGT. PROTAGONIST</b><span>ASSET 0451 · STATUS: LOOSE</span></div></div>
+    <div class="fr-stage"><canvas class="fr-hero"></canvas><div class="fr-hero-tag"><b>SGT. PROTAGONIST</b><span>ASSET FILE · STATUS: LOOSE</span></div></div>
     <div class="fr-fx" aria-hidden="true"><i class="fr-grain"></i><i class="fr-scan"></i><i class="fr-vig"></i></div>
-    <header class="fr-top"><span class="fr-corp">${ico('suit')}PANDEMONIUM INC.</span><span class="fr-file">INTERNAL INCIDENT FILE · 0451</span><span class="fr-rec"><i></i>REC</span></header>
+    <header class="fr-top"><span class="fr-corp">${ico('suit')}PANDEMONIUM INC.</span><span class="fr-file">INTERNAL INCIDENT FILE</span><span class="fr-rec"><i></i>REC</span></header>
     <section class="fr-panel" role="dialog" aria-live="polite"></section>
     <footer class="fr-foot"><span class="fr-badge">BUILT WITH <b>DMB TECH 1</b> AND RETROENGINE</span><span class="fr-ver"></span><span class="fr-by">DARCY D. DEMBY · DEMBYSOFTWARESYSTEMS</span></footer>`;
   document.body.appendChild(root);
@@ -225,11 +225,15 @@ export function installFront(o) {
   function chapters() {
     const cfg = o.cfg(), s = o.save(), L = cfg.levels, grades = s.grades || {};
     const open = Math.max(s.farthest || 0, s.level || 0);
+    const allOpen = !!(s.secrets && s.secrets.unlockAllFloors);   // 2.4: ACCESS TERMINAL unlock, saved per slot
     const tiles = L.map((lv, k) => {
-      const slug = o.slugOf(k), done = (s.cleared || []).indexOf(slug) >= 0, locked = k > open && !done, g = grades[slug];
+      const slug = o.slugOf(k), done = (s.cleared || []).indexOf(slug) >= 0, locked = !allOpen && k > open && !done, g = grades[slug];
       const st = done ? `${ico('check')}CLEARED${g ? ' · GRADE ' + g : ''}` : locked ? `${ico('lock')}LOCKED` : k === open ? 'NEXT UP' : 'OPEN';
+      const slugR = String(lv.file || '').replace(/\.retro$/, ''), chR = cfg.rescue && cfg.rescue.chapters && cfg.rescue.chapters[slugR];
+      const totR = chR && chR.cells ? chR.cells.length : 0, recR = (s.rescues && s.rescues[slugR]) || {}, nR = recR.n || 0;
+      const pr = totR ? ` · Prisoners ${nR}/${totR}` : '';
       return `<button class="fr-ch${done ? ' done' : ''}${locked ? ' locked' : ''}${k === 9 ? ' boss' : ''}" data-ch="${k}" ${locked ? 'aria-disabled="true"' : ''}>
-        <i class="fr-chn">${pad2(k + 1)}</i><b>${esc(clean(lv.name))}</b><small>${PLACE[k] || ''}</small><span class="fr-chs">${st}</span>${g ? `<em class="fr-g g${g}">${g}</em>` : ''}</button>`;
+        <i class="fr-chn">${pad2(k + 1)}</i><b>${esc(clean(lv.name))}</b><small>${PLACE[k] || ''}</small><span class="fr-chs">${st}${pr}</span>${g ? `<em class="fr-g g${g}">${g}</em>` : ''}</button>`;
     }).join('');
     show('chapters', `
       <div class="fr-head">${kicker('FLOOR PLAN · ESCAPE ROUTE')}<h2>Chapters</h2><p class="fr-sub">${(s.cleared || []).length} of ${L.length} cleared. Locked floors open as you get there, or with an access code.</p></div>
@@ -249,6 +253,15 @@ export function installFront(o) {
     if (g.type === 'boss') return 'Kill the Minotaur. Hit the glowing core on his chest when he staggers.';
     return 'Reach the exit.';
   }
+  function prisonerLine(lv, i) {
+    const slug = String(lv.file || '').replace(/\.retro$/, '');
+    const ch = o.cfg().rescue && o.cfg().rescue.chapters && o.cfg().rescue.chapters[slug];
+    const total = ch && ch.cells ? ch.cells.length : 0;
+    if (!total) return '';
+    const s = o.save(), rec = s.rescues && s.rescues[slug];
+    const n = rec ? rec.n || 0 : 0;
+    return 'Free the prisoners ' + n + '/' + total + ', then reach the exit.';
+  }
   function diffSeg() {
     const d = S.difficulty || 'normal';
     return `<div class="fr-seg" role="radiogroup" aria-label="Difficulty">${[['easy', 'Easy', 'Forgiving'], ['normal', 'Normal', 'As designed'], ['hard', 'Hard', 'Brutal']].map(([v, l, sub]) =>
@@ -263,8 +276,8 @@ export function installFront(o) {
   function brief(i) {
     const cfg = o.cfg(), L = cfg.levels, lv = L[i], touch = matchMedia('(pointer: coarse)').matches;
     const tut = i === 0 ? `<div class="fr-tut"><b>FIELD MANUAL</b>${touch
-      ? '<span>Left thumb</span><em>move</em><span>Right thumb</span><em>look · aim</em><span>FIRE</span><em>hold to shoot</em><span>MODE</span><em>cannon selector</em><span>DASH</span><em>burst past fire</em><span>USE</span><em>doors · switches</em>'
-      : '<span>WASD</span><em>move</em><span>Mouse</span><em>look · click to fire</em><span>1–4 · wheel</span><em>cannon mode</em><span>Shift / Q</span><em>dash</em><span>E</span><em>doors · switches</em>'}</div>
+      ? '<span>Left thumb</span><em>move</em><span>Right thumb</span><em>look · aim</em><span>FIRE</span><em>hold to shoot</em><span>MODE</span><em>cannon selector</em><span>DASH</span><em>burst past fire</em><span>USE</span><em>doors · scanners · prisoners</em>'
+      : '<span>WASD</span><em>move</em><span>Mouse</span><em>look · click to fire</em><span>1–4 · wheel</span><em>cannon mode</em><span>Shift / Q</span><em>dash</em><span>E</span><em>doors · scanners · prisoners</em>'}</div>
       <div class="fr-modes"><b>ARM CANNON · ONE GUN, FOUR MODES</b>${[['pulse', '#4fe8ff', 'PULSE', 'endless · reliable'], ['rockets', '#ff6a1a', 'ROCKETS', 'splash · rocket ammo'], ['emp', '#a48cff', 'EMP', 'stuns machines · cells'], ['cal50', '#ffc21a', '.50 CAL', 'shreds armour · overheats']]
         .map(m => `<div style="--c:${m[1]}"><i>${MODE_SVG[m[0]]}</i><span>${m[2]}</span><em>${m[3]}</em></div>`).join('')}</div>
       <p class="fr-note">Health does not come back on its own. Pick up med kits and orbs from the fallen. The orange arrow always points to your objective.</p>` : '';
@@ -272,7 +285,7 @@ export function installFront(o) {
       <div class="fr-head">${kicker('CHAPTER ' + pad2(i + 1) + ' / ' + pad2(L.length) + ' · ' + (PLACE[i] || ''), i === 9)}
         <h2 class="fr-big">${esc(clean(lv.name))}</h2></div>
       <p class="fr-brief">${esc(String(lv.brief || '').replace(/^"|"$/g, ''))}</p>
-      <div class="fr-obj"><b>OBJECTIVE</b><span>${esc(objectiveOf(lv))}</span></div>
+      <div class="fr-obj"><b>OBJECTIVE</b><span>${esc(objectiveOf(lv))}${prisonerLine(lv, i) ? ' ' + esc(prisonerLine(lv, i)) : ''}</span></div>
       ${tut}
       <div class="fr-lab">DIFFICULTY</div>${diffSeg()}
       <div class="fr-row"><button class="fr-btn pri" data-go="deploy" autofocus>${ico('play')}Deploy</button>${backBtn()}</div>`, { wide: false });
@@ -332,21 +345,34 @@ export function installFront(o) {
     on('[data-back]', () => (back || main)());
   }
 
-  /* ---------- ACCESS TERMINAL (chapter skip codes; no hints) ---------- */
+  /* ---------- ACCESS TERMINAL (2.4 secret codes + the old chapter skip codes; no hints, no codes on screen) ---------- */
   function codes() {
+    const s = o.save(), secrets = s.secrets || {};
+    const rows = (o.act.secretList && o.act.secretList()) || [];
+    const opts = rows.map(r => {
+      const on = !!secrets[r.effect];
+      return `<div class="fr-opt"><span>${esc(r.label)}<small>${on ? 'Unlocked on this save slot' : 'Locked'}</small></span>
+        <button class="fr-tog${on ? ' on' : ''}" data-secret="${esc(r.effect)}" role="switch" aria-checked="${on}" ${on ? '' : 'disabled'}><i></i></button></div>`;
+    }).join('');
     show('codes', `
-      <div class="fr-head">${kicker('RESTRICTED · AUTHORISED PERSONNEL')}<h2>Access terminal</h2></div>
-      <div class="fr-term"><span class="fr-prompt">&gt;</span><input id="pro-code" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Access code" placeholder="_"><button class="fr-btn pri" data-go="code">Enter</button></div>
+      <div class="fr-head">${kicker('PANDEMONIUM INC. · FACILITY TERMINAL')}<h2>Access terminal</h2>
+        <p class="fr-sub">Authorised personnel only. Enter a clearance code. Codes are never displayed.</p></div>
+      <div class="fr-term crt"><span class="fr-prompt">&gt;</span><input id="pro-code" type="password" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Access code" placeholder="····"><button class="fr-btn pri" data-go="code">Enter</button></div>
       <div class="pro-code-msg fr-msg" aria-live="polite"></div>
+      <div class="fr-term-opts"><b>UNLOCKED OPTIONS</b>${opts || '<p class="fr-note">No options on file.</p>'}</div>
       <div class="fr-row">${backBtn()}</div>`, { wide: false });
     const inp = panel.querySelector('#pro-code'), msg = panel.querySelector('.fr-msg');
     const run = async () => {
       const okk = await o.act.trySkip(inp.value, msg);
       if (!okk) { sfx.deny(); panel.querySelector('.fr-term').classList.remove('shake'); void panel.offsetWidth; panel.querySelector('.fr-term').classList.add('shake'); msg.textContent = 'ACCESS DENIED'; }
-      else sfx.unlock();
+      else { sfx.unlock(); if (okk && okk.secret) { codes(); const m = panel.querySelector('.fr-msg'); if (m) { m.style.color = '#f2a900'; m.textContent = 'ACCESS GRANTED · ' + (okk.label || 'UNLOCKED'); } } }
     };
     on('[data-go=code]', run);
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+    panel.querySelectorAll('[data-secret]').forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      o.act.setSecret(b.dataset.secret, false); sfx.press(); codes();
+    }));
     try { inp.focus({ preventScroll: true }); } catch (e) {}
     on('[data-back]', () => main());
   }
@@ -364,6 +390,7 @@ export function installFront(o) {
           <dt>Kills</dt><dd>${r.kills} / ${r.total}</dd>
           <dt>Accuracy</dt><dd>${r.shots ? g.acc + '%' : '—'}</dd>
           <dt>Score</dt><dd>${(r.score || 0).toLocaleString()}</dd>
+          <dt>Prisoners</dt><dd>${(r.prisonersN || 0)} / ${(r.prisonersT || 0)}</dd>
           <dt>Best</dt><dd>${esc(r.best || g.letter)}</dd>
         </dl>
       </div>

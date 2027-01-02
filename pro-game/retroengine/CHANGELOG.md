@@ -1,5 +1,20 @@
 # Changelog
 
+## Pro 2.4.0 (2027-01-02): medical prisoners, required rescues, access-terminal codes
+
+Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
+
+Pro **2.4.0** on DMB Tech 1 **1.5.4**. Maps, collision, marble lighting caps and the 8-player server are unchanged.
+
+- **Medical prisoners.** Each chapter holds 3 or 4 test subjects in cells off the main path (Lab and the boss floors hold 4). They wear a hospital gown and a surgical mask: one simple procedural figure, re-tinted per subject, no face detail.
+- **Biometric cells.** Each cell has a handprint / retina scanner. STAFF, SECURITY and BOSS PRINT clearance open higher locks. Every clearance a chapter needs is a guaranteed badge pickup in that chapter, so a floor cannot become unwinnable. Enemy drops and boss prints are extras. USE scans the lock, then frees the prisoner.
+- **Required rescues.** The exit stays sealed until every prisoner on that floor is freed. Briefing and HUD show `Free the prisoners 1/3`. Walking onto a locked exit shows a reminder; the compass and maps mark the next prisoner or badge.
+- **Rewards.** Freeing a prisoner always awards points. Some also give cannon ammo, a health-capacity bump, or the Bone suit colour. A toast names the reward.
+- **Saves and menus.** Rescue counts are stored per save slot and shown on chapter select (`Prisoners 2/3`) and the results screen.
+- **Co-op.** Any player can free a prisoner; it counts for the team. Badge, unlock and free ride the existing `fx:` shot tags. Versus ignores prisoners.
+- **Access terminal.** The front-menu chip opens an in-world terminal. A valid code unlocks options on the current save slot. The first option opens every floor in Chapter select. Unlocks can be turned off. Wrong codes show ACCESS DENIED. Codes are not printed in the UI. A skipped floor still requires that chapter's prisoner rescues.
+- **Cache-busting:** ?v=2.4.0 on every local import, pro-files-2.4.0 service worker (pre-caches rescue.js), pro/version.json 2.4.0 / DMB Tech 1 1.5.4.
+
 ## Pro 2.3.0 (2027-01-02): modern visual rebuild, impact debris, three save slots
 
 Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.

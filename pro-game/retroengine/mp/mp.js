@@ -61,6 +61,7 @@ const READY_TAG = 'ready';
 //   fx:u                         minotaur awakens
 //   fx:s:<hp>:<yaw>:<state>      minotaur pose (host, throttled)
 //   fx:e:<enemy index>:<dmg>     1.6.3 co-op: my hit on enemy #i (your copy of that enemy takes it too)
+//   fx:r:<act>:<id>:<n>          2.4 co-op: prisoner rescue (badge / unlock / free). Versus ignores it.
 const FX_TAG = 'fx:';
 // 1.6.7: text chat also rides on 'shot' (the relay only forwards state/shot/hit).
 // weapon is 'chat:' + encodeURIComponent(text). Receivers never treat it as a real shot.
@@ -78,6 +79,7 @@ function decodeFx(msg) {
   if (parts[0] === 'u') return base;
   if (parts[0] === 's') return Object.assign(base, { hp: n(1), yaw: n(2), state: parts[3] || '' });
   if (parts[0] === 'e') return Object.assign(base, { i: n(1) | 0, dmg: n(2) });
+  if (parts[0] === 'r') return Object.assign(base, { act: String(parts[1] || '').replace(/[^a-z]/g, ''), rid: String(parts[2] || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24), n: n(3) });
   return null;
 }
 
@@ -547,6 +549,7 @@ export function connect(url, room, profile, options) {
     else if (fx.t === 'u') tag = 'u';
     else if (fx.t === 'e') tag = 'e:' + (fx.i | 0) + ':' + r(fx.dmg);
     else if (fx.t === 's') tag = 's:' + r(fx.hp) + ':' + r(fx.yaw) + ':' + String(fx.state || '').replace(/[^a-z_]/g, '').slice(0, 12);
+    else if (fx.t === 'r') tag = 'r:' + String(fx.act || '').replace(/[^a-z]/g, '') + ':' + String(fx.rid || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24) + ':' + (fx.n | 0);
     else return false;
     return sendRaw({ type: 'shot', x: r(fx.x), y: r(fx.y), z: r(fx.z), yaw: 0, weapon: FX_TAG + tag });
   }

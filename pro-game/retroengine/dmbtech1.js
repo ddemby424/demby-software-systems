@@ -1339,7 +1339,9 @@ const PLAYER_MODELS = {
   pro_violet:  { id: 'pro_violet',  name: 'Pro · Violet',  src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#a56bff', suit: '#a56bff', suitMix: 0.78, thumb: 'pro/assets/thumbs/pro_violet.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' },
   pro_orange:  { id: 'pro_orange',  name: 'Pro · Orange',  src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#ff7a1a', suit: '#ff7a1a', suitMix: 0.78, thumb: 'pro/assets/thumbs/pro_orange.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' },
   pro_cobalt:  { id: 'pro_cobalt',  name: 'Pro · Cobalt',  src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#3d6bff', suit: '#3d6bff', suitMix: 0.78, thumb: 'pro/assets/thumbs/pro_cobalt.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' },
-  pro_white:   { id: 'pro_white',   name: 'Pro · White',   src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#e8eef5', suit: '#e8eef5', suitMix: 0.55, thumb: 'pro/assets/thumbs/pro_white.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' }
+  pro_white:   { id: 'pro_white',   name: 'Pro · White',   src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#e8eef5', suit: '#e8eef5', suitMix: 0.55, thumb: 'pro/assets/thumbs/pro_white.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' },
+  // 2.4: unlocked by freeing a prisoner. Same suit, bone tint. Hidden from the picker until the save lists it.
+  pro_bone:    { id: 'pro_bone',    name: 'Pro · Bone',    src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#d8cbb0', suit: '#d8cbb0', suitMix: 0.62, thumb: 'pro/assets/thumbs/pro_white.webp', pro: true, locked: true, license: 'Pro suit · DembySoftwareSystems' }
 };
 
 const ASSET_PACK = {
@@ -4920,7 +4922,7 @@ function play(container, project, opts) {
     const proGame = opts.gameName === 'Pro';
     const cur = PLAYER_MODELS[S.playerModel] ? S.playerModel : (proGame ? 'pro_cyan' : 'george');
     return '<div class="dfg-char-label">' + (proGame ? 'Suit colour' : 'Player model') + ' <span>how others see you · models load when used</span></div><div class="dfg-chars">' +
-      Object.keys(PLAYER_MODELS).filter(id => proGame ? !!PLAYER_MODELS[id].pro : (!PLAYER_MODELS[id].pro || id === cur)).map(id => {   // 2.1: Pro settings offer the suit colours, not the old arena mechs
+      Object.keys(PLAYER_MODELS).filter(id => { const d = PLAYER_MODELS[id]; if (d.locked && id !== cur && !(opts.suitUnlocks && opts.suitUnlocks.indexOf(id) >= 0)) return false; return proGame ? !!d.pro : (!d.pro || id === cur); }).map(id => {   // 2.1: Pro settings offer the suit colours, not the old arena mechs. 2.4: locked colours stay hidden until a rescue unlocks them
         const d = PLAYER_MODELS[id];
         return `<button type="button" class="dfg-char${id === cur ? ' on' : ''}" style="--tint:${d.tintColor}" data-a="pickchar" data-id="${id}"><span class="dfg-char-sw" style="background:${d.tintColor}"></span><b>${esc(d.name)}</b><i>${esc(d.license || 'CC0 1.0')}</i></button>`;
       }).join('') + '</div>';

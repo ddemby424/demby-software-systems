@@ -223,6 +223,11 @@ body.pro2 ::selection { background: var(--amber); color: var(--ink); }
 .fr-term input { flex: 1; min-width: 0; height: 44px; background: transparent; border: 0; outline: none; color: var(--amber2); font: 600 22px var(--mono); letter-spacing: .3em; text-transform: uppercase; caret-color: var(--amber); }
 .fr-term input::placeholder { color: var(--faint); }
 .fr-msg { min-height: 18px; font: 600 11px var(--mono); letter-spacing: .24em; color: var(--blood2); }
+.fr-term.crt { box-shadow: inset 0 0 24px rgba(242,169,0,.08); background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px), #050504; }
+.fr-term-opts { margin-top: 16px; max-width: 460px; }
+.fr-term-opts > b { display: block; font: 600 10px var(--mono); letter-spacing: .22em; color: var(--amber); margin-bottom: 8px; }
+.fr-term.shake { animation: frShake .28s linear; }
+@keyframes frShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
 /* results */
 .fr-res { display: flex; align-items: center; gap: clamp(16px, 4vw, 40px); }
