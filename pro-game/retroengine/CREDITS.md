@@ -200,6 +200,18 @@ Original work (2.0, DMB Tech 1 1.5.0): the arm cannon's four mode icons, collar 
 
 The gowned, masked prisoner figure, cell bars, biometric scanner, ID badges and the access-terminal screen are original procedural work in `pro/rescue.js` and the front end. No new third-party models or textures. Gown tints reuse the same mesh.
 
+## PRO 3.0.0-rc1 / rc2: prisoners, map, Pro Music
+
+| Component | File | License | Source |
+|---|---|---|---|
+| Tone.js 14.8.49 (Pro Music engine, bundled locally) | `pro-game/music/vendor/Tone.js` | MIT | https://github.com/Tonejs/Tone.js · `vendor/TONE-LICENSE.txt` |
+| Orbitron (Pro Music display type) | `pro-game/music/fonts/Orbitron-Variable.ttf` | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Orbitron · `fonts/OFL-Orbitron.txt` |
+| Prisoner bodies and rigs (Casual 2, Worker, female Casual, female Worker) | `pro/assets/prisoners/*.glb` | CC0 1.0 | Quaternius Ultimate Modular Men / Women, https://quaternius.com/packs/ultimatemodularcharacters.html · https://quaternius.com/packs/ultimatemodularwomen.html. GLB mirrors: Papyszoo CC0-Public-Domain-Models. Recoloured to gown fabric; Idle / Walk kept. Notes: `pro/assets/prisoners/SOURCE.txt`. |
+| Masks, wristbands, electrodes, glass cells, signs, map icons, therapy-ward fixtures | `pro/prisoner.js`, `pro/rescue.js`, `pro/map.js` | Original work | — |
+| Pro Music player UI and PWA shell | `pro-game/music/` | Original work | — |
+
+User-added tracks stay in the browser's IndexedDB and are never uploaded. Built-in soundtrack licences are unchanged (see PRO campaign music above). No new third-party 3D models.
+
 ## PRO 2.3: PBR textures, HDRI, visual kit
 
 | Asset | File | Author and source | License |

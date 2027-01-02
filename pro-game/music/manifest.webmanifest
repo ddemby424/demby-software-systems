@@ -1,0 +1,15 @@
+{
+  "id": "/pro/music/",
+  "name": "Pro Music",
+  "short_name": "Pro Music",
+  "description": "Pro Music: the RetroEngine Pro soundtrack, your own tracks, EQ and PRO BASS. Powered by RetroEngine Pro.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

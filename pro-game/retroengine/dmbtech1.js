@@ -1436,20 +1436,31 @@ function suitEnv() {
   const tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping; tex.encoding = THREE.sRGBEncoding;
   _suitEnv = tex; return tex;
 }
+let _suitTrim = null;
+function suitTrim() {
+  if (_suitTrim) return _suitTrim;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#4fe8ff'; g.lineWidth = 3;
+  for (let i = 16; i < 256; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke(); }
+  g.strokeStyle = '#9a6cff'; g.lineWidth = 2;
+  for (let i = 24; i < 256; i += 48) { g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.needsUpdate = true;
+  _suitTrim = t; return t;
+}
 function applySuitColor(root, def) {
   const c = new THREE.Color(def.suit || '#19c8ff'), mix = def.suitMix != null ? def.suitMix : 0.78, env = suitEnv();
   root.traverse(o => {
     if (!o.isMesh || !o.material) return;
     const one = m => {
       const glow = /chevron|glow|halo|visor|light|emiss/i.test(m.name || '');
-      const col = glow ? c.clone() : (m.color ? m.color.clone().lerp(c, mix) : c.clone());
       const phys = new THREE.MeshPhysicalMaterial({
         name: m.name, map: m.map || null, normalMap: m.normalMap || null,
         metalnessMap: m.metalnessMap || null, roughnessMap: m.roughnessMap || null,
-        color: col, metalness: glow ? 0.65 : 0.88, roughness: glow ? 0.3 : 0.2,
-        clearcoat: 0.8, clearcoatRoughness: 0.16, envMap: env, envMapIntensity: 1.15,
-        emissive: glow ? c.clone() : new THREE.Color(0x000000), emissiveIntensity: glow ? 0.18 : 0,
-        transparent: !!m.transparent, opacity: m.opacity == null ? 1 : m.opacity, side: m.side
+        color: glow ? new THREE.Color('#4fe8ff') : new THREE.Color('#3a424c').lerp(c, mix * 0.45), metalness: 0.8, roughness: 0.35,   // 3.0 rc2: dark gunmetal, cyan chevrons
+        clearcoat: 0.35, clearcoatRoughness: 0.28, envMap: env, envMapIntensity: 0.9,
+        emissive: glow ? new THREE.Color('#4fe8ff') : new THREE.Color('#7a5cff'), emissiveMap: suitTrim(), emissiveIntensity: glow ? 0.85 : 0.2,
+        transparent: !!m.transparent, opacity: m.opacity == null ? 1 : m.opacity, side: THREE.DoubleSide
       });
       if (phys.map) phys.map.encoding = THREE.sRGBEncoding;
       return phys;
@@ -2535,7 +2546,7 @@ function play(container, project, opts) {
   const camera = new THREE.PerspectiveCamera(S.fov, 1, 0.03, 90);
   camera.rotation.order = 'YXZ';        // yaw first, then pitch (FPS style, no roll)
   const wScene = new THREE.Scene();      // separate mini-scene for the gun so it never clips into walls
-  const wCam = new THREE.PerspectiveCamera(62, 1, 0.01, 5);
+  const wCam = new THREE.PerspectiveCamera(58, 1, 0.02, 5);   // 3.0 rc2: slightly tighter lens and near plane so the cannon arm does not clip
   wScene.add(new THREE.HemisphereLight(0xb8c4d8, 0x2a2622, 0.55));
   const wSun = new THREE.DirectionalLight(0xffffff, 0.6); wSun.position.set(0.5, 1, 0.6); wScene.add(wSun);
   const wMuzzle = new THREE.PointLight(0xffc070, 0, 2); wMuzzle.position.set(0.1, 0, -0.6); wScene.add(wMuzzle);
@@ -2548,6 +2559,7 @@ function play(container, project, opts) {
     loadGlb(spec.src).then(gltf => { if (!gltf || destroyed) return; const gun = buildGunFromGlb(gltf.scene, Object.assign({ len: 0.5 }, spec)); if (!gun) return;
       wm.userData.inner.visible = false; wm.add(gun.obj); wm.userData.flash.position.set(0, gun.muzzleY, gun.muzzleZ); wm.userData.glb = gun.obj;
       if (opts.ringShots && i === 1) {                          // Pro's cannon: the coils glow when it fires
+        gun.obj.traverse(o => { if (o.isMesh && o.material) { const mats = Array.isArray(o.material) ? o.material : [o.material]; mats.forEach(m => { m.side = THREE.DoubleSide; }); if (o.geometry && o.geometry.computeVertexNormals) o.geometry.computeVertexNormals(); } });
         const mats = []; gun.obj.traverse(o => { if (o.isMesh && o.material && o.material.emissive) mats.push(o.material); }); wm.userData.glowMats = mats;
         const fl = wm.userData.flash; fl.geometry = new THREE.TorusGeometry(0.05, 0.012, 6, 16);  // muzzle flash becomes a ring too
       } }); });
@@ -2882,6 +2894,7 @@ function play(container, project, opts) {
     const sens = 0.0022 * S.sens; // default S.sens is 1.25 so turning is quicker than the old 1.0 default
     G.yaw += input.mdx * sens; G.pitch = clamp(G.pitch - input.mdy * sens * (S.invertY ? -1 : 1), -1.35, 1.35);
     input.mdx = input.mdy = 0;
+    if (opts.lookAdd) { try { const add = opts.lookAdd(dt); if (add && Number.isFinite(add.yaw) && Number.isFinite(add.pitch)) { G.yaw += add.yaw; G.pitch = clamp(G.pitch + add.pitch, -1.35, 1.35); } } catch (e) {} }   // 3.0 rc2: gyro fine aim; a gyro error is ignored and touch look continues
     if (k.ArrowLeft) G.yaw -= 2.8 * dt; if (k.ArrowRight) G.yaw += 2.8 * dt;
     // Move: forward = (cos yaw, sin yaw) on the map, right = (-sin yaw, cos yaw)
     let f = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0) - input.joyY;
@@ -3063,12 +3076,13 @@ function play(container, project, opts) {
         pdx = cy2 * cp2; pdy = sy2 * cp2; pdz = sp2;
       }
       // Start ahead of the viewmodel / near plane so the pulse halo isn't a screen-filling box on the gun.
-      spawnProj('player', w.proj, G.px + cyaw * 0.85, G.py + syaw * 0.85, eyeZ - 0.05, pdx, pdy, pdz, w.speed, w.dmg, w.splash || 0);
+      spawnProj('player', w.proj, G.px + cyaw * 0.85, G.py + syaw * 0.85, eyeZ - 0.05, pdx, pdy, pdz, w.speed, w.dmg, (w.splash || 0) * (G.ionRad > 1 ? G.ionRad : 1));   // 3.0 rc2: burst widens rocket splash; damage is doubled later in damageEnemy
       if (w.splash) fire('proj', { kind: w.proj, x: G.px + cyaw * 0.85, y: G.py + syaw * 0.85, z: eyeZ - 0.05, dx: pdx, dy: pdy, dz: pdz });
       return;
     }
     let anyHit = false;
     let hyaw = G.yaw, hpt = G.pitch;
+    let hx = G.px, hy = G.py, hz = eyeZ;                           // 3.0 rc2: last hitscan impact, used if the burst adds splash
     { const cp = Math.cos(G.pitch), aa = aimAssistDir(cyaw * cp, syaw * cp, Math.sin(G.pitch), eyeZ);
       if (aa) { hyaw = Math.atan2(aa.y, aa.x); hpt = Math.asin(Math.max(-1, Math.min(1, aa.z))); } }
     for (let n = 0; n < (w.pellets || 1); n++) {
@@ -3079,13 +3093,17 @@ function play(container, project, opts) {
       const test = (o, r, z0, z1) => { const rx = o.x - G.px, ry = o.y - G.py, t = rx * dx + ry * dy; if (t <= 0 || t >= bt) return false; const perp = Math.abs(rx * dy - ry * dx); if (perp > r) return false; const z = eyeZ + tp * t; if (z < z0 || z > z1) return false; bt = t; return true; };
       G.enemies.forEach(e => { if (e.state === 'dead') return; const base = e.z + (e.def.hover || 0) - (e.def.hover ? 0.22 : 0) + liftOf(e.def); if (test(e, e.def.r, base, base + (e.def.hover ? 0.44 : e.def.h))) best = e; });
       G.props.forEach(p => { if (!p.dead && p.r > 0 && test(p, p.r, p.z, p.z + 1)) best = p; });
-      const hx = G.px + dx * bt, hy = G.py + dy * bt, hz = eyeZ + tp * bt;
+      hx = G.px + dx * bt; hy = G.py + dy * bt; hz = eyeZ + tp * bt;   // remember this pellet's impact for burst splash
       if (best && best.def) { const am = w.armorMul && armoured(best) ? w.armorMul : 1; damageEnemy(best, w.dmg * am, true); anyHit = true; sparks(hx, hz, hy, am > 1 ? 9 : 5, am > 1 ? 0xffd25a : 0xff5a2a); }
       else if (best) { if (best.hp) damageProp(best, w.dmg); sparks(hx, hz, hy, 4, 0xffd080); }
       else { sparks(hx - dx * 0.02, clamp(hz, 0.02, G.L.props.wallH), hy - dy * 0.02, 6, 0xffd080); smoke(hx - dx * 0.05, hz, hy - dy * 0.05, 2);
         fire('impact', { x: hx, y: hy, z: clamp(hz, 0.02, G.L.props.wallH), nx: -dx, ny: -dy, tex: (G.L.wall[Math.floor(hy) * G.W + Math.floor(hx)] || 'concrete'), wall: true }); }   // 1.5.4: hosts can add material debris
     }
     if (anyHit) { G.hitT = 0.12; Sound.play('hit'); }
+    if (G.ionSplash > 0 && anyHit) {                               // 3.0 rc2: during the burst, Pulse and .50 cal get a small splash
+      const rad = G.ionSplash * (G.ionRad > 1 ? G.ionRad : 1);     // radius follows the same +300% burst multiplier
+      explode(hx, hy, hz, (G.ionSplashDmg || 8), rad, 'player', 'ion');   // hx/hy/hz are the last pellet impact; damageEnemy applies the burst multiplier
+    }
   }
   // Visual + audio only: another client's shot, already simulated on their side.
   // Does not spend our ammo or damage local enemies.
@@ -3137,7 +3155,8 @@ function play(container, project, opts) {
     let n = 0;
     G.enemies.forEach(e => {
       if (e.state === 'dead') return; const dx = e.x - G.px, dy = e.y - G.py, d = Math.hypot(dx, dy);
-      if (d > sp.range || (d > 1.2 && (dx * cy + dy * sy) / d < cc) || !los(G.px, G.py, e.x, e.y)) return;
+      const ionR = G.ionRad > 1 ? G.ionRad : 1;                     // 3.0 rc2: burst stretches the EMP cone range
+      if (d > sp.range * ionR || (d > 1.2 && (dx * cy + dy * sy) / d < cc) || !los(G.px, G.py, e.x, e.y)) return;
       const k = empK(e); damageEnemy(e, sp.dmg * k + 3, true);
       // 2.2: EMP never touches remote players. Co-op teammates stay up; versus EMP still only hits machines.
       sparks(e.x, e.z + (e.def.hover || 0) + liftOf(e.def) + e.def.h * 0.6, e.y, 16, 0xc6b8ff);
@@ -3233,6 +3252,7 @@ function play(container, project, opts) {
 
   function damageEnemy(e, dmg, byPlayer, fromPeer) {
     if (e.state === 'dead') return;
+    if (byPlayer && !fromPeer && G && G.ionDmg > 1) dmg *= G.ionDmg;   // 3.0 rc2: Ion Wave Burst doubles the player's own hits; co-op echoes already carry the boosted number
     // 1.3.3 co-op (opts.coop): every client runs the same enemies; your hits go to the room so your partner's copy takes them too
     if (opts.coop && byPlayer && !fromPeer && dmg > 0) fire('ehit', { i: G.enemies.indexOf(e), dmg: Math.round(dmg * 10) / 10, x: e.x, y: e.y, z: e.z });
     if (e.state === 'stagger' && e.def.exposedMul) dmg *= e.def.exposedMul;   // 1.4.0: the weak-point window
@@ -3398,6 +3418,11 @@ function play(container, project, opts) {
     buzz(dmg >= 25 ? 60 : 25); G.hurtFx = Math.min(1, (G.hurtFx || 0) + dmg / 30);   // 1.4.0: post-stack red pulse
     if (state !== 'playing') return;
     G.lastHurt = G.time;                                         // 1.3.3: regen waits this long after the last hit
+    if (G.ionShield > 0 && dmg > 0) {                              // 3.0 rc2: ion shield absorbs before armour and health
+      const soak = Math.min(G.ionShield, dmg);                     // only as much as the layer still holds
+      G.ionShield -= soak; dmg -= soak; G.ionShieldHit = G.time;    // a hit counts as "used", so the unused-decay timer restarts
+    }
+    if (dmg <= 0) { fire('hurt', { dmg: 0, fromX, fromY, shield: true }); return; }   // fully soaked: no health loss
     if (G.armor > 0) { const absorb = Math.min(G.armor, dmg * 0.4); G.armor -= absorb; dmg -= absorb; }
     G.hp -= dmg; G.dmgFlash = Math.min(1, G.dmgFlash + 0.2 + dmg / 90);   /* 1.5.0: a lighter flash so the scene stays readable */ Sound.play('hurt');
     fire('hurt', { dmg, fromX, fromY });                        // 1.3.0: hosts can show where the hit came from
@@ -4785,13 +4810,14 @@ function play(container, project, opts) {
     const sway = Math.sin(G.bob * 0.5) * 0.012 + G.swX, lift = Math.abs(Math.cos(G.bob * 0.5)) * 0.01 - G.swY;
     const side = handSide();                                       // 1.3.2: -1 = left hand (Pro's other weapons), 1 = right
     wm.scale.x = side * Math.abs(wm.scale.z);                      // mirror the model, keeping its size (three.js flips the face winding itself)
-    wm.position.set(side * (0.14 + (side < 0 ? G.switchT * 0.9 : 0)) + sway, -0.15 - lift - G.switchT * 0.8 - G.recoil * 0.01, -0.36 + G.recoil * 0.05);   // swings in from the left
+    const tall = wCam.aspect < 0.85;                               // 3.0 rc2: portrait phones crop a wide gun, so pull the cannon inward
+    wm.position.set(side * ((tall ? 0.02 : 0.16) + (side < 0 ? G.switchT * 0.9 : 0)) + sway, (CAN ? (tall ? -0.30 : -0.18) : -0.15) - lift - G.switchT * 0.8 - G.recoil * 0.01, (CAN ? (tall ? -0.30 : -0.40) : -0.36) + G.recoil * 0.05);   // portrait: keep the cannon arm inside the narrow view
     wm.rotation.set(G.recoil * 0.12 + (G.cur === 0 && G.recoil > 0 ? G.recoil * -0.9 : 0) + G.swY * 2, G.swX * 3, -G.swX * 2);
     if (CAN) {                                                     // 1.5.0: reconfigure: the cannon rolls a half-turn and settles with a click (less dip than a gun swap)
       wm.position.y += G.switchT * 0.55;
       if (G.switchT > 0) { const k = 1 - G.switchT / 0.34; wm.rotation.z += Math.sin(k * Math.PI) * 1.35; wm.rotation.x -= Math.sin(k * Math.PI) * 0.25; }
       if (G.overT > 0 && CAN[modeI()].id === 'cal50') { wm.rotation.z += Math.sin(time * 40) * 0.02; wm.position.y -= 0.02; }
-      const md = CAN[modeI()], c = new THREE.Color(md.color), heat = md.id === 'cal50' ? (G.heat || 0) : 0;
+      const md = CAN[modeI()], c = new THREE.Color(md.id === 'cal50' ? 0xffffff : md.color), heat = md.id === 'cal50' ? (G.heat || 0) : 0;   // 3.0 rc2: .50 cal barrel lights read white
       if (heat > 0.05) c.lerp(new THREE.Color(0xff2a10), heat);
       wGlow.color.copy(c); wGlow.intensity = (0.12 + G.recoil * 0.25 + (G.empT > 0 ? 0.6 : 0)) * (G.switchT > 0 ? 0.4 : 1);
       if (!wm.userData.modeRings) {                              // two glowing collar rings near the muzzle carry the mode colour
@@ -4807,7 +4833,7 @@ function play(container, project, opts) {
     if (rl) { wm.position.y -= rl * 0.13; wm.rotation.x -= rl * 0.35; wm.rotation.z = rl * 0.6 * side; }
     updateShells(dt);
     if (wm.userData.flash.visible && G.recoil < 0.7) wm.userData.flash.visible = false;
-    if (wm.userData.glowMats) { if (CAN && wm.userData.modeCol) { const mc = wm.userData.modeCol, gk = 0.02 + G.recoil * 0.06 + (G.empT > 0 ? 0.1 : 0); wm.userData.glowMats.forEach(m => m.emissive.setRGB(mc.r * gk, mc.g * gk, mc.b * gk)); }   // 1.5.0: steady mode glow
+    if (wm.userData.glowMats) { if (CAN && wm.userData.modeCol) { const mc = wm.userData.modeCol, gk = 0.22 + 0.1 * Math.sin(time * 6) + G.recoil * 0.45 + (G.empT > 0 ? 0.35 : 0); wm.userData.glowMats.forEach(m => { m.emissive.copy(mc); if (m.emissiveIntensity != null) m.emissiveIntensity = gk; else m.emissive.multiplyScalar(gk); }); }   // 3.0 rc2: barrel lights pulse and brighten on fire, colour follows the mode
       else { const gk = G.recoil * 0.2; wm.userData.glowMats.forEach(m => m.emissive.setRGB(0.1 * gk, 0.6 * gk, 0.8 * gk)); } }  // cyan glow fades with the recoil
     wMuzzle.position.set(0.16 * side, -0.12, -0.7);
     const PF = postOn();

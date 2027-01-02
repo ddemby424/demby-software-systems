@@ -272,7 +272,9 @@ body.pro2 ::selection { background: var(--amber); color: var(--ink); }
   .fr-stage { height: 36vh; }
   .fr-hero-tag { display: none; }
   .fr-logo { font-size: 88px; }
-  .fr-head h2.fr-big { font-size: min(64px, 15vw); overflow-wrap: anywhere; }
+  .fr-head h2.fr-big, .fr-head h2 { font-size: min(64px, 12vw); overflow-wrap: anywhere; max-width: 100%; }
+  .fr-scores, .fr-hi { max-width: 100%; overflow-x: auto; }
+  .fr-hi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .fr-kick { letter-spacing: .16em; }
   .fr-item { min-height: 46px; } .fr-item b { font-size: 22px; }
   .fr-chgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

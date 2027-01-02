@@ -3,7 +3,7 @@
 import * as THREE from 'three';                                          // Three.js r128 (same pin as the game)
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';        // loads the .glb model file
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'; // drag to spin, pinch to zoom
-import { dressSuit, makeSuitEnv, PRO_CYAN } from './suit.js?v=2.4.0';   // 1.6.7: solid reflective suit colour
+import { dressSuit, makeSuitEnv, PRO_CYAN } from './suit.js?v=3.0.0-rc2';   // 1.6.7: solid reflective suit colour
 
 // mountPro(canvas, options) draws Pro inside a <canvas> and returns { ready, dispose }.
 //   options.src        path to the .glb (default: the slim suit next to this file)
