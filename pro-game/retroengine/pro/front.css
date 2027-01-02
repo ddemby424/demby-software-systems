@@ -469,3 +469,15 @@ body.pro2 .pj-visor { display: block !important; pointer-events: none; position:
   background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.38) 100%); }
 body.pro2 .fr-btn, body.pro2 .dfg-btn { letter-spacing: .14em; }
 body.pro2 .fr-ico { stroke-width: 1.6; }
+
+/* 2.3 save slots */
+.fr-slots { display: grid; gap: 10px; margin: 12px 0 8px; }
+.fr-slot { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center;
+  padding: 10px; border: 1px solid var(--line2); background: rgba(10,9,8,.55); }
+.fr-slot.empty { grid-template-columns: 1fr; cursor: pointer; min-height: 72px; }
+.fr-slot-thumb, .fr-slot-ph { width: 120px; height: 68px; object-fit: cover; background: #161310; border: 1px solid var(--line); display: block; }
+.fr-slot-body { display: grid; gap: 2px; }
+.fr-slot-body b { font: 800 20px/1 var(--disp); letter-spacing: .04em; }
+.fr-slot-body small { color: var(--dim); font-size: 11px; }
+.fr-slot-act { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 720px) { .fr-slot { grid-template-columns: 88px 1fr; } .fr-slot-act { grid-column: 1 / -1; flex-direction: row; } .fr-slot-thumb, .fr-slot-ph { width: 88px; height: 50px; } }

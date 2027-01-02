@@ -18,7 +18,7 @@ export function initInstall() {
     listeners.forEach(f => f());
   });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {   // file:// pages cannot have one
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}); });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js?v=' + APP_VERSION, { scope: './', updateViaCache: 'none' }).catch(() => {}); });   // 2.3: cache-bust the worker itself so an installed Fold app picks up the new build
   }
 }
 export function onInstallChange(f) { listeners.add(f); return () => listeners.delete(f); }
@@ -66,7 +66,7 @@ export function offlineStatus() {
 }
 
 // 1.6.4: the version of the code that is running right now (this file is loaded with the same ?v= as the rest of Pro).
-export const APP_VERSION = '2.2.0';
+export const APP_VERSION = '2.3.0';
 function cmpVer(a, b) {                                            // '1.6.10' > '1.6.9'
   const x = String(a).split('.').map(n => parseInt(n, 10) || 0), y = String(b).split('.').map(n => parseInt(n, 10) || 0);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; }

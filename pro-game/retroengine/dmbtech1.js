@@ -1,5 +1,5 @@
 /* =====================================================================
-   DMB Tech 1 v1.5.3 — standalone first-person engine for the browser.
+   DMB Tech 1 v1.5.4 — standalone first-person engine for the browser.
    ES module. Peer dependency: Three.js r128 (do not bundle).
    See README.md for the public API, .retro format, and import map.
    DMB Tech 1 — Darcy D. Demby, Chief Software Architect,
@@ -11,11 +11,11 @@ import { SkeletonUtils } from 'three/addons/utils/SkeletonUtils.js';
 // Module namespace objects are immutable; the runtime attaches loaders on THREE like the classic build did.
 const THREE = Object.assign({}, THREE_NS, { GLTFLoader, SkeletonUtils });
 
-export const VERSION = '1.5.3';
+export const VERSION = '1.5.4';
 
 export function createRuntime() {
 'use strict';
-const VERSION = '1.5.3';
+const VERSION = '1.5.4';
 const EYE = 0.62;            // eye height above the floor
 const PLAYER_R = 0.22;       // player collision radius (in cells)
 // Remote players: body height to match a real player's eye (EYE / 0.73, the Doom view-to-body ratio),
@@ -282,11 +282,11 @@ const TEX_DEFS = {
   polished_tile:   { name: 'Polished Tile',     rough: 0.22, metal: 0.05, bump: 1.4, clean: true },
   clean_metal:     { name: 'Brushed Aluminium', rough: 0.35, metal: 0.7,  bump: 1.6, clean: true },
   bright_panel:    { name: 'Bright Ceiling Lights', rough: 0.35, metal: 0.08, bump: 0.8, glow: true, clean: true },
-  marble:          { name: 'White Marble',      rough: 0.34, metal: 0.04, bump: 2.0, clean: true },
-  marble_veined:   { name: 'Veined Marble',     rough: 0.38, metal: 0.04, bump: 2.4, clean: true },
-  marble_stained:  { name: 'Stained Marble',    rough: 0.48, metal: 0.03, bump: 2.6, clean: true },
-  marble_dark:     { name: 'Dark Marble',       rough: 0.46, metal: 0.05, bump: 2.2, clean: true },
-  marble_shrine:   { name: 'Shrine Floor Marble', rough: 0.4, metal: 0.04, bump: 2.8, clean: true },   // 1.5.0: a host's darker, heavily veined stone floor (not in the editor's brush lists)
+  marble:          { name: 'Grey Marble',       rough: 0.62, metal: 0.03, bump: 2.0, clean: true },   // 1.5.4: mid-grey, matte. Near-white marble clipped on phones.
+  marble_veined:   { name: 'Veined Marble',     rough: 0.64, metal: 0.03, bump: 2.4, clean: true },
+  marble_stained:  { name: 'Stained Marble',    rough: 0.68, metal: 0.03, bump: 2.6, clean: true },
+  marble_dark:     { name: 'Dark Marble',       rough: 0.7,  metal: 0.03, bump: 2.2, clean: true },
+  marble_shrine:   { name: 'Shrine Floor Marble', rough: 0.72, metal: 0.03, bump: 2.8, clean: true },   // 1.5.0: a host's darker, heavily veined stone floor (not in the editor's brush lists)
   water:           { name: 'Shrine Water',      rough: 0.08, metal: 0.15, bump: 0.6, clean: true }
 };
 const WALL_TEXTURES = ['concrete', 'concrete_dark', 'brick', 'brick_weathered', 'metal_panel', 'tech', 'rust', 'hazard', 'tile', 'tile_dark', 'wood', 'server', 'grate', 'plate', 'fence', 'sidewalk', 'curb', 'riveted', 'vent', 'stained', 'lab_panel', 'office_wall', 'office_dark', 'med_wall', 'clean_metal', 'marble', 'marble_veined', 'marble_stained', 'marble_dark'];
@@ -313,7 +313,7 @@ function paintTexture(id, S) {
     riveted: [86, 90, 96], vent: [58, 62, 66], stained: [86, 80, 70], chevron: [64, 64, 62],
     lab_panel: [214, 218, 222], office_wall: [208, 206, 200], office_dark: [78, 74, 68], med_wall: [214, 222, 228], carpet: [86, 72, 58],
     polished_tile: [200, 206, 212], clean_metal: [168, 174, 180], bright_panel: [230, 234, 238],
-    marble: [238, 236, 232], marble_veined: [228, 226, 222], marble_stained: [214, 208, 200], marble_dark: [168, 164, 158], marble_shrine: [118, 108, 100], water: [36, 56, 58]
+    marble: [126, 122, 116], marble_veined: [118, 114, 108], marble_stained: [108, 102, 96], marble_dark: [86, 82, 78], marble_shrine: [104, 98, 92], water: [36, 56, 58]   // 1.5.4: mid-grey veined stone, not near-white. Pale marble blew out on phones even after light caps.
   }[id] || [100, 100, 100];
   for (let i = 0; i < S * S; i++) {
     let k = 0.75 + (n1[i] - 0.5) * 0.7 + (n2[i] - 0.5) * 0.35;
@@ -594,8 +594,8 @@ function paintTexture(id, S) {
     }
     case 'marble': case 'marble_veined': case 'marble_stained': case 'marble_dark': {
       // Veins: a few wandering dark strokes plus faint slab joints. Stained adds rust/blood patches.
-      const vein = id === 'marble_dark' ? 'rgba(20,16,14,.55)' : 'rgba(80,70,64,.55)';
-      const vein2 = id === 'marble_dark' ? 'rgba(140,130,120,.25)' : 'rgba(255,255,255,.18)';
+      const vein = id === 'marble_dark' ? 'rgba(20,16,14,.55)' : 'rgba(48,42,38,.62)';
+      const vein2 = id === 'marble_dark' ? 'rgba(140,130,120,.18)' : 'rgba(168,160,150,.16)';   // 1.5.4: no white vein highlight on the lighter stones
       c.lineCap = 'round';
       for (let i = 0; i < (id === 'marble_veined' ? 14 : 8); i++) {
         c.strokeStyle = i % 2 ? vein2 : vein; c.lineWidth = (0.6 + R() * 1.8) * u;
@@ -710,6 +710,13 @@ else {
 gl_FragColor.rgb *= reAO;
 #include <tonemapping_fragment>`);
 }
+// 1.5.4: after ACES, marble cannot leave the shader brighter than mid-grey. Phone Auto often drops the
+// post stack, so this ceiling has to live on the material, not in the bloom / grade pass.
+function marbleAoShader(sh) {
+  aoShader(sh);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>',
+    'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(0.70));\n#include <dithering_fragment>');
+}
 // Rim light: a cool fresnel edge so enemies separate from dark walls at any distance.
 // 1.6.1: opts.key adds a soft overhead "key light" (diffuse colour lit by how much the surface faces up), and
 // opts.spec a fake glint from a light above and in front, so armour plates read as shaped even in dark rooms.
@@ -741,9 +748,13 @@ function getMaterial(id) {
     normalMap: canvasTex(normalFromCanvas(cv.color, def.bump), false),
     roughness: def.rough, metalness: def.metal
   });
-  m.normalScale.set(1.18, 1.18); m.onBeforeCompile = aoShader; m.customProgramCacheKey = () => 'ao' + (def.alpha ? 'A' : '');   // 1.5.3: a little more bump so walls and floors read as material, not flat paint
+  m.normalScale.set(1.18, 1.18);
+  const marble = String(id).indexOf('marble') === 0;
+  m.onBeforeCompile = marble ? marbleAoShader : aoShader;   // 1.5.4: marble also gets a hard output ceiling (phones with no post stack)
+  m.customProgramCacheKey = () => (marble ? 'aoMarble' : 'ao') + (def.alpha ? 'A' : '');   // 1.5.3: a little more bump so walls and floors read as material, not flat paint
   if (def.alpha) { m.alphaTest = 0.5; m.transparent = false; m.side = THREE.DoubleSide; m.depthWrite = true; }
   if (cv.glow) { m.emissiveMap = canvasTex(cv.glow, true); m.emissive = new THREE.Color(0xffffff); m.emissiveIntensity = id === 'bright_panel' ? 0.8 : id === 'light_panel' ? 0.42 : 0.95; }
+  m.userData.texId = id;                                         // 1.5.4: Pro's PBR look reads this to swap in a photo map
   return (matCache[key] = m);
 }
 
@@ -2255,8 +2266,12 @@ function aoWallMat(tex, wh) {
     sh.fragmentShader = 'varying float vAoY;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>',
       'float aoK = smoothstep(0.0, 0.42, vAoY);\n  gl_FragColor.rgb *= mix(' + (soft ? '0.62' : '0.4') + ', 1.0, aoK) * mix(' + (soft ? 'vec3(0.86, 0.87, 0.9)' : 'vec3(0.74, 0.66, 0.54)') + ', vec3(1.0), smoothstep(0.0, 0.16, vAoY));\n' +
       '  gl_FragColor.rgb *= 1.0 - 0.32 * smoothstep(' + (wh - 0.16).toFixed(3) + ', ' + wh.toFixed(3) + ', vAoY);\n#include <tonemapping_fragment>');
+    if (String(tex).indexOf('marble') === 0) {   // 1.5.4: wall AO replaces the material shader, so the marble ceiling is applied here too
+      sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>',
+        'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(0.70));\n#include <dithering_fragment>');
+    }
   };
-  m.customProgramCacheKey = () => 'wallAO' + wh.toFixed(3) + (soft ? 's' : '');
+  m.customProgramCacheKey = () => 'wallAO' + wh.toFixed(3) + (soft ? 's' : '') + (String(tex).indexOf('marble') === 0 ? 'M' : '');
   return (aoCache[key] = m);
 }
 function buildLevelMeshes(L, group) {
@@ -2595,6 +2610,16 @@ function play(container, project, opts) {
     renderer.toneMappingExposure = (P.exposure != null ? +P.exposure : 1.0) * lx('exposure', 1);
     // 1.5.3: Low / Auto-shed quality has no highlight roll-off, so a host can pull exposure down a notch (Pro's shrine).
     if (LXo.lowExposure != null && (Q() === QUALITY.low || postShed)) renderer.toneMappingExposure *= +LXo.lowExposure;
+    // 1.5.4: any marble level gets a hard exposure + light cap on EVERY quality tier, including phone Auto with no post stack.
+    const marbleHere = (() => { const hit = t => t && String(t).indexOf('marble') === 0; if (hit(P.floorTex) || hit(P.ceilTex)) return true; for (let i = 0; i < W * Hh; i++) if (hit(L.wall[i]) || hit(L.floor[i]) || hit(L.ceil[i])) return true; return false; })();
+    const marbleLevel = marbleHere || !!LXo.marbleCap;
+    if (marbleLevel) {
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;   // 1.5.4: keep ACES even if a phone path dropped post
+      FIXI = Math.min(FIXI, LXo.marbleFixtures != null ? +LXo.marbleFixtures : 0.72);
+      hemi.intensity = Math.min(hemi.intensity, LXo.marbleAmbient != null ? +LXo.marbleAmbient : 0.55);
+      moon.intensity = Math.min(moon.intensity, LXo.marbleSun != null ? +LXo.marbleSun : 0.42);
+      bodyLight.intensity = Math.min(bodyLight.intensity, 0.28);
+    }
     if (LX.glow != null) world.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(mm => {   // glowing accents (panels, strips, signs) burn brighter
       if (!mm || !mm.emissive || !(mm.emissiveIntensity > 0)) return; if (mm.userData.ei0 == null) mm.userData.ei0 = mm.emissiveIntensity; mm.emissiveIntensity = mm.userData.ei0 * +LX.glow; }); });
     const muzzle = new THREE.PointLight(0xffb060, 0, 2.4, 2); scene.add(muzzle);
@@ -2614,6 +2639,7 @@ function play(container, project, opts) {
       points: 0, pack: { med: 0, cell: 0, ammo: 0 }, graceT: 0, lastHurt: -99, regenOn: false, rebuildT: 0, rebuildTo: 0   // 1.3.3 survival layer
     };
     G = g;
+    if (marbleLevel) { G.marbleHere = true; refreshMarbleExposure(); }   // 1.5.4: cap after G exists so Auto can re-apply it when the post stack sheds
     if (opts.spawnPoint && isFinite(opts.spawnPoint.x) && isFinite(opts.spawnPoint.y)) {
       const s = opts.spawnPoint;
       g.px = +s.x; g.py = +s.y; g.yaw = +s.r || 0;
@@ -3054,7 +3080,8 @@ function play(container, project, opts) {
       const hx = G.px + dx * bt, hy = G.py + dy * bt, hz = eyeZ + tp * bt;
       if (best && best.def) { const am = w.armorMul && armoured(best) ? w.armorMul : 1; damageEnemy(best, w.dmg * am, true); anyHit = true; sparks(hx, hz, hy, am > 1 ? 9 : 5, am > 1 ? 0xffd25a : 0xff5a2a); }
       else if (best) { if (best.hp) damageProp(best, w.dmg); sparks(hx, hz, hy, 4, 0xffd080); }
-      else { sparks(hx - dx * 0.02, clamp(hz, 0.02, G.L.props.wallH), hy - dy * 0.02, 6, 0xffd080); smoke(hx - dx * 0.05, hz, hy - dy * 0.05, 2); }
+      else { sparks(hx - dx * 0.02, clamp(hz, 0.02, G.L.props.wallH), hy - dy * 0.02, 6, 0xffd080); smoke(hx - dx * 0.05, hz, hy - dy * 0.05, 2);
+        fire('impact', { x: hx, y: hy, z: clamp(hz, 0.02, G.L.props.wallH), nx: -dx, ny: -dy, tex: (G.L.wall[Math.floor(hy) * G.W + Math.floor(hx)] || 'concrete'), wall: true }); }   // 1.5.4: hosts can add material debris
     }
     if (anyHit) { G.hitT = 0.12; Sound.play('hit'); }
   }
@@ -3961,7 +3988,8 @@ function play(container, project, opts) {
       if (p.kind === 'rocket' || p.kind === 'law') rocketTrail(p, dt);
       if (hit || p.life <= 0) {
         if (p.splash) explode(p.x - p.vx * 0.01, p.y - p.vy * 0.01, p.z, p.owner === 'remote' ? 0 : p.dmg, p.splash, p.owner, 'r');
-        else sparks(p.x, p.z, p.y, 8, p.kind === 'plasma' ? 0x7cff4f : 0xff6a30);
+        else { sparks(p.x, p.z, p.y, 8, p.kind === 'plasma' ? 0x7cff4f : 0xff6a30);
+          fire('impact', { x: p.x, y: p.y, z: p.z, nx: 0, ny: 1, tex: (G.L.wall[Math.floor(p.y) * G.W + Math.floor(p.x)] || G.L.props.floorTex || 'concrete'), wall: true }); }
         G.scene.remove(p.mesh); G.projectiles.splice(i, 1); continue;
       }
       if (p.vis) p.mesh.position.set(p.vis.x, p.vis.z, p.vis.y); else p.mesh.position.set(p.x, p.z, p.y);
@@ -4691,6 +4719,7 @@ function play(container, project, opts) {
       if (!l) { pl.intensity = 0; return; }
       pl.position.set(l.x, l.z, l.y); pl.color.copy(l.color); pl.distance = l.radius * FIXR;
       let k = Math.min(Math.min(l.intensity, 2.2) * 1.45 * FIXI, (opts.lighting && opts.lighting.fixtureMax) || 99);   // 1.5.2: lighting.fixtureMax caps the brightest fixtures only (Pro's shrine marble)   // (1.3.4: opts.lighting.fixtures / fixtureRange)   // capped: close-up walls never blow out to white
+      if (opts.lighting && (opts.lighting.marbleCap || opts.lighting.fixtureMax != null)) k = Math.min(k, opts.lighting.fixtureMax != null ? +opts.lighting.fixtureMax : 1.15);
       if (l.flicker) { const f = Math.sin(time * 13 + l.seed) * Math.sin(time * 7.3 + l.seed * 2); k *= f > 0.75 ? 0.25 : 0.85 + f * 0.15; }
       pl.intensity = k;
     });
@@ -4789,9 +4818,28 @@ function play(container, project, opts) {
   }
   // 1.4.0 post stack: on for Medium / High when the host asks for it (opts.post), never on Low. Grade comes from opts.post.grade.
   let postShed = false;   // 1.5.1: Auto quality drops the post stack when even the lowest render scale can't hold the frame rate
+  function refreshMarbleExposure() {
+    // 1.5.4: Auto can shed the post stack after the chapter has already loaded. Re-apply the marble exposure cap then,
+    // including a tighter Low / shed cap, so a phone that drops post cannot keep the brighter Medium exposure.
+    const LXo = opts.lighting || {}, P = (G && G.L && G.L.props) || {};
+    const lx = (k, d) => (LXo[k] == null ? d : +LXo[k]);
+    let e = (P.exposure != null ? +P.exposure : 1.0) * lx('exposure', 1);
+    if (LXo.lowExposure != null && (Q() === QUALITY.low || postShed)) e *= +LXo.lowExposure;
+    if ((G && G.marbleHere) || LXo.marbleCap) {
+      e = Math.min(e, LXo.marbleExposure != null ? +LXo.marbleExposure : 0.70);
+      if (Q() === QUALITY.low || postShed) e = Math.min(e, LXo.marbleLowExposure != null ? +LXo.marbleLowExposure : 0.62);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    }
+    renderer.toneMappingExposure = e;
+  }
   function postOn() {
     if (!opts.post || Q() === QUALITY.low || postShed) return null;
     if (!POST) { try { POST = makePost(renderer); POST.setGrade(opts.post.grade); } catch (e) { opts.post = null; return null; } }
+    if (opts.lighting && (opts.lighting.marbleCap || opts.lighting.fixtureMax != null)) {
+      POST.comp.bloom.value = Math.min(POST.comp.bloom.value, 0.08);   // 1.5.4: bloom never lifts marble back to white
+      POST.comp.gain.value = Math.min(POST.comp.gain.value, 1.0);
+      POST.comp.hi.value = Math.max(POST.comp.hi.value, 0.55);         // extra highlight roll-off when the post stack is on
+    }
     return POST;
   }
 
@@ -5160,7 +5208,7 @@ function play(container, project, opts) {
       adT += (now - adLast) / 1000; adN++;
       if (adT >= 2) { const f = adN / adT, o = dynScale;
         if (f < 45) dynScale = Math.max(0.5, dynScale - (f < 30 ? 0.2 : 0.1)); else if (f > 57) dynScale = Math.min(1, dynScale + 0.05);
-        if (dynScale <= 0.5 && f < 30 && opts.post && !postShed) postShed = true;   // 1.5.1
+        if (dynScale <= 0.5 && f < 30 && opts.post && !postShed) { postShed = true; refreshMarbleExposure(); }   // 1.5.1; 1.5.4 re-cap marble when post drops
         if (o !== dynScale) resize(); adT = adN = 0; }
     } else adT = adN = 0;
     adLast = now;
@@ -5188,7 +5236,7 @@ function play(container, project, opts) {
     packUse: id => packUse(id), packAdd: id => packAdd(id), suitRebuild: () => suitRebuild(), openPack: () => openPack(), addPoints: (n, why) => addPoints(n, why),   // 1.3.3 survival layer
     endGrace: () => endGrace(),
     damagePlayer: (dmg, x, y) => { if (G && dmg > 0) damagePlayer(dmg, x, y); },   // 1.3.3: multiplayer hits from another player / the host's boss (was missing, so PvP hits never landed)
-    checkpoint: { save: why => G && saveCp(why || 'manual'), load: () => loadCp(), get: () => CP },   // 1.5.0
+    checkpoint: { save: why => G && saveCp(why || 'manual'), load: () => loadCp(), get: () => CP, restore: c => { if (!c) return false; CP = c; return loadCp(); } },   // 1.5.0; 1.5.4 restore = Pro save slots
     cannon: CAN ? { modes: CAN, index: () => modeI(), select: k => selectMode(k), cycle: d => cycleWeapon(d || 1) } : null,   // 1.5.0
     explodeAt: (x, y, z, rad) => { if (G) explode(x, y, z, 0, rad || 1.9, 'remote'); },
     sparks: (x, y, z, n, color) => sparks(x, z, y, n, color), begin, pause, loadLevel, selectWeapon, shoot: () => shoot(), startReload: () => startReload(), weaponMeshes, music: TP, get dynScale() { return dynScale; }, set dynScale(v) { dynScale = v; resize(); }, toggleFullscreen, damagePlayer, levelComplete,
@@ -5218,6 +5266,11 @@ function play(container, project, opts) {
     killMinions() { if (!G) return 0; let n = 0; G.enemies.forEach(e => { if ((!e.def || !e.def.boss) && e.state !== 'dead') { damageEnemy(e, 9999); n++; } }); return n; },
     awakenBoss() { if (G) G.combat = true; const b = G && G.enemies.find(e => e.def && e.def.boss); if (b && b.state === 'seated') { b.state = 'rising'; b.t = 0; msg('THE MINOTAUR AWAKENS'); } return b; },
     setPlayer(x, y, z, yaw) { if (!G) return; G.px = x; G.py = y; if (z != null) G.pz = z; if (yaw != null) G.yaw = yaw; },
+    shedPost() {   // 1.5.4 QA: drop the post stack the way phone Auto does when the frame rate falls, then re-cap marble exposure
+      postShed = true; refreshMarbleExposure();
+      return { postShed, exposure: renderer.toneMappingExposure, tone: renderer.toneMapping, post: !(!opts.post || Q() === QUALITY.low || postShed) };
+    },
+    postState() { return { postShed, quality: S.quality, autoTier: AUTO_TIER, exposure: renderer.toneMappingExposure, tone: renderer.toneMapping, post: !(!opts.post || Q() === QUALITY.low || postShed), marble: !!(G && G.marbleHere), pr: renderer.getPixelRatio() }; },
     forceWarp() { const b = G && G.enemies.find(e => e.def && e.def.boss); if (!b) return null; const dest = pickWarpNear(G.px, G.py, 2.5); showWarpTelegraph(dest.x, dest.y, dest.z + 0.02); b.state = 'warping'; b.t = 0; b.warpTo = dest; return dest; },
     forcePalm() { const b = G && G.enemies.find(e => e.def && e.def.boss); if (!b) return; const mz = b.z + b.def.h * 0.62, dx = G.px - b.x, dy = G.py - b.y, tz = G.pz + 0.45, d3 = Math.max(0.2, Math.hypot(dx, dy, tz - mz)); spawnProj('enemy', 'palm', b.x, b.y, mz, dx / d3, dy / d3, (tz - mz) / d3, 7.5, 0, 0); }
   };

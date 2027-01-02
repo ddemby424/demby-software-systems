@@ -28,7 +28,7 @@
  *   session.disconnect();
  */
 
-import { connect } from './mp.js?v=2.2.0';   // 1.6.1: cache-busted, same URL as lobby.js
+import { connect } from './mp.js?v=2.3.0';   // 1.6.1: cache-busted, same URL as lobby.js
 
 function findCreate(engine) {
   if (!engine) return null;

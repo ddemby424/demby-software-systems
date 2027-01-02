@@ -1,22 +1,29 @@
 // PRO — a standalone game built with DMB Tech 1 and RetroEngine (ten chapters, Lab -> Offices -> Marble Shrine -> broadcast).
-// 1.6.1: every local import carries ?v=2.2.0 so phones never mix a cached old module with new ones.
+// 1.6.1: every local import carries ?v=2.3.0 so phones never mix a cached old module with new ones.
 // This page only *hosts* DMB Tech 1: it loads the ten chapter maps, adds story cards between them,
 // seals each exit until that level's goal is met, and saves how far you got in localStorage.
-import { createRuntime } from '../dmbtech1.js?v=2.2.0';          // the DMB Tech 1 engine (same file the editor uses)
-import { mountPro } from './viewer.js?v=2.2.0';                  // Pro's turntable for the intro and ending cards
-import { sprayTitle } from './spray.js?v=2.2.0';                 // spray-paints the PRO title on the splash
-import { installJuice } from './juice.js?v=2.2.0';
-import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=2.2.0';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
-import { installMultiplayer } from '../mp/mp-app.js?v=2.2.0';         // 1.6.7: the lobby lives inside Pro, never the editor
-import { installFront, gradeOf } from './front.js?v=2.2.0';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
-import { installAtmos } from './atmos.js?v=2.2.0';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
-import { installDress } from './dress.js?v=2.2.0';                // 2.2: procedural posters, notices and resistance graffiti
+import { createRuntime } from '../dmbtech1.js?v=2.3.0';          // the DMB Tech 1 engine (same file the editor uses)
+import { mountPro } from './viewer.js?v=2.3.0';                  // Pro's turntable for the intro and ending cards
+import { sprayTitle } from './spray.js?v=2.3.0';                 // spray-paints the PRO title on the splash
+import { installJuice } from './juice.js?v=2.3.0';
+import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=2.3.0';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
+import { installMultiplayer } from '../mp/mp-app.js?v=2.3.0';         // 1.6.7: the lobby lives inside Pro, never the editor
+import { installFront, gradeOf } from './front.js?v=2.3.0';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
+import { installAtmos } from './atmos.js?v=2.3.0';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
+import { installDress } from './dress.js?v=2.3.0';                // 2.2: procedural posters, notices and resistance graffiti
+import { installLook } from './look.js?v=2.3.0';                  // 2.3: PBR maps, PMREM env, High shadows, light shafts
+import { installKit } from './kit.js?v=2.3.0';                    // 2.3: instanced trim, pipes, vents, visual crates
+import { installImpact } from './impact.js?v=2.3.0';              // 2.3: material debris, dust, fading holes (client-side only)
+import { migrateLegacy, activeIndex, setActive, listSlots, readSlot, writeSlot, deleteSlot, captureRun, thumbFromCanvas } from './saves.js?v=2.3.0';
 
 initInstall();                                           // 1.6.1: catch beforeinstallprompt early + register sw.js
 const RT = createRuntime();                              // one engine instance for the whole campaign
 const JUICE = installJuice(RT, { levels: () => (CFG ? CFG.levels : []) });   // modern-feel layer (pro/juice.js)
 const ATMOS = installAtmos(RT);                          // 2.1: alarms + searchlights (pro/atmos.js), driven by each chapter's "atmos" in campaign.json
 const DRESS = installDress();                            // 2.2: wall posters / graffiti, placed once per chapter
+const LOOK = installLook();                              // 2.3: PBR + environment
+const KIT = installKit();                                // 2.3: wall kit
+const IMPACT = installImpact();                          // 2.3: hit feedback
 // 2.1: Marble Shrine pale marble colour (campaign.json "marbleTint"). The wall/column materials are cached and shared
 // with other chapters (Catacomb Relay uses marble_dark walls), so the shrine gets tinted copies, never the shared ones.
 const MARBLE_TINTED = new WeakSet();
@@ -65,16 +72,18 @@ function emptySave() { return { level: 0, done: false, cleared: [], farthest: 0,
 function loadSave() {
   const fresh = emptySave();
   try {
-    const s = JSON.parse(localStorage.getItem(CFG.saveKey));
+    migrateLegacy();
+    const slot = readSlot(activeIndex());
+    const s = slot || JSON.parse(localStorage.getItem(CFG.saveKey));
     if (!s) return fresh;
-    // v2: { version: 2, slug, done }. v3 adds cleared[] + farthest + mp.
+    // v2: { version: 2, slug, done }. v3 adds cleared[] + farthest + mp. v4 is a 2.3 slot.
     const i = indexOfSlug(s.slug);
     const level = i < 0 ? 0 : i;
     const cleared = Array.isArray(s.cleared) ? s.cleared.filter(x => indexOfSlug(x) >= 0) : [];
     const farthest = Math.max(level, Number(s.farthest) || 0, ...cleared.map(indexOfSlug));
     const mp = s.mp && typeof s.mp === 'object' ? { players: Math.min(8, Math.max(1, s.mp.players || 8)), mode: s.mp.mode === 'pvp' ? 'pvp' : 'coop', slug: s.mp.slug || '' } : fresh.mp;
     const grades = s.grades && typeof s.grades === 'object' ? s.grades : {};   // 2.0: best grade per chapter slug
-    return { level, done: !!s.done, cleared, farthest, grades, mp };
+    return { level, done: !!s.done, cleared, farthest, grades, mp, checkpoint: s.checkpoint || null, score: s.score || 0, ammo: s.ammo || null, keys: s.keys || {}, difficulty: s.difficulty, suit: s.suit, playTime: s.playTime || 0, thumb: s.thumb || '' };
   } catch (e) { return fresh; }
 }
 function writeSave(s) {
@@ -86,7 +95,18 @@ function writeSave(s) {
   if (s && s.mp) cur.mp = Object.assign({}, cur.mp, s.mp);
   if (s && s.grades) cur.grades = Object.assign({}, cur.grades, s.grades);
   cur.farthest = Math.max(cur.farthest || 0, cur.level || 0);
-  try { localStorage.setItem(CFG.saveKey, JSON.stringify({ version: SAVE_VERSION, slug: slugOf(cur.level), done: !!cur.done, cleared: cur.cleared || [], farthest: cur.farthest || 0, grades: cur.grades || {}, mp: cur.mp })); } catch (e) {}
+  const blob = { version: SAVE_VERSION, slug: slugOf(cur.level), done: !!cur.done, cleared: cur.cleared || [], farthest: cur.farthest || 0, grades: cur.grades || {}, mp: cur.mp };
+  try { localStorage.setItem(CFG.saveKey, JSON.stringify(blob)); } catch (e) {}   // keep the old key in sync with the active slot
+  writeSlot(activeIndex(), Object.assign({}, blob, {
+    checkpoint: s && 'checkpoint' in s ? s.checkpoint : cur.checkpoint,
+    score: s && s.score != null ? s.score : cur.score,
+    ammo: s && s.ammo ? s.ammo : cur.ammo,
+    keys: s && s.keys ? s.keys : cur.keys,
+    difficulty: (RT.S && RT.S.difficulty) || cur.difficulty || 'normal',
+    suit: (RT.S && RT.S.playerModel) || cur.suit || 'pro_cyan',
+    playTime: s && s.playTime != null ? s.playTime : cur.playTime,
+    thumb: s && s.thumb ? s.thumb : cur.thumb
+  }));
 }
 function markCleared(index) {
   const s = loadSave();
@@ -136,9 +156,19 @@ function exitGate(G) {
 }
 
 /* ---------- starting and leaving the game ---------- */
-function startAt(index) {
+function visualTick(index, arg) {
+  const slug = slugOf(index), low = LOOK.tier(handle) === 'lo';
+  tintShrineMarble(handle); LOOK.tick(handle, slug); KIT.tick(handle, slug, low);
+  ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slug); IMPACT.tick(handle, arg);
+}
+function persistRun() {
+  if (!handle || !handle.game) return;
+  const canvas = handle.renderer && handle.renderer.domElement;
+  writeSave(Object.assign(captureRun(handle), { thumb: thumbFromCanvas(canvas), playTime: handle.game.time || 0 }));
+}
+function startAt(index, resume) {
   hideCard(); if (FRONT) FRONT.hide();
-  if (handle) { ATMOS.stop(); JUICE.detach(); try { handle.destroy(); } catch (e) {} handle = null; }
+  if (handle) { persistRun(); ATMOS.stop(); JUICE.detach(); try { handle.destroy(); } catch (e) {} handle = null; }
   const vm = CFG.viewModel;                                   // Pro's own arm cannon as the first-person Pulse Cannon
   const project = { name: CFG.name, levels: LEVELS, models: vm ? { [vm.slot]: Object.assign({}, vm, { src: new URL(vm.src, import.meta.url).href }) } : {} };  // src made absolute; len/flip/off size and aim it
   handle = RT.play(host, project, {
@@ -164,11 +194,17 @@ function startAt(index) {
     lighting: CFG.lighting ? Object.assign({}, CFG.lighting, CFG.levels[index].lighting || {}) : null,   // 1.6.4: brighter ambient, bounce, fixtures and glowing accents (a chapter can tune its own)
     pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }],
     onMenu: id => { if (id === 'install') installClick(); },
-    onQuit: () => { ATMOS.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
-    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slugOf(index)); } if (ev === 'won') { ATMOS.stop(); levelDone(arg); } }  // 'won' fires when you step on an open exit pad
+    onQuit: () => { persistRun(); ATMOS.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
+    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (ev === 'tick') visualTick(index, arg); if (ev === 'checkpoint') persistRun(); if (ev === 'won') { ATMOS.stop(); persistRun(); levelDone(arg); } }  // 'won' fires when you step on an open exit pad
   });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);   // Pro HUD + feel layer for this run
+  IMPACT.bind(handle, LOOK.tier(handle) === 'lo');
   writeSave({ level: index, done: false });                   // remember the chapter you are on
+  if (resume && resume.checkpoint && handle.checkpoint && handle.checkpoint.restore) {
+    try { handle.checkpoint.restore(resume.checkpoint); handle.begin(); } catch (e) {}
+  }
+  if (resume && resume.suit && RT.S) { RT.S.playerModel = resume.suit; RT.saveSettings && RT.saveSettings(); }
+  if (resume && resume.difficulty && RT.S) { RT.S.difficulty = resume.difficulty; RT.saveSettings && RT.saveSettings(); }
 }
 function chapterStats() {                                    // 1.6.3: points / score for the summary cards
   const G = handle && handle.game; if (!G) return [];
@@ -402,7 +438,7 @@ function startAtMp(index, extra) {
     onMenu: id => { if (id === 'install') installClick(); },
     onQuit: () => { ATMOS.stop(); JUICE.detach(); if (handle) { try { handle.destroy(); } catch (e) {} handle = null; } closeLobbyUi(); titleCard(); },
     onEvent: (ev, arg) => {
-      JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slugOf(index)); } if (ev === 'won') { ATMOS.stop(); markCleared(index); }
+      JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (ev === 'tick') visualTick(index, arg); if (ev === 'won') { ATMOS.stop(); markCleared(index); }
       // 2.0 r3: drive the room like the editor does. Pro never forwarded these, so the Ready countdown never reached FIGHT!,
       // poses only moved on the relay's own messages, and co-op kills / rockets / boss moves never reached the other players.
       if (!MP || !extra || !(extra.multiplayer || extra.coop)) return;
@@ -505,12 +541,21 @@ function splashReady() {                                      // everything load
 }
 async function boot() {
   try {
-    CFG = await (await fetch('campaign.json', { cache: 'no-cache' })).json();
+    CFG = await (await fetch('campaign.json?v=2.3.0', { cache: 'no-store' })).json();
     dropOldSaves();                                           // 1.6.1: forget the pre-1.6.1 save (wrong chapter index)
     registerProEnemies();                                     // 1.6.0: troopers + Dystopia drones, Pro's runtime only
     FRONT = installFront({ RT, version: CFG.version, cfg: () => CFG, save: () => loadSave(), write: s => writeSave(s), slugOf, isInstalled,
       onSetting: (k, v) => { if (k === 'touchLayout') document.body.classList.toggle('lefty', v === 'lefty'); },
-      act: { deploy: i => startAt(i), openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard } });
+      slots: {
+        list: () => listSlots(),
+        pick: (i, mode) => {
+          setActive(i);
+          if (mode === 'new') { deleteSlot(i); writeSlot(i, { slug: slugOf(0), difficulty: RT.S.difficulty, suit: RT.S.playerModel || 'pro_cyan' }); briefCard(0); }
+          else { const s = readSlot(i); if (!s) return briefCard(0); if (s.difficulty) RT.S.difficulty = s.difficulty; if (s.suit) RT.S.playerModel = s.suit; briefCard(indexOfSlug(s.slug) < 0 ? 0 : indexOfSlug(s.slug)); }
+        },
+        remove: i => { deleteSlot(i); if (activeIndex() === i) writeSave({ level: 0, done: false, cleared: [], farthest: 0 }); }
+      },
+      act: { deploy: i => { const s = loadSave(); startAt(i, s.checkpoint && indexOfSlug((s.checkpoint && CFG.levels[s.checkpoint.index] && slugOf(s.checkpoint.index)) || '') === i ? s : null); }, openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard } });
     document.body.classList.toggle('lefty', RT.S.touchLayout === 'lefty');
     await applyAssetHooks();                                  // 1.6.0: drop-in Meshy models (minotaur, community prop)
     total = 1 + CFG.levels.length + 2;                        // campaign.json + each map + suit + cannon
@@ -541,6 +586,9 @@ async function boot() {
     filesReady = true; $('sp-fill').style.width = '100%';
     if (!sprayed) $('sp-status').textContent = 'READY';      // still painting: wait for the last stroke
     maybeReady();
+    // 2.3: if the live version.json is newer than this build, take the new service worker and reload.
+    // An installed Fold app was keeping an old copy after earlier marble fixes.
+    checkLatest().then(v => { if (v && v.state === 'update' && v.latest) updateNow(v.latest); }).catch(() => {});
   } catch (e) {
     splash.style.display = 'none';
     showCard({ kind: 'error', title: 'COULD NOT LOAD', lines: ['The game files did not load: ' + e.message, 'Check your connection and reload.'] });

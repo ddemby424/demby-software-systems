@@ -2,7 +2,7 @@
 // Art direction: Pandemonium Inc. corporate horror. Near-black, bone white, hazard amber, one blood-red accent.
 // Fonts (SIL OFL, self-hosted in assets/fonts): Big Shoulders Display for display type, IBM Plex Mono for text.
 // Everything here is plain DOM + CSS; the hero is the live 3D suit (viewer.js) standing in a lit CSS set.
-import { mountPro } from './viewer.js?v=2.2.0';
+import { mountPro } from './viewer.js?v=2.3.0';
 
 const ICON = {   // one consistent 24px line-icon set (2px stroke, square caps)
   play: '<path d="M7 4l12 8-12 8z"/>',
@@ -135,8 +135,8 @@ export function installFront(o) {
     const resume = (at > 0 || (s.cleared && s.cleared.length)) && !s.done;
     let n = 1; const N = () => pad2(n++);
     const items = [];
-    if (resume) items.push(item('cont', N(), 'Continue', 'CH ' + pad2(at + 1) + ' · ' + clean(L[at].name), 'cont', true));
-    items.push(item('new', N(), resume ? 'New Game' : 'New Game', resume ? 'Restart from Chapter 01' : 'Chapter 01 · ' + clean(L[0].name), 'play', !resume));
+    if (resume) items.push(item('cont', N(), 'Continue', 'Pick a save slot', 'cont', true));
+    items.push(item('new', N(), 'New Game', 'Pick a save slot · Chapter 01', 'play', !resume));
     items.push(item('chapters', N(), 'Chapters', (s.cleared || []).length + ' / ' + L.length + ' cleared', 'grid'));
     items.push(item('mp', N(), 'Multiplayer', 'Co-op or versus · 1–8 players', 'users'));
     items.push(item('options', N(), 'Options', 'Difficulty · audio · controls · graphics', 'gear'));
@@ -156,8 +156,8 @@ export function installFront(o) {
       </div>`);
     on('[data-go]', el => {
       const g = el.dataset.go;
-      if (g === 'cont') brief(at);
-      else if (g === 'new') { o.write({ level: 0, done: false }); brief(0); }
+      if (g === 'cont') slots('cont');
+      else if (g === 'new') slots('new');
       else if (g === 'chapters') chapters();
       else if (g === 'mp') { hide(); o.act.openMP(); }
       else if (g === 'options') options(main);
@@ -166,6 +166,58 @@ export function installFront(o) {
       else if (g === 'install') o.act.install();
       else if (g === 'codes') codes();
       else if (g === 'suit') o.act.preview();
+    });
+  }
+
+  /* ---------- 2.3 SAVE SLOTS (New Game / Continue pick one of three) ---------- */
+  function fmtWhen(t) {
+    if (!t) return '—';
+    try { return new Date(t).toLocaleString([], { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return '—'; }
+  }
+  function fmtPlay(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + pad2(s % 60); }
+  function slots(mode) {
+    const cfg = o.cfg(), L = cfg.levels, list = (o.slots && o.slots.list()) || [];
+    const tiles = [0, 1, 2].map(i => {
+      const s = list[i] || { empty: true };
+      if (s.empty || !s.slug) {
+        return `<button class="fr-slot empty" data-slot="${i}" data-mode="${mode}"><i class="fr-chn">${pad2(i + 1)}</i><b>Empty slot</b><small>No run saved</small></button>`;
+      }
+      const idx = Math.max(0, L.findIndex(lv => (lv.file || '').replace(/\.retro$/, '') === s.slug));
+      const name = clean((L[idx] && L[idx].name) || s.slug);
+      const thumb = s.thumb ? `<img class="fr-slot-thumb" src="${esc(s.thumb)}" alt="">` : `<i class="fr-slot-ph"></i>`;
+      return `<div class="fr-slot" data-slot="${i}">
+        ${thumb}
+        <div class="fr-slot-body"><i class="fr-chn">${pad2(i + 1)}</i><b>${esc(name)}</b>
+          <small>CH ${pad2(idx + 1)} · ${(s.cleared || []).length} cleared · score ${(s.score || 0).toLocaleString()}</small>
+          <small>Play ${fmtPlay(s.playTime)} · ${esc(fmtWhen(s.savedAt))}</small>
+          <small>${esc((s.difficulty || 'normal').toUpperCase())} · ${esc((s.suit || 'pro_cyan').replace('pro_', ''))}</small></div>
+        <div class="fr-slot-act">
+          <button class="fr-btn pri" data-use="${i}" data-mode="${mode}">${mode === 'new' ? 'Overwrite' : 'Load'}</button>
+          <button class="fr-btn ghost" data-del="${i}">Delete</button>
+        </div></div>`;
+    }).join('');
+    show('slots', `
+      <div class="fr-head">${kicker(mode === 'new' ? 'NEW FILE' : 'CONTINUE FILE')}<h2>Save slots</h2>
+        <p class="fr-sub">Three campaign files. Overwrite and delete ask first. The old single save lives in Slot 1.</p></div>
+      <div class="fr-slots">${tiles}</div>
+      <div class="fr-row">${backBtn()}</div>`, { wide: true });
+    on('[data-back]', () => main());
+    on('.fr-slot.empty', el => {
+      const i = +el.dataset.slot;
+      if (o.slots) o.slots.pick(i, 'new');
+    });
+    on('[data-use]', el => {
+      const i = +el.dataset.use, m = el.dataset.mode;
+      if (m === 'new') {
+        if (!confirm('Overwrite Slot ' + (i + 1) + '? This run will be replaced.')) return;
+        if (o.slots) o.slots.pick(i, 'new');
+      } else if (o.slots) o.slots.pick(i, 'cont');
+    });
+    on('[data-del]', el => {
+      const i = +el.dataset.del;
+      if (!confirm('Delete Slot ' + (i + 1) + '? This cannot be undone.')) return;
+      if (o.slots) o.slots.remove(i);
+      slots(mode);
     });
   }
 
@@ -354,5 +406,5 @@ export function installFront(o) {
     on('[data-back]', () => (back || main)());
   }
 
-  return { main, chapters, brief, options, codes, results, ending, credits, hide, sfx, get screen() { return screen; }, root };
+  return { main, chapters, brief, options, codes, results, ending, credits, hide, slots, sfx, get screen() { return screen; }, root };
 }

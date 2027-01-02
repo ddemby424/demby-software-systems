@@ -1,0 +1,24 @@
+Pro 2.3 PBR texture sets. All maps are CC0 1.0 from ambientCG (https://ambientcg.com), by Lennart Demes.
+Downloaded as 1K-JPG on 2027-01-02, then resized and re-encoded to WebP. Colour maps stay sRGB; normal / roughness / AO / metalness are linear data.
+
+Tiers (chosen at load time from the quality setting):
+  lo  256 px  colour + normal          Low / phone Auto
+  md  512 px  colour + normal + rough  Medium / Auto desktop
+  hi 1024 px  colour + normal + rough + AO (+ metalness when the set has it)  High
+
+Families and source IDs:
+  concrete     Concrete016     https://ambientcg.com/view?id=Concrete016
+  brick        Bricks085       https://ambientcg.com/view?id=Bricks085
+  metal        Metal021        https://ambientcg.com/view?id=Metal021
+  steel        Metal032        https://ambientcg.com/view?id=Metal032
+  marble       Marble006       https://ambientcg.com/view?id=Marble006
+  marble_pale  Marble012       https://ambientcg.com/view?id=Marble012   (albedo pulled down so the shrine stays readable)
+  tile         Tiles036        https://ambientcg.com/view?id=Tiles036     (tinted cool grey)
+  asphalt      Asphalt010      https://ambientcg.com/view?id=Asphalt010
+  wood         WoodFloor043    https://ambientcg.com/view?id=WoodFloor043 (tinted darker)
+
+HDRI (High only, lazy):
+  env_shop_1k.hdr  Machine Shop 02, Poly Haven, CC0  https://polyhaven.com/a/machine_shop_02
+Low / phone Auto build a small canvas environment instead, so they never download the HDRI.
+
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
