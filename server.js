@@ -260,6 +260,19 @@ function createApp(options) {
       next();
     }, express.static(path.join(proGameDir, dir), { index: 'index.html' }));
   });
+  // 3.0: standalone Pro Music PWA. Same origin as the game so IndexedDB tracks are shared.
+  app.get(['/pro/music', '/pro/music/'], function (req, res) {
+    res.set('X-Robots-Tag', 'noindex');
+    res.set('Cache-Control', 'no-cache');
+    res.sendFile(path.join(proGameDir, 'music', 'index.html'));
+  });
+  app.use('/pro/music', function (req, res, next) {
+    res.set('X-Robots-Tag', 'noindex');
+    res.set('Cache-Control', 'no-cache');
+    const csp = res.getHeader('Content-Security-Policy');
+    if (typeof csp === 'string') res.set('Content-Security-Policy', csp.replace("connect-src 'self'", "connect-src 'self' blob: data:"));
+    next();
+  }, express.static(path.join(proGameDir, 'music'), { index: 'index.html' }));
 
   app.use(express.static(publicDir));
   return app;

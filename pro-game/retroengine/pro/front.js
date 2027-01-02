@@ -2,7 +2,7 @@
 // Art direction: Pandemonium Inc. corporate horror. Near-black, bone white, hazard amber, one blood-red accent.
 // Fonts (SIL OFL, self-hosted in assets/fonts): Big Shoulders Display for display type, IBM Plex Mono for text.
 // Everything here is plain DOM + CSS; the hero is the live 3D suit (viewer.js) standing in a lit CSS set.
-import { mountPro } from './viewer.js?v=2.4.0';
+import { mountPro } from './viewer.js?v=3.0.0-rc1';
 
 const ICON = {   // one consistent 24px line-icon set (2px stroke, square caps)
   play: '<path d="M7 4l12 8-12 8z"/>',
@@ -310,6 +310,7 @@ export function installFront(o) {
         </div>
         <div class="fr-grp"><h3>Audio</h3>
           ${rng('volume', 'Master', 0, 1, 0.05, pct)}${rng('music', 'Music', 0, 1, 0.05, pct)}${rng('sfx', 'Effects', 0, 1, 0.05, pct)}
+          <div class="fr-opt"><span>Pro Music<small>Playlist, EQ, PRO BASS. Your files stay in this browser.</small></span><button class="fr-btn" data-go="promusic" type="button">Music</button></div>
         </div>
         <div class="fr-grp"><h3>Controls</h3>
           ${rng('sens', 'Look sensitivity', 0.3, 3, 0.05, v => (+v).toFixed(2) + '×')}
@@ -342,6 +343,7 @@ export function installFront(o) {
       const k = b.dataset.tog; S[k] = k === 'aimAssist' ? (S[k] ? 0 : 0.8) : !S[k]; RT.saveSettings();
       b.classList.toggle('on', !!S[k]); b.setAttribute('aria-checked', String(!!S[k])); if (o.onSetting) o.onSetting(k, S[k]);
     }));
+    on('[data-go=promusic]', () => { if (o.act && o.act.music) o.act.music(); });
     on('[data-back]', () => (back || main)());
   }
 

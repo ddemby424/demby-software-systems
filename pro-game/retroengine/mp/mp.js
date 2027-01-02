@@ -61,7 +61,7 @@ const READY_TAG = 'ready';
 //   fx:u                         minotaur awakens
 //   fx:s:<hp>:<yaw>:<state>      minotaur pose (host, throttled)
 //   fx:e:<enemy index>:<dmg>     1.6.3 co-op: my hit on enemy #i (your copy of that enemy takes it too)
-//   fx:r:<act>:<id>:<n>          2.4 co-op: prisoner rescue (badge / unlock / free). Versus ignores it.
+//   fx:r:<act>:<id>:<n>          2.4 co-op: prisoner rescue (badge / unlock / free). 3.0 adds lock. Versus ignores it.
 const FX_TAG = 'fx:';
 // 1.6.7: text chat also rides on 'shot' (the relay only forwards state/shot/hit).
 // weapon is 'chat:' + encodeURIComponent(text). Receivers never treat it as a real shot.

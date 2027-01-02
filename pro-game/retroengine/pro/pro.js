@@ -1,21 +1,23 @@
 // PRO — a standalone game built with DMB Tech 1 and RetroEngine (ten chapters, Lab -> Offices -> Marble Shrine -> broadcast).
-// 1.6.1: every local import carries ?v=2.4.0 so phones never mix a cached old module with new ones.
+// 1.6.1: every local import carries ?v=3.0.0-rc1 so phones never mix a cached old module with new ones.
 // This page only *hosts* DMB Tech 1: it loads the ten chapter maps, adds story cards between them,
 // seals each exit until that level's goal is met, and saves how far you got in localStorage.
-import { createRuntime } from '../dmbtech1.js?v=2.4.0';          // the DMB Tech 1 engine (same file the editor uses)
-import { mountPro } from './viewer.js?v=2.4.0';                  // Pro's turntable for the intro and ending cards
-import { sprayTitle } from './spray.js?v=2.4.0';                 // spray-paints the PRO title on the splash
-import { installJuice } from './juice.js?v=2.4.0';
-import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=2.4.0';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
-import { installMultiplayer } from '../mp/mp-app.js?v=2.4.0';         // 1.6.7: the lobby lives inside Pro, never the editor
-import { installFront, gradeOf } from './front.js?v=2.4.0';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
-import { installAtmos } from './atmos.js?v=2.4.0';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
-import { installDress } from './dress.js?v=2.4.0';                // 2.2: procedural posters, notices and resistance graffiti
-import { installLook } from './look.js?v=2.4.0';                  // 2.3: PBR maps, PMREM env, High shadows, light shafts
-import { installKit } from './kit.js?v=2.4.0';                    // 2.3: instanced trim, pipes, vents, visual crates
-import { installImpact } from './impact.js?v=2.4.0';              // 2.3: material debris, dust, fading holes (client-side only)
-import { migrateLegacy, activeIndex, setActive, listSlots, readSlot, writeSlot, deleteSlot, captureRun, thumbFromCanvas } from './saves.js?v=2.4.0';
-import { installRescue } from './rescue.js?v=2.4.0';              // 2.4: medical prisoners, biometric cells, required rescues
+import { createRuntime } from '../dmbtech1.js?v=3.0.0-rc1';          // the DMB Tech 1 engine (same file the editor uses)
+import { mountPro } from './viewer.js?v=3.0.0-rc1';                  // Pro's turntable for the intro and ending cards
+import { sprayTitle } from './spray.js?v=3.0.0-rc1';                 // spray-paints the PRO title on the splash
+import { installJuice } from './juice.js?v=3.0.0-rc1';
+import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=3.0.0-rc1';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
+import { installMultiplayer } from '../mp/mp-app.js?v=3.0.0-rc1';         // 1.6.7: the lobby lives inside Pro, never the editor
+import { installFront, gradeOf } from './front.js?v=3.0.0-rc1';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
+import { installAtmos } from './atmos.js?v=3.0.0-rc1';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
+import { installDress } from './dress.js?v=3.0.0-rc1';                // 2.2: procedural posters, notices and resistance graffiti
+import { installLook } from './look.js?v=3.0.0-rc1';                  // 2.3: PBR maps, PMREM env, High shadows, light shafts
+import { installKit } from './kit.js?v=3.0.0-rc1';                    // 2.3: instanced trim, pipes, vents, visual crates
+import { installImpact } from './impact.js?v=3.0.0-rc1';              // 2.3: material debris, dust, fading holes (client-side only)
+import { migrateLegacy, activeIndex, setActive, listSlots, readSlot, writeSlot, deleteSlot, captureRun, thumbFromCanvas } from './saves.js?v=3.0.0-rc1';
+import { installRescue } from './rescue.js?v=3.0.0-rc1';              // 2.4: medical prisoners, biometric cells, required rescues
+import { installMap } from './map.js?v=3.0.0-rc1';                    // 3.0: map markers + legend
+import { installMusicHost } from './music-host.js?v=3.0.0-rc1';       // 3.0: shared Pro Music overlay
 
 initInstall();                                           // 1.6.1: catch beforeinstallprompt early + register sw.js
 const RT = createRuntime();                              // one engine instance for the whole campaign
@@ -26,6 +28,8 @@ const LOOK = installLook();                              // 2.3: PBR + environme
 const KIT = installKit();                                // 2.3: wall kit
 const IMPACT = installImpact();                          // 2.3: hit feedback
 let RESCUE = null;                                       // 2.4: filled after CFG loads
+const MAP = installMap();                                // 3.0: markers + legend
+let MUSIC = null;                                        // 3.0: filled after CFG loads
 // 2.1: Marble Shrine pale marble colour (campaign.json "marbleTint"). The wall/column materials are cached and shared
 // with other chapters (Catacomb Relay uses marble_dark walls), so the shrine gets tinted copies, never the shared ones.
 const MARBLE_TINTED = new WeakSet();
@@ -172,6 +176,7 @@ function visualTick(index, arg) {
   tintShrineMarble(handle); LOOK.tick(handle, slug); KIT.tick(handle, slug, low);
   ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slug); IMPACT.tick(handle, arg);
   if (RESCUE) RESCUE.tick(handle);
+  MAP.tick(handle);
 }
 function persistRun() {
   if (!handle || !handle.game) return;
@@ -205,15 +210,16 @@ function startAt(index, resume) {
     post: { grade: gradeFor(index) }, ...lookOpts(),         // 2.1: calmer grain + soft wall AO + lighter texture grime (campaign.json "look")
     perLevel: i => ({ lighting: CFG.lighting ? Object.assign({}, CFG.lighting, (CFG.levels[i] || {}).lighting || {}) : null, grade: gradeFor(i) }),   // 2.0: chapter 7's lighting also applies when you walk in from chapter 6   // 2.0: DMB Tech 1 1.4.0 post stack + wall-base AO (Low quality turns the post stack off)
     lighting: CFG.lighting ? Object.assign({}, CFG.lighting, CFG.levels[index].lighting || {}) : null,   // 1.6.4: brighter ambient, bounce, fixtures and glowing accents (a chapter can tune its own)
-    pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }],
-    onMenu: id => { if (id === 'install') installClick(); },
-    onQuit: () => { persistRun(); ATMOS.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
-    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (ev === 'tick') visualTick(index, arg); if (ev === 'checkpoint') persistRun(); if (ev === 'won') { ATMOS.stop(); persistRun(); levelDone(arg); } },  // 'won' fires when you step on an open exit pad
+    pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }, { id: 'promusic', label: 'Pro Music' }],
+    onMenu: id => { if (id === 'install') installClick(); if (id === 'promusic' && MUSIC) MUSIC.open(); },
+    onQuit: () => { persistRun(); ATMOS.stop(); MAP.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
+    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev); if (ev === 'tick') visualTick(index, arg); if (ev === 'checkpoint') persistRun(); if (ev === 'won') { ATMOS.stop(); persistRun(); levelDone(arg); } },  // 'won' fires when you step on an open exit pad
     suitUnlocks: (loadSave().unlocks || [])
   });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);   // Pro HUD + feel layer for this run
   IMPACT.bind(handle, LOOK.tier(handle) === 'lo');
   if (RESCUE) RESCUE.bind(handle, { saved: loadSave() });
+  MAP.bind(handle);
   writeSave({ level: index, done: false });                   // remember the chapter you are on
   if (resume && resume.checkpoint && handle.checkpoint && handle.checkpoint.restore) {
     try { handle.checkpoint.restore(resume.checkpoint); handle.begin(); } catch (e) {}
@@ -471,11 +477,11 @@ function startAtMp(index, extra) {
     post: { grade: gradeFor(index) }, ...lookOpts(),
     perLevel: i => ({ lighting: CFG.lighting ? Object.assign({}, CFG.lighting, (CFG.levels[i] || {}).lighting || {}) : null, grade: gradeFor(i) }),
     lighting: CFG.lighting ? Object.assign({}, CFG.lighting, lv.lighting || {}) : null,
-    pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }],
-    onMenu: id => { if (id === 'install') installClick(); },
-    onQuit: () => { ATMOS.stop(); JUICE.detach(); if (handle) { try { handle.destroy(); } catch (e) {} handle = null; } closeLobbyUi(); titleCard(); },
+    pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }, { id: 'promusic', label: 'Pro Music' }],
+    onMenu: id => { if (id === 'install') installClick(); if (id === 'promusic' && MUSIC) MUSIC.open(); },
+    onQuit: () => { ATMOS.stop(); MAP.stop(); JUICE.detach(); if (handle) { try { handle.destroy(); } catch (e) {} handle = null; } closeLobbyUi(); titleCard(); },
     onEvent: (ev, arg) => {
-      JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (ev === 'tick') visualTick(index, arg); if (ev === 'won') { ATMOS.stop(); markCleared(index); }
+      JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev); if (ev === 'tick') visualTick(index, arg); if (ev === 'won') { ATMOS.stop(); markCleared(index); }
       // 2.0 r3: drive the room like the editor does. Pro never forwarded these, so the Ready countdown never reached FIGHT!,
       // poses only moved on the relay's own messages, and co-op kills / rockets / boss moves never reached the other players.
       if (!MP || !extra || !(extra.multiplayer || extra.coop)) return;
@@ -486,6 +492,7 @@ function startAtMp(index, extra) {
   }, extra || {}));
   writeSave({ mp: { slug: slugOf(index), mode: extra && extra.coop ? 'coop' : (extra && extra.multiplayer ? 'pvp' : (loadSave().mp || {}).mode) }, farthest: index });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);
+  MAP.bind(handle);
   if (RESCUE) {
     RESCUE.bind(handle, { saved: loadSave(), coop: !!(extra && extra.coop), versus: !!(extra && extra.multiplayer && !extra.coop) });
     RESCUE.setSend(fx => { const s = MP && MP.session; if (s && s.mp && s.mp.sendFx) s.mp.sendFx(fx); });
@@ -583,10 +590,11 @@ function splashReady() {                                      // everything load
 }
 async function boot() {
   try {
-    CFG = await (await fetch('campaign.json?v=2.4.0', { cache: 'no-store' })).json();
+    CFG = await (await fetch('campaign.json?v=3.0.0-rc1', { cache: 'no-store' })).json();
     dropOldSaves();                                           // 1.6.1: forget the pre-1.6.1 save (wrong chapter index)
     registerProEnemies();                                     // 1.6.0: troopers + Dystopia drones, Pro's runtime only
     RESCUE = installRescue({ RT, cfg: CFG, save: { load: () => loadSave(), write: s => writeSave(s) } });
+    MUSIC = installMusicHost({ cfg: () => CFG, handle: () => handle });
     FRONT = installFront({ RT, version: CFG.version, cfg: () => CFG, save: () => loadSave(), write: s => writeSave(s), slugOf, isInstalled,
       onSetting: (k, v) => { if (k === 'touchLayout') document.body.classList.toggle('lefty', v === 'lefty'); },
       slots: {
@@ -598,7 +606,7 @@ async function boot() {
         },
         remove: i => { deleteSlot(i); if (activeIndex() === i) writeSave({ level: 0, done: false, cleared: [], farthest: 0 }); }
       },
-      act: { deploy: i => { const s = loadSave(); startAt(i, s.checkpoint && indexOfSlug((s.checkpoint && CFG.levels[s.checkpoint.index] && slugOf(s.checkpoint.index)) || '') === i ? s : null); }, openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard,
+      act: { deploy: i => { const s = loadSave(); startAt(i, s.checkpoint && indexOfSlug((s.checkpoint && CFG.levels[s.checkpoint.index] && slugOf(s.checkpoint.index)) || '') === i ? s : null); }, openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard, music: () => MUSIC && MUSIC.open(),
         secretList: () => Object.keys(SECRET_CODES).map(k => ({ effect: SECRET_CODES[k].effect, label: SECRET_CODES[k].label })),
         setSecret: (effect, on) => applySecret(effect, on) } });
     document.body.classList.toggle('lefty', RT.S.touchLayout === 'lefty');
@@ -642,5 +650,5 @@ async function boot() {
 // Test hook for the automated checks (the game never reads it).
 window.PRO_SPLASH = { spray, viewer: splashViewer };          // test hook: spray progress + charge level
 window.PRO_UI = { get front() { return FRONT; }, main: () => FRONT.main(), chapters: () => FRONT.chapters(), options: () => FRONT.options(), brief: i => FRONT.brief(i), codes: () => FRONT.codes(), ending: () => endingCard(), credits: () => FRONT.credits(), run: RUN };
-window.PRO_CAMPAIGN = { installClick, levelDone, endingCard, installSheet, closeSheet, openMultiplayer, canPrompt, juice: JUICE, get handle() { return handle; }, get cfg() { return CFG; }, get levels() { return LEVELS; }, loadSave: () => loadSave(), startAt, startAtMp, titleCard, exitGate, trySkip, get mp() { return MP; }, get rescue() { return RESCUE; } };
+window.PRO_CAMPAIGN = { installClick, levelDone, endingCard, installSheet, closeSheet, openMultiplayer, canPrompt, juice: JUICE, get handle() { return handle; }, get cfg() { return CFG; }, get levels() { return LEVELS; }, loadSave: () => loadSave(), startAt, startAtMp, titleCard, exitGate, trySkip, get mp() { return MP; }, get rescue() { return RESCUE; }, get map() { return MAP; }, get music() { return MUSIC; } };
 boot();

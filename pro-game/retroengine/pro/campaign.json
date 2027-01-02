@@ -1,7 +1,7 @@
 {
   "id": "pro",
   "name": "PRO",
-  "version": "2.4.0",
+  "version": "3.0.0-rc1",
   "saveKey": "retroengine.pro.campaign.v2",
   "legacySaveKeys": [
     "retroengine.pro.campaign.v1"
@@ -5418,6 +5418,10 @@
           [
             "Medical prisoners, cells, scanners",
             "Original procedural work"
+          ],
+          [
+            "Pro Music engine",
+            "Tone.js · MIT"
           ]
         ]
       },

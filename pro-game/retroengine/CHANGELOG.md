@@ -1,5 +1,19 @@
 # Changelog
 
+## Pro 3.0.0-rc1 (2027-01-02): map legend, rebuilt prisoners, lockable cells, Pro Music
+
+Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
+
+Pro **3.0.0-rc1** on DMB Tech 1 **1.5.4**. This is part 1 of the 3.0 release candidate. Maps, collision, 8-player co-op / deathmatch, save slots and required rescues stay in place. In-game intro and ending text are unchanged.
+
+- **Map markers + legend.** Minimap and automap draw clear icons for you, teammates, enemies seen, the exit (sealed or open), prisoner cells (locked or freed), biometric terminals with clearance, badges / keycards, pickups, and stairs. **L** or the LEGEND chip toggles the panel.
+- **Better prisoners.** Procedural humanoids with hospital gowns, surgical masks, proper proportions, colour / size variants, and idle animations (cower, pace, bang on the glass). Freed prisoners follow or walk for the exit.
+- **Lockable glass cells.** Sliding glass doors and a lock lamp. USE unlocks with the biometric, frees the prisoner, then can lock the cell again. A locked cell stays locked until the biometric is used again. Co-op syncs lock on the existing `fx:r` tags.
+- **Signage and therapy wards.** CELL BLOCK, numbered cells, arrows, biohazard / medical-experiment signs. Bright lab and marble rooms stay bright and are signed as Light Desensitization Therapy wards, with clinical fixtures and a flavor line on entry.
+- **Pro Music.** Options and pause open the shared player (Tone.js, MIT, bundled). Built-in soundtrack, user tracks in IndexedDB only, transport, 10-band EQ, PRO BASS, spectrum. Standalone PWA at `/pro/music/`.
+- **Story bible draft.** `docs/pro3-story-bible.md` for Darcy to approve. Canon stays as in `campaign.json`. Invented beats are marked `[PROPOSED]`.
+- **Cache-busting:** ?v=3.0.0-rc1 on every local import, pro-files-3.0.0-rc1 service worker, pro/version.json 3.0.0-rc1 / DMB Tech 1 1.5.4.
+
 ## Pro 2.4.0 (2027-01-02): medical prisoners, required rescues, access-terminal codes
 
 Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
