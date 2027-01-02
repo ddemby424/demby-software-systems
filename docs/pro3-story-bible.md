@@ -1,336 +1,335 @@
-# Pro 3.0 story bible (draft for Darcy)
+# Pro 3.0 story bible (final)
 
-**Status:** draft for approval. Docs only. No cutscenes in this build.  
-**Do not change** the in-game intro or ending text until Darcy signs off.
+**Status:** Darcy approved this story. Docs only.  
+**Do not change** game code, or the in-game `intro.lines` / `ending.lines`, until a later build.
 
-## How to read this file
+Campaign cards in `pro-game/retroengine/pro/campaign.json` stay the in-game text. This bible is the approved story those cards sit inside.
 
-- **CANON** is taken only from `pro-game/retroengine/pro/campaign.json`: `intro.lines`, each `levels[].brief` and `levels[].after`, and `ending.lines`. Names, places, and plot facts below that are not marked otherwise are canon.
-- **[PROPOSED]** marks anything invented beyond that canon. Darcy is answering backstory questions now; swap those lines for his answers. Do not treat `[PROPOSED]` as shipped story.
-- Gameplay facts from later Pro builds (prisoner rescues, biometric cells, required frees) are **game systems**, not campaign-card canon, unless a campaign line already says the same thing.
-
-Canon names that must not be renamed:
+Names that stay:
 
 - **Sgt. Protagonist** — Protag to the brass, Pro or Sgt Taggs to his squad. Elite weapons specialist and mechatronics engineer.
-- **Pandemonium Inc.** — stole his armor design and built the AI facility on his work.
+- **Pandemonium Inc.** — stole the armor; built the AI facility on his work; ties to government agencies and secret contractors.
 - **Project SEED** — the self-growing AI soldier chip grown from his brain scans.
-- **New Age cult** and its horned god **AntiLegend**.
-- **The Warden** — walking Bulletforge armory; holds exit codes in the Lab; holds the boardroom lift on the Executive Floor.
-- **Twin-cannon troopers** — red armor, built from his stolen suit. One cannon fires; the other keeps them in the air.
+- **PRO1** — Pro’s living chip, made from his own DNA.
+- **The Brotherhood** — Pro’s squad.
+- **The Warden** — walking Bulletforge armory.
+- **Twin-cannon troopers** — red armor from his stolen suit.
 - **DONOR** — the word on every cell-log file.
-- **Cult gunship** — fuels on the HQ roof to carry the SEED master chip to the shrine; later flies down to a relay under the old catacombs.
-- **Catacomb Relay** — beams the SEED chip to AntiLegend's altar.
-- **Office floors** — Lobby, Bullpen, Executive Floor.
-- **The Minotaur** — AntiLegend's avatar, on the throne in the Marble Shrine.
-- **Pirate-broadcast ending** — live on all channels.
+- **AntiLegend** — lab-grown minotaur android. The Minotaur on the throne is AntiLegend.
+- **Pirate broadcast** — live on all channels.
 
 ---
 
-## Premise (CANON)
+## Hero
 
-You are Sgt. Protagonist. You wake in armor you designed. Pandemonium Inc. stole it and built this whole AI facility on your work.
+Sgt. Protagonist is a grizzled, heavyset veteran. Gray chin patch. Tattooed arms. Stone-serious until the ending smile.
 
-Their New Age cult wants your brain to seed a self-growing AI soldier chip. What is left of you goes on the altar of their horned god, AntiLegend.
+Flashbacks use his younger, clean-cut self, seven years ago.
 
-Not today. Break out. Take the proof. Expose them.
-
-Intro kicker: **PANDEMONIUM INC. HQ — SUBLEVEL 9**.
-
-**[PROPOSED]** Opening image: Sublevel 9, stolen suit already on his body, no tutorial smile. He stays stone-serious.
+He smiles **once**: when he walks out and the Brotherhood is waiting. Never before.
 
 ---
 
-## Why prisoners are held (CANON + [PROPOSED])
+## Narrator
 
-**CANON**
+An observer of humanity from another dimension.
 
-- The cult wants Sgt. Protagonist's brain to seed Project SEED.
-- Yard: test subjects were held there before him. None walked out. Cell logs: names, dates, and the word **DONOR** on every file.
-- Ending: Pandemonium locked people in cages.
+Original calm, commanding, regal, otherworldly female voice. Not a copy of any existing character.
 
-**[PROPOSED]** (waiting on Darcy)
+Used mostly in cutscenes and cutaways. Above all the **INTRO MOVIE**.
 
-- Prisoners are DNA / brain donors for Project SEED: living tissue and scan stock so the chip can grow without using Pro's brain alone.
-- Medical gowns and masks mark them as clinical subjects, not ordinary inmates.
-- Freeing them is both rescue and evidence. The DONOR files already name them.
-
-Do not ship a DNA-lab speech until Darcy confirms.
+She does not fight. She watches. She names what humans hide.
 
 ---
 
-## Light Desensitization Therapy wards ([PROPOSED])
+## The past (seven years ago)
 
-Campaign canon does **not** name this therapy. The bright lab / marble rooms stay bright on purpose in 3.0. Signage in the build calls those rooms **Light Desensitization Therapy** wards.
+Pandemonium’s founders started this research in secret long ago, often using criminals as subjects. It was suppressed.
 
-**[PROPOSED]**
+Young Pro found traces on underground forums. He got curious. Discovery after discovery.
 
-- The cult floods subjects with clinical white light so fear, sleep, and resistance wear down before scans.
-- Flavor on entry (in-game toast, not a campaign card): "LIGHT DESENSITIZATION THERAPY · THE BRIGHTNESS IS THE TREATMENT".
-- Do not darken those rooms.
+Moral line: he used **only his own DNA**, from the soft tissue of a tooth he had to pull in the field on a mission.
 
----
+Result: **PRO1**. A living chip.
 
-## Hero rules ([PROPOSED] unless noted)
+- Makes ordinary LEDs far better at turning light into electricity.
+- Tissue cools itself by drawing in ambient temperature and micro-perspiring.
+- Regenerative-transistor axons and dendrites boost energy the less light comes in.
 
-**CANON:** Sgt. Protagonist, Protag / Pro / Sgt Taggs. Elite weapons specialist and mechatronics engineer. The armor is his design.
+Pro’s servers were hacked. Minor scraps leaked to the government. The government quietly passed them to military contractors.
 
-**[PROPOSED]**
+They never got his design. They ran their own research:
 
-- Grizzled, heavyset veteran.
-- Flashbacks show his younger self seven years earlier.
-- Stone-serious throughout.
-- He smiles only in the ending.
+- Built datacenters, mostly in small hush-hush towns.
+- Lured people into them as test subjects.
 
----
-
-## Narrator ([PROPOSED])
-
-Original calm, commanding, regal, godlike female timekeeper voice. Not a copy of any existing character. She is not AntiLegend and not Pandemonium PA.
-
-**[PROPOSED] name:** the Hourward. Darcy can rename her.
+Pandemonium has ties to government agencies and secret contractors.
 
 ---
 
-## Chapter beats (CANON briefs and after-lines)
+## The Brotherhood
 
-Each chapter below quotes the campaign card. Extra connective tissue is **[PROPOSED]**.
+Pro’s squad is a secret brotherhood sworn to protect humanity from AI and rogue technology.
 
-### Chapter 1 · The Lab (`site12-dataworks`)
+Picked over the years through a brotherly friendship between Pro and his first company command, early in his career.
 
-**Brief (CANON):** THE LAB. Their servers hold Project SEED, the chip grown from your brain scans. Fight out of the lab wing. The Warden, a walking Bulletforge armory, carries the exit codes: put it down, then reach the south yard exit pad.
+Each man has a chip surgically implanted in his chest, above the heart. On, it regulates neurotransmitters for peak performance.
 
-**After (CANON):** Project SEED files copied. Your scans. Their signatures. The only way out is through the holding yard.
-
-**[PROPOSED] beat:** First proof that SEED is his mind, not a metaphor.
-
-### Chapter 2 · The Yard (`cellblock-yard`)
-
-**Brief (CANON):** THE YARD. Test subjects were held here before you. None walked out. Take the yard key, then the red sally-port key. The exit pad stays sealed without it.
-
-**After (CANON):** Cell logs recovered: names, dates, and the word DONOR on every file. The yard drains feed the plant's coolant tunnels. You go under.
-
-### Chapter 3 · The Drains (`drainworks-overflow`)
-
-**Brief (CANON):** THE DRAINS. Pandemonium dumps its failures down here. Something in red armor is hunting in the dark: twin-cannon troopers, built from your stolen suit. One cannon fires and the other keeps them in the air. Pull the gate keys. The outflow hatch needs the red one.
-
-**After (CANON):** You surface inside Plant 4, right under the assembly line.
-
-### Chapter 4 · The Factory (`plant4-lockdown`)
-
-**Brief (CANON):** THE FACTORY. The chip soldiers and the red troopers come off this line, built from your designs. Grab the red keycard and reach the loading-dock escape pad.
-
-**After (CANON):** Assembly line wrecked. A cult gunship is fuelling on the HQ roof to carry the SEED master chip to the shrine.
-
-### Chapter 5 · The Roof (`nightwatch-helipad`)
-
-**Brief (CANON):** THE ROOF. Climb the block to the helipad before the gunship lifts off. The sky is full of drones. The helipad gate needs the red keycard.
-
-**After (CANON):** The gunship got away, but its flight log didn't. It isn't flying up. It's flying down, to a relay under the old catacombs.
-
-### Chapter 6 · Catacomb Relay (`catacomb-relay`)
-
-**Brief (CANON):** THE CATACOMB RELAY. Bone vaults and humming relay racks. This is where they beam the SEED chip to AntiLegend's altar. Destroy every twin-cannon trooper guarding the relay. When the last one drops, the signal traces back up through Pandemonium's offices — the only way to the shrine.
-
-**After (CANON):** Relay burned and the signal is dead. Its last packet traces back up to Pandemonium Inc.'s own offices, so the way to the shrine runs through the executive floors.
-
-### Chapter 7 · The Lobby (`tower-lobby`)
-
-**Brief (CANON):** PANDEMONIUM INC., FRONT OFFICE. Clean tile, humming vending machines and a reception desk nobody is behind. Security guards walk their beats and Dystopia drones sweep over the cubicles. The red keycard is in the server room. Take it to the executive lift.
-
-**After (CANON):** The lift is open, but the next floor is a cubicle farm and every guard on it has heard you coming.
-
-### Chapter 8 · The Bullpen (`tower-bullpen`)
-
-**Brief (CANON):** THE BULLPEN. An open-plan cubicle farm ringed by meeting rooms, one long loop of desks, benches and glass. Every guard on this floor is armed and on patrol. Clear them all and the lift unlocks.
-
-**After (CANON):** Floor cleared. Payroll, donor ledgers, a seating chart with your name on a chair. One floor left.
-
-### Chapter 9 · The Executive Floor (`tower-executive`)
-
-**Brief (CANON):** THE EXECUTIVE FLOOR. Wood, marble and the boardroom where they voted on your brain. The red keycard is in the east offices. The Warden holds the boardroom lift, and he does not leave his post.
-
-**After (CANON):** The board's private lift does not go up. It drops past the catacombs, to the shrine, and to the thing they kneel to.
-
-### Chapter 10 · The Marble Shrine (`marble-shrine`)
-
-**Brief (CANON):** THE MARBLE SHRINE. The cult's altar. The minotaur on the throne is AntiLegend's avatar. Clear the minions and kill the beast. The exit stays sealed until it falls.
-
-**After (CANON):** *(empty in campaign.json)*
-
-**[PROPOSED]** After-line until Darcy writes one: the avatar is down; the proof still has to leave the building.
+During the game they are searching for Pro. They cannot regroup in time.
 
 ---
 
-## Villain roster
+## The capture
 
-| Figure | Canon role | Notes |
-|---|---|---|
-| Pandemonium Inc. | Stole the armor; built the AI facility on his work; locked people in cages | Corporation + cult front |
-| New Age cult | Wants his brain for the SEED chip; altar of AntiLegend | |
-| AntiLegend | Horned god | Ending: bled out on his own altar |
-| The Minotaur | AntiLegend's avatar, Marble Shrine throne | Boss of chapter 10 |
-| The Warden | Walking Bulletforge armory; Lab exit codes; Executive boardroom lift | Chapters 1 and 9 |
-| Twin-cannon troopers | Red armor from his stolen suit | Drains, Factory, Relay |
-| Security Guard | Office floors | Lobby / Bullpen |
-| Dystopia Drone | Office sweeps; Roof sky | |
-| Ballisticus Sentinel | Campaign enemy table | |
-| Cult gunship | Carries SEED master chip toward the shrine; flight log shows it going down to the relay | Escapes in chapter 5 |
+Agents of Pandemonium’s private security force kidnap Pro at his **brother’s home**.
 
-**[PROPOSED] Marble Shrine animated intro line** (not in campaign.json):  
-The Minotaur: **"Today will be your final fall!"**
+Weapon: a new EMP built from chips made of abducted people’s brain tissue.
+
+Like early compiler writers who coded a contingency and later removed the reference while still knowing how to handle it, his suit already had the answer.
+
+- It ionically sealed itself to his body.
+- It shut down instead of frying.
+- It rebuilt itself with a defense against their EMPs.
+
+Pandemonium takes him to HQ to strip the suit, copy it, and do the same to Pro himself.
 
 ---
 
-## Enemy phrases ([PROPOSED])
+## The game
 
-None of these lines are in `campaign.json`. Draft only.
+He wakes on **Sublevel 9** and reboots, now immune to the EMP. This matches the current intro.
 
-Required tone samples from the 3.0 brief:
+He plays the existing 10 chapters. Every current brief and after beat stays.
 
-- "Give your brain to me in worship!"
-- "Submit to DNA programming."
+He frees the gowned, masked prisoners.
 
-About twenty more, same register:
+The **Light Desensitization Therapy** wards are part of the experiments. The bright rooms stay bright. The brightness is the treatment.
 
-1. "Your scans already kneel."
-2. "SEED grows from what you refuse to give."
-3. "Donor. The file already has your name."
-4. "AntiLegend counted your bones."
-5. "The chip wants the rest of you."
-6. "Hold still. The altar is patient."
-7. "Your armor was a loan from the god."
-8. "Brain first. Body after."
-9. "Worship is a medical procedure."
-10. "The Warden signed your exit in blood."
-11. "Troopers wear your stolen work."
-12. "The relay already sang your pattern."
-13. "Kneel for the horned hour."
-14. "No subject walked out. You will not either."
-15. "Light is the treatment. Stay in it."
-16. "The board voted. You are tissue."
-17. "Master chip. Master skull."
-18. "Catacombs keep what the labs finish."
-19. "Protag. Taggs. Donor. Same man."
-20. "Final fall starts with a prayer."
-21. "Give the cult your quiet mind."
-22. "Programming is mercy."
+Prisoners are human test subjects. Datacenters are disguised trafficking facilities. Genetic and human experimentation is sold as faith.
 
 ---
 
-## Ending
+## The cult and AntiLegend
 
-**CANON** (do not change in-game yet):
+The cult is **fake**. Built in-house by Pandemonium as a secret marketing ploy.
 
-Kicker: **LIVE · ALL CHANNELS · PIRATE SIGNAL**  
-Title: **THIS IS SGT. PROTAGONIST**
+It recruited people who already practiced occult worship and sacrifice in private — proven to stomach the work and pass as normal.
 
+Then it brainwashed them so people would “believe in” using humans for research.
+
+It scared some types away. It drew devoted types in.
+
+**AntiLegend** is an abomination and a science experiment: a lab-grown minotaur **android**, programmed for certain tasks. He can bend and warp space with his unique **ION LEAP** technology.
+
+The Minotaur on the throne is AntiLegend.
+
+In-game intro cards still say “New Age cult” and “horned god.” That is the public lie. This bible is the truth the broadcast will expose. Do not rewrite those cards yet.
+
+---
+
+## Chapter beats (keep every brief and after)
+
+### 1 · The Lab
+**Brief:** THE LAB. Their servers hold Project SEED, the chip grown from your brain scans. Fight out of the lab wing. The Warden, a walking Bulletforge armory, carries the exit codes: put it down, then reach the south yard exit pad.  
+**After:** Project SEED files copied. Your scans. Their signatures. The only way out is through the holding yard.
+
+### 2 · The Yard
+**Brief:** THE YARD. Test subjects were held here before you. None walked out. Take the yard key, then the red sally-port key. The exit pad stays sealed without it.  
+**After:** Cell logs recovered: names, dates, and the word DONOR on every file. The yard drains feed the plant's coolant tunnels. You go under.
+
+### 3 · The Drains
+**Brief:** THE DRAINS. Pandemonium dumps its failures down here. Something in red armor is hunting in the dark: twin-cannon troopers, built from your stolen suit. One cannon fires and the other keeps them in the air. Pull the gate keys. The outflow hatch needs the red one.  
+**After:** You surface inside Plant 4, right under the assembly line.
+
+### 4 · The Factory
+**Brief:** THE FACTORY. The chip soldiers and the red troopers come off this line, built from your designs. Grab the red keycard and reach the loading-dock escape pad.  
+**After:** Assembly line wrecked. A cult gunship is fuelling on the HQ roof to carry the SEED master chip to the shrine.
+
+### 5 · The Roof
+**Brief:** THE ROOF. Climb the block to the helipad before the gunship lifts off. The sky is full of drones. The helipad gate needs the red keycard.  
+**After:** The gunship got away, but its flight log didn't. It isn't flying up. It's flying down, to a relay under the old catacombs.
+
+### 6 · Catacomb Relay
+**Brief:** THE CATACOMB RELAY. Bone vaults and humming relay racks. This is where they beam the SEED chip to AntiLegend's altar. Destroy every twin-cannon trooper guarding the relay. When the last one drops, the signal traces back up through Pandemonium's offices — the only way to the shrine.  
+**After:** Relay burned and the signal is dead. Its last packet traces back up to Pandemonium Inc.'s own offices, so the way to the shrine runs through the executive floors.
+
+### 7 · The Lobby
+**Brief:** PANDEMONIUM INC., FRONT OFFICE. Clean tile, humming vending machines and a reception desk nobody is behind. Security guards walk their beats and Dystopia drones sweep over the cubicles. The red keycard is in the server room. Take it to the executive lift.  
+**After:** The lift is open, but the next floor is a cubicle farm and every guard on it has heard you coming.
+
+### 8 · The Bullpen
+**Brief:** THE BULLPEN. An open-plan cubicle farm ringed by meeting rooms, one long loop of desks, benches and glass. Every guard on this floor is armed and on patrol. Clear them all and the lift unlocks.  
+**After:** Floor cleared. Payroll, donor ledgers, a seating chart with your name on a chair. One floor left.
+
+### 9 · The Executive Floor
+**Brief:** THE EXECUTIVE FLOOR. Wood, marble and the boardroom where they voted on your brain. The red keycard is in the east offices. The Warden holds the boardroom lift, and he does not leave his post.  
+**After:** The board's private lift does not go up. It drops past the catacombs, to the shrine, and to the thing they kneel to.
+
+### 10 · The Marble Shrine
+**Brief:** THE MARBLE SHRINE. The cult's altar. The minotaur on the throne is AntiLegend's avatar. Clear the minions and kill the beast. The exit stays sealed until it falls.  
+**After:** *(empty on the campaign card; the ending cutscene carries the beat.)*
+
+---
+
+## Ending (approved story)
+
+Pro kills AntiLegend and walks out alone.
+
+The Brotherhood is waiting. This is the **only** time Pro smiles in the whole game.
+
+Then the pirate broadcast goes out with every file, name, and signature, exposing the fake religion too.
+
+Current in-game ending cards stay as written until a later build:
+
+- LIVE · ALL CHANNELS · PIRATE SIGNAL
+- THIS IS SGT. PROTAGONIST
 - Pandemonium Inc. stole my work, locked people in cages, and tried to grow a weapon out of my brain.
 - Project SEED. The donor logs. The relay. The shrine. Every file is attached to this broadcast. Every name. Every signature.
 - Their horned god bled out on his own altar. Now the world gets to see who kneeled to it.
 - — Sgt. Protagonist. My squad calls me Pro. Signing off.
 
-**[PROPOSED] stronger ending** (draft only; not in the game):
+---
 
-Keep every canon sentence. Add, after the altar line and before the sign-off:
+## (a) Intro movie — 60–90 s
 
-- The donors walk because the cages opened. Their names go out with the files.
-- I designed the armor. I am taking the work back. The squad still calls me Pro.
+Narrator VO. No Pro smile. No Brotherhood on screen yet.
 
-**[PROPOSED]** He smiles only here, once, after "Signing off," then the pirate card holds.
+| Time | Shot | VO / FX |
+|---|---|---|
+| 0:00 | Black. A single LED blinks in a dark room. | **NARRATOR:** I have watched your kind learn to hide a cage inside a light. |
+| 0:06 | Small town at dusk. Porch lights. One house goes dark. Then another. | **NARRATOR:** In the near future, people vanish from small towns. No sirens. No names on the news. |
+| 0:14 | Aerial: a clean datacenter behind a church billboard. Trucks. No windows that open. | **NARRATOR:** The datacenters are not for data. They are trafficking floors for human test subjects. |
+| 0:22 | Interior: gowned figures behind glass. Surgical masks. Bright white ward. Sign: LIGHT DESENSITIZATION. | **NARRATOR:** Genetic work. Human work. Sold as faith. |
+| 0:30 | Cult hall. Horned icon. Recruits kneel. Behind the curtain: Pandemonium badges. | **NARRATOR:** They built a religion so the work would look holy. |
+| 0:38 | Flash: younger Pro at a field lamp, tooth in a dish, one LED flaring too bright. | **NARRATOR:** Seven years ago one soldier used only his own blood and bone. He called the living chip PRO1. |
+| 0:48 | Servers. A quiet hack. Scraps leaving the wire toward a government seal, then a contractor stamp. | **NARRATOR:** They stole scraps. Never the design. So they built towns that swallow people. |
+| 0:58 | Brother’s house. Night. EMP bloom. Pro drops. Suit seals to skin, goes dark, then a thin ion line crawls back. | **NARRATOR:** They took him at his brother’s door. The suit died on purpose. Then it learned their weapon. |
+| 1:10 | HQ. Sublevel 9. Pro wakes in the armor. Eyes open. No smile. | **NARRATOR:** He wakes under their roof. Immune now. Alone. |
+| 1:18 | Title: PRO. Kicker: PANDEMONIUM INC. HQ — SUBLEVEL 9. | **NARRATOR:** Break out. Take the proof. Let the world see who kneeled. |
+| 1:24 | Cut to current intro cards. | *(in-game text unchanged)* |
 
 ---
 
-## Chapter-transition cutscenes ([PROPOSED] shot lists)
+## (b) Chapter-transition cutscenes (20–40 s)
 
-No cutscenes in this build. Shot lists only. Narrator = Hourward **[PROPOSED]**. Pro does not smile.
+Each one: shot list, narrator and/or Pro, on-screen FX. Pro does not smile.
 
-### After intro → Lab
+### After Lab → Yard (≈28 s)
+1. SEED files copy. Signatures stamp. FX: cyan scanlines.
+2. Yard gate. Empty cells. **NARRATOR:** Test subjects were held here before him. None walked out.
+3. Flash: younger Pro on a forum thread, then a stolen scrap leaving a server. **NARRATOR:** They never had his design. They had his curiosity, copied badly.
+4. Drain grate. Water down. **PRO:** Yard first. Then under.
 
-1. Black. Hourward: "Sublevel 9. The suit is already on him."
-2. Close: stolen armor seals. No smile.
-3. Servers: PROJECT SEED.
-4. Cut to lab wing. Warden silhouette.
+### After Yard → Drains (≈30 s)
+1. DONOR stamped on a stack of logs. Names. Dates.
+2. Flash: Brotherhood chest-chips glow once, then dark. Men searching a road. **NARRATOR:** His brothers are looking. They will not arrive in time.
+3. Coolant tunnel. Red armor in the dark. Twin cannons: one fires, one lifts.
+4. **PRO:** My suit. Their paint.
 
-### Lab → Yard
-
-1. SEED files copy. Signatures freeze on screen.
-2. Yard gate. Empty cells. "None walked out."
-3. Drain grate. Water down.
-
-### Yard → Drains
-
-1. DONOR stamped on a stack of logs.
-2. Coolant tunnel. Red armor in the dark.
-3. Twin cannons: one fires, one lifts.
-
-### Drains → Factory
-
+### After Drains → Factory (≈26 s)
 1. Hatch opens under the assembly line.
-2. Chip soldiers and red troopers on the belt.
-3. Red keycard in a cage of light.
+2. Chip soldiers and red troopers on the belt. FX: sparks, conveyor hum.
+3. Flash: brother’s porch. EMP. Suit seals. **NARRATOR:** They built the pulse from stolen brains. His armor shut down to live.
+4. **PRO:** They wanted the suit. They wanted me the same way.
 
-### Factory → Roof
+### After Factory → Roof (≈24 s)
+1. Line wrecked. Smoke.
+2. Roof. Gunship fuelling. Drones lift.
+3. **NARRATOR:** The master chip is leaving for the shrine. Faith is the flight plan.
+4. Helipad gate. Red keycard slot. **PRO:** Not before I take the log.
 
-1. Line wrecked.
-2. Roof: gunship fuelling.
-3. Drones lift. Helipad gate.
-
-### Roof → Relay
-
+### After Roof → Relay (≈32 s)
 1. Gunship gone. Flight log: not up. Down.
-2. Old catacombs. Bone vaults.
-3. Relay racks hum toward the altar.
+2. Flash: small town datacenter, people walking in smiling. **NARRATOR:** The towns stay quiet. The floors below do not.
+3. Old catacombs. Bone vaults. Relay racks hum toward the altar.
+4. **PRO:** Kill the signal. Then their offices.
 
-### Relay → Lobby
-
+### After Relay → Lobby (≈28 s)
 1. Relay burns. Last packet climbs.
-2. Pandemonium front office. Empty reception.
-3. Server room. Red keycard.
+2. Flash: PRO1 LED in low light, brighter as the room dims. Tissue beads of coolant. **NARRATOR:** His chip drank the dark and gave the light back. They wanted that miracle without the man.
+3. Pandemonium front office. Empty reception. Vending machines.
+4. **PRO:** Front door. Then the lift.
 
-### Lobby → Bullpen
-
+### After Lobby → Bullpen (≈22 s)
 1. Lift opens on cubicles.
-2. Guards already turning.
-3. Glass meeting rooms.
+2. Guards already turning. Glass meeting rooms.
+3. **NARRATOR:** The brotherhood is still outside the city. He is still alone.
+4. **PRO:** Clear the floor.
 
-### Bullpen → Executive
-
+### After Bullpen → Executive (≈30 s)
 1. Payroll. Donor ledgers. Chair with his name.
-2. Wood and marble. Boardroom.
-3. Warden at the lift. Does not leave his post.
+2. Flash: younger Pro and his first company commander, years back, a quiet oath. Chest chip implant, clinical, brief. **NARRATOR:** Brotherhood. Peak nerve. One purpose: stop rogue minds and rogue machines.
+3. Wood and marble. Boardroom.
+4. Warden at the lift. Does not leave his post. **PRO:** They voted on my brain. I vote back.
 
-### Executive → Shrine
-
+### After Executive → Shrine (≈34 s)
 1. Private lift drops past the catacombs.
-2. Marble. Altar. Throne.
-3. Minotaur seated. **[PROPOSED]** "Today will be your final fall!"
-
-### Shrine → Broadcast
-
-1. Avatar falls.
-2. Pirate card: LIVE · ALL CHANNELS.
-3. Canon ending lines, unchanged until Darcy approves a stronger cut.
-4. **[PROPOSED]** one smile, then black.
+2. Flash: cult recruit behind a curtain, Pandemonium handler. **NARRATOR:** The religion was a hire. The believers were already willing.
+3. Marble. Altar. Throne.
+4. AntiLegend seated. Ion shimmer at the horns. See boss intro below.
 
 ---
 
-## Flashbacks ([PROPOSED])
+## (c) Marble Shrine boss intro (≈25 s)
 
-Seven years earlier. Younger Sgt. Protagonist, same names, no smile. He draws the armor. Pandemonium watches. Cut back to Sublevel 9. Do not invent a betrayal scene until Darcy answers.
+Voice: deep, bass-heavy, robotic, demonic.
+
+1. Hall. Minions still. Throne. The Minotaur does not rise yet.
+2. **NARRATOR:** AntiLegend is no god. A lab-grown minotaur android. Programmed. Hungry.
+3. He stands. Space folds. **ION LEAP:** he is on the dais, then gone, then behind a column, then back on the throne-step. FX: violet ion tear, bass drop, marble dust.
+4. Close on the muzzle and horns. **ANTILEGEND:** Today will be your final fall!
+5. Fight. Exit stays sealed until he falls.
 
 ---
 
-## Approval checklist for Darcy
+## (d) Ending cutscene (≈45 s)
 
-- [ ] DNA / brain donor reason for prisoners
-- [ ] Light Desensitization Therapy as the bright-room theme
-- [ ] Narrator name and voice
-- [ ] Seven-year flashback
-- [ ] Smile only in the ending
-- [ ] Minotaur line: "Today will be your final fall!"
-- [ ] Enemy phrase list
-- [ ] Stronger ending additions
-- [ ] Chapter 10 after-line (currently empty in canon)
-- [ ] Cutscene shot lists
+1. AntiLegend falls. Ion leap dies mid-tear. Marble quiet.
+2. Pro walks out alone. Armor scarred. No smile.
+3. Outside: the Brotherhood waiting. Chest chips lit. They do not cheer.
+4. Pro sees them. **He smiles. Once.**
+5. **PRO:** You’re late.
+6. A brother: We came anyway.
+7. Cut to pirate card: LIVE · ALL CHANNELS · PIRATE SIGNAL.
+8. Current ending lines play, unchanged.
+9. Extra sting after the last card, for a later build: files cascade — SEED, DONOR logs, relay, shrine, cult payroll. **NARRATOR:** The religion was a product. Now the world has the receipt.
+10. Black. Title card. No second smile.
 
-Until those boxes are checked, the game keeps the current `intro.lines` and `ending.lines`.
+---
+
+## (e) Enemy, PA, and cult phrases
+
+Random barks. Cult lines sell the fake faith. PA sells the facility. Enemies sell the hunt.
+
+1. Give your brain to me in worship!
+2. Submit to DNA programming.
+3. Your scans already kneel.
+4. SEED grows from what you refuse to give.
+5. Donor. The file already has your name.
+6. AntiLegend counted your bones.
+7. The chip wants the rest of you.
+8. Hold still. The altar is patient.
+9. Your armor was a loan from the god.
+10. Brain first. Body after.
+11. Worship is a medical procedure.
+12. The Warden signed your exit in blood.
+13. Troopers wear your stolen work.
+14. The relay already sang your pattern.
+15. Kneel for the horned hour.
+16. No subject walked out. You will not either.
+17. Light is the treatment. Stay in it.
+18. The board voted. You are tissue.
+19. Master chip. Master skull.
+20. Catacombs keep what the labs finish.
+21. Protag. Taggs. Donor. Same man.
+22. Final fall starts with a prayer.
+23. **PA:** Light Desensitization Ward is in session. Remain in the brightness.
+24. **PA:** Donor transfer complete. Praise the work.
+25. **CULT:** Believe the research. The horned one sees you.
+26. **CULT:** Sacrifice is science. Science is love.
+
+---
+
+## Build note
+
+This file is the approved story. Cutscenes, narrator VO, enemy barks, and any intro/ending card edits wait for a later code pass.
