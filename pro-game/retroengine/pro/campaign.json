@@ -1,7 +1,7 @@
 {
   "id": "pro",
   "name": "PRO",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "saveKey": "retroengine.pro.campaign.v2",
   "legacySaveKeys": [
     "retroengine.pro.campaign.v1"
@@ -4738,19 +4738,25 @@
     {
       "slug": "marble-shrine",
       "lighting": {
-        "ambient": 0.3,
-        "ambientColor": "#cdb8aa",
-        "ground": 0.2,
+        "lab": false,
+        "preset": "clean",
+        "ambient": 0.28,
+        "ambientColor": "#c4b0a2",
+        "ground": 0.18,
         "bounce": 0,
-        "sun": 2.0,
+        "sun": 1.2,
         "sunColor": "#ffd2b4",
         "sky": "bloodsky",
-        "exposure": 0.95,
-        "fixtures": 1.6,
-        "fog": 1.3,
+        "exposure": 0.86,
+        "lowExposure": 0.86,
+        "body": 0.62,
+        "bodyRange": 1.15,
+        "fixtures": 1.1,
+        "fog": 1.55,
         "fogLift": 0,
         "fogTint": "#3a1410",
         "fogTintK": 0.9,
+        "glow": 0.72,
         "_why": "2.0 r2: the shrine read as flat white. Its map is a white-lab preset (bright near-white sky light from every side). Now: a blood-red overcast sky, a low warm ambient with a dark floor bounce, and one strong raking key light so columns, steps and walls get real light and shadow; the marble veins stay visible under a highlight roll-off.",
         "sunDir": [
           0.85,
@@ -4758,7 +4764,8 @@
           0.45
         ],
         "_why21": "2.1: Darcy: the white marble got way too bright as the lights came on near you. The strongest lab-preset fixtures reached about 5x (2.2 x 1.45 x 1.6) on near-white marble, which blew out to white, worst on phones where Auto quality drops the post stack. Now fixtureMax 2.4 caps only the brightest fixtures (dimmer ones, the body light, exposure and the colour grade are unchanged from 2.0), so the hall is not darker anywhere.",
-        "fixtureMax": 2.4
+        "_why22": "2.2: still a white-out, worst on phones. The map sky is still 'lab', so the engine kept lab fill (hemi x1.85, sun 0.95, body light 0.55) even after the blood sky swap. lab:false turns that off. Lights, exposure and marble albedo come down so the hall reads as lit stone, including Low / Auto with no post stack (lowExposure).",
+        "fixtureMax": 1.65
       },
       "file": "marble-shrine.retro",
       "_floorRetex": "2.0 r2: the shrine floor was pale white marble that washed out under any light. It now uses DMB Tech 1's darker, heavily veined shrine stone (slab joints, blood-red veins); stained marble and the dark marble trims stay.",
@@ -4768,12 +4775,12 @@
       },
       "marbleTint": {
         "_why": "2.1: Darcy: changing the colour of the marble may fix it. The shrine marble gets this albedo multiplier on copies of the shared materials (so Catacomb Relay and other chapters do not change): marble_dark walls and trims, marble_veined columns, marble_stained hall floor (water cells too), marble_shrine floor slabs. With marbleRough 0.85 (matte copies, less pale sheen) this is the look Darcy approved on Dec 15 (t3r shots).",
-        "marble_dark": 0.34,
-        "marble_veined": 0.32,
-        "marble_stained": 0.20,
-        "marble_shrine": 0.75
+        "marble_dark": 0.30,
+        "marble_veined": 0.28,
+        "marble_stained": 0.18,
+        "marble_shrine": 0.60
       },
-      "marbleRough": 0.85,
+      "marbleRough": 0.9,
       "name": "10 · The Marble Shrine",
       "brief": "THE MARBLE SHRINE. The cult's altar. The minotaur on the throne is AntiLegend's avatar. Clear the minions and kill the beast. The exit stays sealed until it falls.",
       "goal": {
@@ -4815,13 +4822,13 @@
         "lift": "#1a0405",
         "sat": 0.95,
         "con": 1.16,
-        "gain": 0.9,
-        "vig": 0.62,
-        "th": 0.86,
-        "bloom": 0.3,
-        "liftK": 0.05,
-        "gam": 1.3,
-        "hi": 0.9
+        "gain": 0.88,
+        "vig": 0.58,
+        "th": 0.78,
+        "bloom": 0.22,
+        "liftK": 0.04,
+        "gam": 1.22,
+        "hi": 1.15
       }
     }
   ],
@@ -5341,7 +5348,7 @@
     "engine": [
       [
         "DMB Tech 1",
-        "engine 1.5.2"
+        "engine 1.5.3"
       ],
       [
         "RetroEngine",

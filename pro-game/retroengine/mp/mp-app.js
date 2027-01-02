@@ -11,9 +11,9 @@
  *   3. wss://dembysoftwaresystems.com/ws   on https
  *   4. otherwise, same host as the page, path /ws
  */
-import { mountLobby } from './lobby.js?v=2.1.1';   // 1.6.1: ?v= so phones fetch the new lobby
-import { attachMultiplayer } from './mp-dmbtech1.js?v=2.1.1';
-import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=2.1.1';   // miniature previews (1.6.1: thumbs resolve from this file)
+import { mountLobby } from './lobby.js?v=2.2.0';   // 1.6.1: ?v= so phones fetch the new lobby
+import { attachMultiplayer } from './mp-dmbtech1.js?v=2.2.0';
+import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=2.2.0';   // miniature previews (1.6.1: thumbs resolve from this file)
 
 const NAME_KEY = 'retroengine.playerName';
 
@@ -499,6 +499,7 @@ export function installMultiplayer(api) {
         const my = mp && mp.id;
         if (!h || !hit || !my || hit.targetId !== my) return;
         if (!canDamage()) return;          // countdown: no PvP damage yet
+        if (roomMode === 'coop') return;   // 2.2: co-op never applies a teammate hit, even if a stray packet arrives
         if (h.damagePlayer) h.damagePlayer(hit.dmg || 10, hit.x, hit.y);
       }
     });

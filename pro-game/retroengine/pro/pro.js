@@ -1,20 +1,22 @@
 // PRO — a standalone game built with DMB Tech 1 and RetroEngine (ten chapters, Lab -> Offices -> Marble Shrine -> broadcast).
-// 1.6.1: every local import carries ?v=2.1.1 so phones never mix a cached old module with new ones.
+// 1.6.1: every local import carries ?v=2.2.0 so phones never mix a cached old module with new ones.
 // This page only *hosts* DMB Tech 1: it loads the ten chapter maps, adds story cards between them,
 // seals each exit until that level's goal is met, and saves how far you got in localStorage.
-import { createRuntime } from '../dmbtech1.js?v=2.1.1';          // the DMB Tech 1 engine (same file the editor uses)
-import { mountPro } from './viewer.js?v=2.1.1';                  // Pro's turntable for the intro and ending cards
-import { sprayTitle } from './spray.js?v=2.1.1';                 // spray-paints the PRO title on the splash
-import { installJuice } from './juice.js?v=2.1.1';
-import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=2.1.1';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
-import { installMultiplayer } from '../mp/mp-app.js?v=2.1.1';         // 1.6.7: the lobby lives inside Pro, never the editor
-import { installFront, gradeOf } from './front.js?v=2.1.1';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
-import { installAtmos } from './atmos.js?v=2.1.1';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
+import { createRuntime } from '../dmbtech1.js?v=2.2.0';          // the DMB Tech 1 engine (same file the editor uses)
+import { mountPro } from './viewer.js?v=2.2.0';                  // Pro's turntable for the intro and ending cards
+import { sprayTitle } from './spray.js?v=2.2.0';                 // spray-paints the PRO title on the splash
+import { installJuice } from './juice.js?v=2.2.0';
+import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=2.2.0';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
+import { installMultiplayer } from '../mp/mp-app.js?v=2.2.0';         // 1.6.7: the lobby lives inside Pro, never the editor
+import { installFront, gradeOf } from './front.js?v=2.2.0';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
+import { installAtmos } from './atmos.js?v=2.2.0';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
+import { installDress } from './dress.js?v=2.2.0';                // 2.2: procedural posters, notices and resistance graffiti
 
 initInstall();                                           // 1.6.1: catch beforeinstallprompt early + register sw.js
 const RT = createRuntime();                              // one engine instance for the whole campaign
 const JUICE = installJuice(RT, { levels: () => (CFG ? CFG.levels : []) });   // modern-feel layer (pro/juice.js)
 const ATMOS = installAtmos(RT);                          // 2.1: alarms + searchlights (pro/atmos.js), driven by each chapter's "atmos" in campaign.json
+const DRESS = installDress();                            // 2.2: wall posters / graffiti, placed once per chapter
 // 2.1: Marble Shrine pale marble colour (campaign.json "marbleTint"). The wall/column materials are cached and shared
 // with other chapters (Catacomb Relay uses marble_dark walls), so the shrine gets tinted copies, never the shared ones.
 const MARBLE_TINTED = new WeakSet();
@@ -163,7 +165,7 @@ function startAt(index) {
     pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }],
     onMenu: id => { if (id === 'install') installClick(); },
     onQuit: () => { ATMOS.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
-    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); } if (ev === 'won') { ATMOS.stop(); levelDone(arg); } }  // 'won' fires when you step on an open exit pad
+    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slugOf(index)); } if (ev === 'won') { ATMOS.stop(); levelDone(arg); } }  // 'won' fires when you step on an open exit pad
   });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);   // Pro HUD + feel layer for this run
   writeSave({ level: index, done: false });                   // remember the chapter you are on
@@ -400,7 +402,7 @@ function startAtMp(index, extra) {
     onMenu: id => { if (id === 'install') installClick(); },
     onQuit: () => { ATMOS.stop(); JUICE.detach(); if (handle) { try { handle.destroy(); } catch (e) {} handle = null; } closeLobbyUi(); titleCard(); },
     onEvent: (ev, arg) => {
-      JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); } if (ev === 'won') { ATMOS.stop(); markCleared(index); }
+      JUICE.onEvent(ev, arg); if (ev === 'tick') { tintShrineMarble(handle); ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slugOf(index)); } if (ev === 'won') { ATMOS.stop(); markCleared(index); }
       // 2.0 r3: drive the room like the editor does. Pro never forwarded these, so the Ready countdown never reached FIGHT!,
       // poses only moved on the relay's own messages, and co-op kills / rockets / boss moves never reached the other players.
       if (!MP || !extra || !(extra.multiplayer || extra.coop)) return;

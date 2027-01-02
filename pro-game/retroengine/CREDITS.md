@@ -196,6 +196,10 @@ Original work (2.0): the Pandemonium Inc. front end (lit CSS set, film grain gen
 
 Original work (2.0, DMB Tech 1 1.5.0): the arm cannon's four mode icons, collar glow and reconfigure animation, the radial mode selector, the click/clack, EMP charge and discharge, .50 Cal, overheat and vent sounds (all synthesised in code), the new explosion layers (fireball sprite and spark textures drawn on a canvas, shockwave rings, debris, embers, scorch, light flash), the shrine's blood-overcast sky, enemy call-out barks (on-screen text with a synthesised radio blip) and the checkpoint system. No new third-party assets.
 
+## PRO 2.2: wall dressing
+
+Procedural posters, surveillance notices and resistance graffiti (`pro/dress.js`). Drawn on a canvas atlas at run time. No third-party image files. All slogans are fictional Pandemonium Inc. / in-world text. Floor paper scraps are the same procedural work.
+
 ## PRO 2.1: facility PA voice
 
 - "Warning. Intruder detected in the server room." and "Server room secure. Alarm reset." (pro/assets/vo/pa_intruder.mp3, pa_clear.mp3): generated with Piper TTS (MIT, https://github.com/rhasspy/piper), voice en_US "kristin" (medium), https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/kristin/medium. Its model card lists the dataset as LibriVox recordings, licence: public domain. Filtered (band-pass, light echo) to sound like a PA.

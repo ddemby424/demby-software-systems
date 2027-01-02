@@ -1,7 +1,7 @@
 {
   "_about": "Pro's live version check: the Download / Install App sheet fetches this file fresh (version.json?t=…, never cached) and compares it with the running build. Bump it with every release.",
-  "version": "2.1.1",
-  "engine": "1.5.2",
-  "date": "2027-01-01",
-  "notes": "Pro 2.1.1: multiplayer on Demby Software Systems with up to 8 players."
+  "version": "2.2.0",
+  "engine": "1.5.3",
+  "date": "2027-01-02",
+  "notes": "Pro 2.2.0: darker Marble Shrine, co-op respawn and no friendly fire, ranged AI, a sleeker look, and in-world posters."
 }

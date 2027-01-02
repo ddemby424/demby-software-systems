@@ -2,7 +2,7 @@
 // Art direction: Pandemonium Inc. corporate horror. Near-black, bone white, hazard amber, one blood-red accent.
 // Fonts (SIL OFL, self-hosted in assets/fonts): Big Shoulders Display for display type, IBM Plex Mono for text.
 // Everything here is plain DOM + CSS; the hero is the live 3D suit (viewer.js) standing in a lit CSS set.
-import { mountPro } from './viewer.js?v=2.1.1';
+import { mountPro } from './viewer.js?v=2.2.0';
 
 const ICON = {   // one consistent 24px line-icon set (2px stroke, square caps)
   play: '<path d="M7 4l12 8-12 8z"/>',
