@@ -1,0 +1,13 @@
+Quaternius Ultimate Modular Men / Women (CC0 1.0)
+https://quaternius.com/packs/ultimatemodularcharacters.html
+https://quaternius.com/packs/ultimatemodularwomen.html
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+GLB mirrors used for this build (CC0, same models):
+https://github.com/Papyszoo/CC0-Public-Domain-Models
+packs/quaternius-ultimatemodularcharacters (casual_2, worker)
+packs/quaternius-ultimatemodularwomen (casual, worker)
+
+Changes: clothing recoloured to hospital-gown fabric, shoes to paper slippers,
+unused clips dropped (kept Idle, Idle_Neutral, Walk), helper Icosphere removed.
+Runtime adds surgical mask, wristband, electrode patches, gown roughness cap, rim light.

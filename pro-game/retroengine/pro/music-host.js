@@ -2,7 +2,7 @@
    The player code lives at /pro/music/player.js so the standalone app and the game
    share one module and one IndexedDB. Game SFX stay on the engine; when Pro Music
    is playing we pause the engine soundtrack so the two decks do not fight. */
-const VER = '3.0.0-rc1';
+const VER = '3.0.0-rc2';
 const MUSIC = '../../music/';                                   // /pro/retroengine/pro/ -> /pro/music/
 
 function loadCss(href) {

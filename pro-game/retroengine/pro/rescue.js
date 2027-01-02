@@ -7,7 +7,7 @@
    as Light Desensitization Therapy wards: signage, clinical fixtures, a flavor line.
    Versus rooms skip this layer. Co-op syncs badge / unlock / free / lock on fx:r. */
 import * as THREE from 'three';
-import { makePrisoner, animatePrisoner, variantOf } from './prisoner.js?v=3.0.0-rc1';
+import { makePrisoner, animatePrisoner, variantOf, preloadPrisoners } from './prisoner.js?v=3.0.0-rc2';
 
 const LV_NAME = ['', 'STAFF', 'SECURITY', 'BOSS PRINT'];
 const USE_R = 2.35, BADGE_R = 0.55;                           // 3.0: glass cells sit a step back; USE still reaches the scanner
@@ -458,6 +458,7 @@ function tickWard(G) {
 export function installRescue(opts) {
   cfg = opts.cfg; saveApi = opts.save;
   mpSend = opts.sendFx || null;
+  preloadPrisoners();                                         // warm the four CC0 prisoner GLBs before the first cell
   if (opts.RT && opts.RT.PLAYER_MODELS && !opts.RT.PLAYER_MODELS.pro_bone) {
     opts.RT.PLAYER_MODELS.pro_bone = { id: 'pro_bone', name: 'Pro · Bone', src: 'pro/assets/pro_suit.glb', h: 1.38, tintColor: '#d8cbb0', suit: '#d8cbb0', suitMix: 0.62, thumb: 'pro/assets/thumbs/pro_white.webp', pro: true, license: 'Pro suit · DembySoftwareSystems' };
   }

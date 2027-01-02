@@ -4,6 +4,7 @@ const VER = 'pro-music-1';
 const SHELL = [
   './', 'index.html', 'app.js', 'player.js', 'music.css', 'manifest.webmanifest',
   'vendor/Tone.js', 'assets/icon-192.png', 'assets/icon-512.png',
+  'fonts/Orbitron-Variable.ttf', 'fonts/OFL-Orbitron.txt',
   '../retroengine/pro/assets/pro_splash.webp'
 ];
 self.addEventListener('install', e => {

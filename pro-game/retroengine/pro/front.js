@@ -2,7 +2,7 @@
 // Art direction: Pandemonium Inc. corporate horror. Near-black, bone white, hazard amber, one blood-red accent.
 // Fonts (SIL OFL, self-hosted in assets/fonts): Big Shoulders Display for display type, IBM Plex Mono for text.
 // Everything here is plain DOM + CSS; the hero is the live 3D suit (viewer.js) standing in a lit CSS set.
-import { mountPro } from './viewer.js?v=3.0.0-rc1';
+import { mountPro } from './viewer.js?v=3.0.0-rc2';
 
 const ICON = {   // one consistent 24px line-icon set (2px stroke, square caps)
   play: '<path d="M7 4l12 8-12 8z"/>',
@@ -140,6 +140,7 @@ export function installFront(o) {
     items.push(item('chapters', N(), 'Chapters', (s.cleared || []).length + ' / ' + L.length + ' cleared', 'grid'));
     items.push(item('mp', N(), 'Multiplayer', 'Co-op or versus · 1–8 players', 'users'));
     items.push(item('options', N(), 'Options', 'Difficulty · audio · controls · graphics', 'gear'));
+    items.push(item('scores', N(), 'High Scores', 'Best runs on this device', 'check'));
     if (s.done) items.push(item('ending', N(), 'The Broadcast', 'Replay the ending', 'film'));
     items.push(item('credits', N(), 'Credits', '', 'info'));
     show('main', `
@@ -161,6 +162,7 @@ export function installFront(o) {
       else if (g === 'chapters') chapters();
       else if (g === 'mp') { hide(); o.act.openMP(); }
       else if (g === 'options') options(main);
+      else if (g === 'scores') scores();
       else if (g === 'ending') o.act.ending();
       else if (g === 'credits') credits(main);
       else if (g === 'install') o.act.install();
@@ -318,6 +320,12 @@ export function installFront(o) {
           ${tog('bob', 'Head bob & screen shake')}
           ${rng('touchScale', 'Touch button size', 0.7, 1.4, 0.05, pct)}
           <div class="fr-opt col"><span>Touch layout</span>${seg('touchLayout', [['std', 'Standard'], ['lefty', 'Left-handed']])}</div>
+          <div class="fr-opt"><span>Gyro Aim<small>Off by default. Fine aim on top of touch look.</small></span><button class="fr-tog" data-gyro="on" role="switch" aria-checked="false"><i></i></button></div>
+          <div class="fr-opt"><span>Gyro sensitivity</span><input type="range" data-gyro="sens" min="0.2" max="2.5" step="0.05" value="1"><output>1.00×</output></div>
+          <div class="fr-opt"><span>Invert gyro Y</span><button class="fr-tog" data-gyro="invertY" role="switch" aria-checked="false"><i></i></button></div>
+          <div class="fr-opt"><span>Gyro only while firing</span><button class="fr-tog" data-gyro="fireOnly" role="switch" aria-checked="false"><i></i></button></div>
+          <div class="fr-opt"><span>Re-center gyro</span><button class="fr-btn" type="button" data-gyro="recenter">Re-center</button></div>
+          <p class="fr-note" data-gyro-note hidden>Gyro unavailable</p>
         </div>
         <div class="fr-grp"><h3>Graphics</h3>
           <div class="fr-opt col"><span>Quality<small>Auto picks for your device. Low = fastest, no post effects.</small></span>${seg('quality', [['auto', 'Auto'], ['low', 'Low'], ['high', 'High']])}</div>
@@ -334,6 +342,7 @@ export function installFront(o) {
     const fill = r => r.style.setProperty('--p', (100 * (r.value - r.min) / (r.max - r.min)).toFixed(1) + '%');
     panel.querySelectorAll('input[type=range]').forEach(fill);
     panel.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => {
+      if (r.dataset.gyro) return;                              // gyro sensitivity is saved separately
       fill(r);
       const k = r.dataset.k; S[k] = +r.value; RT.saveSettings();
       r.nextElementSibling.textContent = k === 'sens' ? (+r.value).toFixed(2) + '×' : pct(+r.value);
@@ -344,7 +353,66 @@ export function installFront(o) {
       b.classList.toggle('on', !!S[k]); b.setAttribute('aria-checked', String(!!S[k])); if (o.onSetting) o.onSetting(k, S[k]);
     }));
     on('[data-go=promusic]', () => { if (o.act && o.act.music) o.act.music(); });
+    bindGyroOptions();                                         // gyro controls do not use the engine settings object
     on('[data-back]', () => (back || main)());
+  }
+  function gyroPrefs() {                                       // read per-device gyro settings without loading the sensor module
+    try { return Object.assign({ on: false, sens: 1, invertY: false, fireOnly: false }, JSON.parse(localStorage.getItem('retroengine.pro.gyro.v1') || '{}')); }
+    catch (e) { return { on: false, sens: 1, invertY: false, fireOnly: false }; }
+  }
+  function saveGyroPrefs(p) {                                  // write per-device gyro settings
+    try { localStorage.setItem('retroengine.pro.gyro.v1', JSON.stringify(p)); } catch (e) {}
+  }
+  function bindGyroOptions() {                                 // wire the Options gyro controls
+    const p = gyroPrefs();                                     // current device settings; on stays false unless saved true
+    p.on = !!p.on;
+    const onBtn = panel.querySelector('[data-gyro=on]');
+    const sens = panel.querySelector('[data-gyro=sens]');
+    const inv = panel.querySelector('[data-gyro=invertY]');
+    const fire = panel.querySelector('[data-gyro=fireOnly]');
+    const note = panel.querySelector('[data-gyro-note]');
+    const paint = () => {                                      // reflect state on the toggles
+      if (onBtn) { onBtn.classList.toggle('on', !!p.on); onBtn.setAttribute('aria-checked', String(!!p.on)); }
+      if (inv) { inv.classList.toggle('on', !!p.invertY); inv.setAttribute('aria-checked', String(!!p.invertY)); }
+      if (fire) { fire.classList.toggle('on', !!p.fireOnly); fire.setAttribute('aria-checked', String(!!p.fireOnly)); }
+      if (sens) { sens.value = p.sens; sens.nextElementSibling.textContent = (+p.sens).toFixed(2) + '×'; }
+    };
+    paint();
+    if (onBtn) onBtn.addEventListener('click', async () => {   // toggle is the only way gyro starts
+      p.on = !p.on; saveGyroPrefs(p); paint();
+      try {
+        if (p.on && o.act && o.act.gyroEnable) {               // load the gyro module only now
+          const ok = await o.act.gyroEnable();
+          if (!ok) { p.on = false; saveGyroPrefs(p); paint(); if (note) note.hidden = false; }
+        } else if (!p.on && o.act && o.act.gyroOff) o.act.gyroOff(''); // turning off is quiet; empty note is hidden below
+        if (!p.on && note) note.hidden = true;
+        if (!p.on) { const n = document.getElementById('gyro-note'); if (n) n.hidden = true; }
+      } catch (e) { p.on = false; saveGyroPrefs(p); paint(); if (note) { note.hidden = false; note.textContent = 'Gyro unavailable'; } }
+    });
+    if (sens) sens.addEventListener('input', () => { p.sens = +sens.value; saveGyroPrefs(p); paint(); if (window.PRO_GYRO && window.PRO_GYRO.set) try { window.PRO_GYRO.set({ sens: p.sens }); } catch (e) {} });
+    if (inv) inv.addEventListener('click', () => { p.invertY = !p.invertY; saveGyroPrefs(p); paint(); try { if (window.PRO_GYRO && window.PRO_GYRO.set) window.PRO_GYRO.set({ invertY: p.invertY }); } catch (e) {} });
+    if (fire) fire.addEventListener('click', () => { p.fireOnly = !p.fireOnly; saveGyroPrefs(p); paint(); try { if (window.PRO_GYRO && window.PRO_GYRO.set) window.PRO_GYRO.set({ fireOnly: p.fireOnly }); } catch (e) {} });
+    const rc = panel.querySelector('[data-gyro=recenter]');
+    if (rc) rc.addEventListener('click', () => { try { if (window.PRO_GYRO && window.PRO_GYRO.recenter) window.PRO_GYRO.recenter(); } catch (e) {} });
+  }
+  function scores() {                                          // High Scores screen
+    const api = o.act && o.act.scores && o.act.scores();       // local score book
+    const slot = (o.act && o.act.slot) ? o.act.slot() : 0;     // active save slot
+    const data = api ? api.table(slot) : { slot: {}, top: [] };
+    const s = data.slot || {};
+    const rows = (data.top || []).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${(r.score || 0).toLocaleString()}</td><td>${esc(r.date || '')}</td><td class="vio">${esc(r.difficulty || '')}</td></tr>`).join('') || '<tr><td colspan="5">No scores yet.</td></tr>';
+    const ch = Object.keys(s.chapterScore || {}).map(k => `<tr><td>${esc(k)}</td><td>${(s.chapterScore[k] || 0).toLocaleString()}</td><td>${s.chapterTime && s.chapterTime[k] != null ? fmtT(s.chapterTime[k]) : '—'}</td><td>${s.prisoners && s.prisoners[k] != null ? s.prisoners[k] : '—'}</td></tr>`).join('') || '<tr><td colspan="4">No chapter records on this slot.</td></tr>';
+    show('scores', `
+      <div class="fr-head">${kicker('LOCAL RECORDS')}<h2>High Scores</h2><p class="fr-sub">Saved on this device only.</p></div>
+      <div class="fr-scores">
+        <h3>Top 10</h3>
+        <table><thead><tr><th>#</th><th>Name</th><th>Score</th><th>Date</th><th>Difficulty</th></tr></thead><tbody>${rows}</tbody></table>
+        <h3>Slot ${slot + 1}</h3>
+        <p>Best campaign score: <b>${(s.campaign || 0).toLocaleString()}</b></p>
+        <table><thead><tr><th>Chapter</th><th>Best score</th><th>Best time</th><th>Prisoners</th></tr></thead><tbody>${ch}</tbody></table>
+      </div>
+      <div class="fr-row">${backBtn()}</div>`, { wide: true, hero: false });
+    on('[data-back]', () => main());
   }
 
   /* ---------- ACCESS TERMINAL (2.4 secret codes + the old chapter skip codes; no hints, no codes on screen) ---------- */
@@ -398,8 +466,16 @@ export function installFront(o) {
       </div>
       ${r.after ? `<p class="fr-brief">${esc(String(r.after).replace(/^"|"$/g, ''))}</p>` : ''}
       ${r.nextName ? `<div class="fr-obj"><b>NEXT · ${esc(clean(r.nextName).toUpperCase())}</b><span>${esc(String(r.nextBrief || '').replace(/^"|"$/g, '').split('. ').slice(0, 2).join('. '))}${/\.$/.test(r.nextBrief || '') ? '' : '.'}</span></div>` : ''}
+      ${r.high ? `<div class="fr-hi"><b>NEW HIGH SCORE</b><label>Name <input id="fr-hi-name" maxlength="12" minlength="3" placeholder="ABC" autocomplete="off"></label><button class="fr-btn pri" type="button" data-hi>Save</button><small>3–12 characters</small></div>` : ''}
       <div class="fr-row"><button class="fr-btn pri" data-go="next" autofocus>${ico('cont')}${r.nextName ? 'Continue' : 'Finish'}</button><button class="fr-btn ghost" data-go="title">${ico('back')}Quit to title</button></div>`, { hero: false });
     setTimeout(() => { const st = panel.querySelector('.fr-stamp'); if (st) { st.classList.add('hit'); sfx.stamp(); } }, 420);
+    on('[data-hi]', () => {                                    // save initials on this device
+      const inp = panel.querySelector('#fr-hi-name');
+      const name = inp ? inp.value.trim() : '';
+      if (name.length < 3 || name.length > 12) { if (inp) inp.focus(); return; }
+      if (r.scores && r.high) r.scores.addTop({ name, score: r.high.score, difficulty: r.high.difficulty, kind: r.high.kind });
+      const box = panel.querySelector('.fr-hi'); if (box) box.innerHTML = '<b>NEW HIGH SCORE</b><span>Saved on this device.</span>';
+    });
     on('[data-go=next]', () => { hide(); r.onNext(); });
     on('[data-go=title]', () => { r.onTitle(); });
     window.PRO_RESULTS = Object.assign({}, r, { grade: g });           // test hook
@@ -407,12 +483,20 @@ export function installFront(o) {
   }
 
   /* ---------- ENDING + CREDITS ---------- */
-  function ending(e, stats, after) {
+  function ending(e, stats, after, high) {
     show('ending', `
       <div class="fr-head">${kicker(e.kicker, true)}<h2 class="fr-big red">${esc(e.title)}</h2></div>
       <div class="fr-cast">${(e.lines || []).map((t, i) => `<p style="animation-delay:${0.4 + i * 1.1}s">${esc(t)}</p>`).join('')}</div>
       ${stats ? `<dl class="fr-stats inline">${stats.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+      ${high ? `<div class="fr-hi"><b>NEW HIGH SCORE</b><label>Name <input id="fr-hi-name" maxlength="12" minlength="3" placeholder="ABC" autocomplete="off"></label><button class="fr-btn pri" type="button" data-hi>Save</button><small>3–12 characters</small></div>` : ''}
       <div class="fr-row"><button class="fr-btn pri" data-go="credits" autofocus>${ico('film')}Roll credits</button><button class="fr-btn ghost" data-go="title">${ico('back')}Title</button></div>`, { red: true });
+    on('[data-hi]', () => {
+      const inp = panel.querySelector('#fr-hi-name');
+      const name = inp ? inp.value.trim() : '';
+      if (!high || name.length < 3 || name.length > 12) { if (inp) inp.focus(); return; }
+      if (high.scores) high.scores.addTop({ name, score: high.score, difficulty: high.difficulty, kind: 'campaign' });
+      const box = panel.querySelector('.fr-hi'); if (box) box.innerHTML = '<b>NEW HIGH SCORE</b><span>Saved on this device.</span>';
+    });
     on('[data-go=credits]', () => credits(after || main, true));
     on('[data-go=title]', () => (after || main)());
   }
@@ -435,5 +519,5 @@ export function installFront(o) {
     on('[data-back]', () => (back || main)());
   }
 
-  return { main, chapters, brief, options, codes, results, ending, credits, hide, slots, sfx, get screen() { return screen; }, root };
+  return { main, chapters, brief, options, codes, results, ending, credits, scores, hide, slots, sfx, get screen() { return screen; }, root };
 }

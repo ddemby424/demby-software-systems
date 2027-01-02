@@ -1,5 +1,22 @@
 # Changelog
 
+## Pro 3.0.0-rc2 (2027-01-02): rigged prisoners and a sci-fi Pro Music deck
+
+Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
+
+Pro **3.0.0-rc2** on DMB Tech 1 **1.5.4**. Polish round on the rc1 branch. Maps, collision, 8-player co-op / deathmatch, save slots, rescues, cell locking and the map legend stay in place.
+
+- **Prisoners.** Quaternius Ultimate Modular Men / Women (CC0) replace the procedural block figures. Four variants (two male, two female). Hospital-gown fabric, surgical masks, wristband IDs, paper slippers, electrode patches. Idle / Walk clips plus cower, pace, bang, follow and escape. Matte materials, capped emissive, fresnel rim so bright labs do not wash them out.
+- **Phone legend.** On small screens the legend starts collapsed and sits above the touch controls so it does not cover the cell.
+- **Pro Music.** Shared deck redesign: glass panels, radial analyser visualizer, spinning disc, rotary knobs, EQ curve, PRO BASS surge toggle, SVG transport, playlist drag-reorder and drop zone, Orbitron (OFL). Overlay pauses the visualizer when closed.
+- **Suit and cannon.** Existing meshes only. Dark gunmetal (metalness 0.8, roughness 0.35), cyan and violet seam trim, cyan sergeant chevrons. Cannon barrel lights pulse and shift colour by mode (Pulse cyan, Rockets orange, EMP violet, .50 cal white). First-person arm is closed with a dark bore and wrist cap, double-sided, and drawn after the world so walls do not cut through it.
+- **Ion Wave Burst.** Charge meter fills in 90 s; kills add 2%, boss hits add 4%. Q, gamepad button 3, or the WAVE touch button. Lasts 10 s at 2x damage and 4x radius, with a small splash on Pulse and .50 cal. Numbers are in campaign.json `ionWave`.
+- **Emergency Ion Wave Shield.** Separate meter fills in 60 s. C (E is USE, F is the flashlight), gamepad button 2, or the SHIELD touch button. Restores 15% max health and adds a 15% shield layer that absorbs damage first and decays after 15 s unused.
+- **Ion powers in multiplayer.** Each player has their own meters. Co-op syncs the burst and shield FX. Deathmatch leaves both powers off. Meters reset at chapter start and are not saved.
+- **Gyro Aim.** Off by default. Options can turn it on for touch devices. The gyro module loads only then, and a missing or bad sensor turns it off with a "Gyro unavailable" note. Touch look keeps working.
+- **High Scores.** Local bests per save slot and a Top 10 with a name prompt. No online leaderboard.
+- **Cache-busting:** ?v=3.0.0-rc2, pro-files-3.0.0-rc2, version.json 3.0.0-rc2.
+
 ## Pro 3.0.0-rc1 (2027-01-02): map legend, rebuilt prisoners, lockable cells, Pro Music
 
 Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.

@@ -224,7 +224,7 @@ export function installJuice(RT, opts) {
   function doDash() { if (H && H.dash && H.dash()) { st.dashes++; return true; } return false; }
   function onKey(e) {
     if (e.repeat || !H || H.state !== 'playing') return;
-    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') { sfx.init(); doDash(); }   // Shift still runs while held
+    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { sfx.init(); doDash(); }   // 3.0 rc2: Q is Ion Wave Burst, so dash stays on Shift and the DASH button
   }
   function onGesture() { sfx.init(); }
 

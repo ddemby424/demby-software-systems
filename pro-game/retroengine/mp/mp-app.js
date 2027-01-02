@@ -11,9 +11,9 @@
  *   3. wss://dembysoftwaresystems.com/ws   on https
  *   4. otherwise, same host as the page, path /ws
  */
-import { mountLobby } from './lobby.js?v=3.0.0-rc1';   // 1.6.1: ?v= so phones fetch the new lobby
-import { attachMultiplayer } from './mp-dmbtech1.js?v=3.0.0-rc1';
-import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=3.0.0-rc1';   // miniature previews (1.6.1: thumbs resolve from this file)
+import { mountLobby } from './lobby.js?v=3.0.0-rc2';   // 1.6.1: ?v= so phones fetch the new lobby
+import { attachMultiplayer } from './mp-dmbtech1.js?v=3.0.0-rc2';
+import { makeAvatarPicker, thumbFor } from './avatar-picker.js?v=3.0.0-rc2';   // miniature previews (1.6.1: thumbs resolve from this file)
 
 const NAME_KEY = 'retroengine.playerName';
 
@@ -473,6 +473,7 @@ export function installMultiplayer(api) {
         const h = api.getPlayHandle && api.getPlayHandle();
         if (fx && fx.t === 'e') { if (roomMode === 'coop' && h && h.coopHit) h.coopHit(fx.i, fx.dmg); return; }   // 1.6.3: partner's hit on a shared enemy
         if (fx && fx.t === 'r') { if (roomMode === 'coop' && window.PRO_RESCUE_API) window.PRO_RESCUE_API.remote(fx); return; }   // 2.4: co-op prisoner rescue
+        if (fx && (fx.t === 'ionb' || fx.t === 'ions')) { if (window.PRO_ION) window.PRO_ION.remote(fx); return; }   // 3.0 rc2: teammate ion burst / shield FX only
         if (h && h.remoteFx) { try { h.remoteFx(fx); } catch (e) { console.warn('remoteFx', e); } }
       },
       onShot: function (shot) {

@@ -14,14 +14,8 @@
 <link rel="stylesheet" href="music.css">
 </head>
 <body class="pm-app">
-<!-- Idle screen: game art + a quiet ad for RetroEngine Pro. The player mounts on top after Start. -->
-<div class="pm-idle" id="idle">
-  <img src="../retroengine/pro/assets/pro_splash.webp" alt="Sgt. Protagonist">
-  <h1>PRO MUSIC</h1>
-  <p>The RetroEngine Pro soundtrack, your own tracks, a 10-band EQ and PRO BASS. Files stay in this browser.</p>
-  <button type="button" class="pm-go" id="start">Open player</button>
-  <p><span>Powered by RetroEngine Pro</span> · <a href="/pro/" style="color:#4fe8ff">Play RetroEngine Pro</a></p>
-</div>
+<!-- Boot is the deck's own PRO MUSIC sting. A hidden start button still unlocks audio on first tap. -->
+<button type="button" id="start" hidden>Open player</button>
 <script src="vendor/Tone.js"></script>
 <script src="player.js"></script>
 <script src="app.js"></script>

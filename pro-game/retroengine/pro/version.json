@@ -1,7 +1,7 @@
 {
   "_about": "Pro's live version check: the Download / Install App sheet fetches this file fresh (version.json?t=…, never cached) and compares it with the running build. Bump it with every release.",
-  "version": "3.0.0-rc1",
+  "version": "3.0.0-rc2",
   "engine": "1.5.4",
   "date": "2027-01-02",
-  "notes": "Pro 3.0.0-rc1: map legend, rebuilt prisoners and lockable glass cells, Light Desensitization Therapy wards, and Pro Music."
+  "notes": "Pro 3.0.0-rc2: rigged CC0 prisoners, sci-fi Pro Music, gunmetal suit, closed cannon arm, Ion Wave Burst, and Emergency Ion Wave Shield."
 }

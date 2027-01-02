@@ -17,20 +17,19 @@
   ];
 
   async function boot() {
-    const idle = document.getElementById('idle');
     const start = document.getElementById('start');
-    start.addEventListener('click', async () => {
-      start.disabled = true; start.textContent = 'Starting…';
+    async function openDeck() {
       try {
-        const api = await createProMusic({ mode: 'app', tracks: TRACKS, toneSrc: 'vendor/Tone.js', root: document.body });
-        idle.style.display = 'none';
+        const api = await createProMusic({ mode: 'app', tracks: TRACKS, toneSrc: 'vendor/Tone.js', root: document.body, art: '../retroengine/pro/assets/pro_splash.webp' });
         api.open();
         window.PRO_MUSIC_READY = true;
       } catch (e) {
-        start.disabled = false; start.textContent = 'Open player';
         alert('Pro Music could not start: ' + e.message);
       }
-    });
+    }
+    // First tap unlocks audio on phones; desktop can open at once.
+    start.addEventListener('click', openDeck);
+    openDeck();
   }
 
   if ('serviceWorker' in navigator) {

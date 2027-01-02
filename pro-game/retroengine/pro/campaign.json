@@ -1,7 +1,7 @@
 {
   "id": "pro",
   "name": "PRO",
-  "version": "3.0.0-rc1",
+  "version": "3.0.0-rc2",
   "saveKey": "retroengine.pro.campaign.v2",
   "legacySaveKeys": [
     "retroengine.pro.campaign.v1"
@@ -92,6 +92,28 @@
       "ddrone": false,
       "drone": false
     }
+  },
+  "_ionWave": "3.0 rc2: Ion Wave Burst and Emergency Ion Wave Shield. Times are seconds, bonuses are fractions of a full meter (0.02 = 2%). Burst lasts 10 s at 2x damage and 4x radius. Shield restores 15% max health and adds a 15% shield layer. Meters reset every chapter and are not saved. Deathmatch leaves both powers off.",
+  "ionWave": {
+    "burstChargeSec": 90,
+    "burstKillBonus": 0.02,
+    "burstBossHitBonus": 0.04,
+    "burstDuration": 10,
+    "burstDamageMul": 2,
+    "burstRadiusMul": 4,
+    "burstSplashRad": 0.55,
+    "burstSplashDmg": 8,
+    "shieldChargeSec": 60,
+    "shieldHealFrac": 0.15,
+    "shieldFrac": 0.15,
+    "shieldHoldSec": 15,
+    "shieldDecaySec": 2.5,
+    "maxHealth": 100,
+    "burstKey": "KeyQ",
+    "shieldKey": "KeyC",
+    "burstPad": 3,
+    "shieldPad": 2,
+    "deathmatch": false
   },
   "_tactics": "2.0 r2: smarter enemies (DMB Tech 1 1.5.0 opts.tactics). Soldiers duck into cover after firing and peek out, pair up to flank, lob a frag at a player who stays in one spot (Easy 9 s / Normal 6 s / Hard 4.5 s; then 16 / 10 / 7 s before the next), fall back once when under 30% health, and shout call-outs. Drones strafe fast. A heavy hit (28% of an enemy's health, 30+) staggers it back a step and cancels its shot. The frag lands where you stood after about 1 s and goes off 1.5 s later: 24 damage on Normal (times the chapter's damage ramp), scaled by difficulty.",
   "tactics": {

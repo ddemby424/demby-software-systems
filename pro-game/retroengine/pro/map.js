@@ -10,6 +10,8 @@ import * as THREE from 'three';
 const KEY = 'pro.map.legend';                                 // remembered per device
 let legendOn = true;
 try { legendOn = localStorage.getItem(KEY) !== '0'; } catch (e) {}
+// small screens: start collapsed so the legend never covers a cell
+try { if (window.matchMedia && matchMedia('(max-width: 640px)').matches && localStorage.getItem(KEY) == null) legendOn = false; } catch (e) {}
 
 let panel = null, btn = null, handle = null, seen = new Set();
 

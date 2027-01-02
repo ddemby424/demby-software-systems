@@ -1,26 +1,63 @@
 // PRO — a standalone game built with DMB Tech 1 and RetroEngine (ten chapters, Lab -> Offices -> Marble Shrine -> broadcast).
-// 1.6.1: every local import carries ?v=3.0.0-rc1 so phones never mix a cached old module with new ones.
+// 1.6.1: every local import carries ?v=3.0.0-rc2 so phones never mix a cached old module with new ones.
 // This page only *hosts* DMB Tech 1: it loads the ten chapter maps, adds story cards between them,
 // seals each exit until that level's goal is met, and saves how far you got in localStorage.
-import { createRuntime } from '../dmbtech1.js?v=3.0.0-rc1';          // the DMB Tech 1 engine (same file the editor uses)
-import { mountPro } from './viewer.js?v=3.0.0-rc1';                  // Pro's turntable for the intro and ending cards
-import { sprayTitle } from './spray.js?v=3.0.0-rc1';                 // spray-paints the PRO title on the splash
-import { installJuice } from './juice.js?v=3.0.0-rc1';
-import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=3.0.0-rc1';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
-import { installMultiplayer } from '../mp/mp-app.js?v=3.0.0-rc1';         // 1.6.7: the lobby lives inside Pro, never the editor
-import { installFront, gradeOf } from './front.js?v=3.0.0-rc1';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
-import { installAtmos } from './atmos.js?v=3.0.0-rc1';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
-import { installDress } from './dress.js?v=3.0.0-rc1';                // 2.2: procedural posters, notices and resistance graffiti
-import { installLook } from './look.js?v=3.0.0-rc1';                  // 2.3: PBR maps, PMREM env, High shadows, light shafts
-import { installKit } from './kit.js?v=3.0.0-rc1';                    // 2.3: instanced trim, pipes, vents, visual crates
-import { installImpact } from './impact.js?v=3.0.0-rc1';              // 2.3: material debris, dust, fading holes (client-side only)
-import { migrateLegacy, activeIndex, setActive, listSlots, readSlot, writeSlot, deleteSlot, captureRun, thumbFromCanvas } from './saves.js?v=3.0.0-rc1';
-import { installRescue } from './rescue.js?v=3.0.0-rc1';              // 2.4: medical prisoners, biometric cells, required rescues
-import { installMap } from './map.js?v=3.0.0-rc1';                    // 3.0: map markers + legend
-import { installMusicHost } from './music-host.js?v=3.0.0-rc1';       // 3.0: shared Pro Music overlay
+import { createRuntime } from '../dmbtech1.js?v=3.0.0-rc2';          // the DMB Tech 1 engine (same file the editor uses)
+import { mountPro } from './viewer.js?v=3.0.0-rc2';                  // Pro's turntable for the intro and ending cards
+import { sprayTitle } from './spray.js?v=3.0.0-rc2';                 // spray-paints the PRO title on the splash
+import { installJuice } from './juice.js?v=3.0.0-rc2';
+import { initInstall, onInstallChange, isInstalled, canPrompt, installSteps, promptInstall, offlineStatus, checkLatest, updateNow, APP_VERSION } from './install.js?v=3.0.0-rc2';   // 1.6.1: Play Online / Install App               // 1.6.0: hitmarkers, dash, streaks, orbs, Pro HUD, Web Audio SFX
+import { installMultiplayer } from '../mp/mp-app.js?v=3.0.0-rc2';         // 1.6.7: the lobby lives inside Pro, never the editor
+import { installFront, gradeOf } from './front.js?v=3.0.0-rc2';          // 2.0: Pro's own front end (title, menus, briefings, results, credits)
+import { installAtmos } from './atmos.js?v=3.0.0-rc2';                // 2.1: server-room alarms (red beacon + PA voice) and outdoor searchlights
+import { installDress } from './dress.js?v=3.0.0-rc2';                // 2.2: procedural posters, notices and resistance graffiti
+import { installLook } from './look.js?v=3.0.0-rc2';                  // 2.3: PBR maps, PMREM env, High shadows, light shafts
+import { installKit } from './kit.js?v=3.0.0-rc2';                    // 2.3: instanced trim, pipes, vents, visual crates
+import { installImpact } from './impact.js?v=3.0.0-rc2';              // 2.3: material debris, dust, fading holes (client-side only)
+import { migrateLegacy, activeIndex, setActive, listSlots, readSlot, writeSlot, deleteSlot, captureRun, thumbFromCanvas } from './saves.js?v=3.0.0-rc2';
+import { installRescue } from './rescue.js?v=3.0.0-rc2';              // 2.4: medical prisoners, biometric cells, required rescues
+import { installMap } from './map.js?v=3.0.0-rc2';                    // 3.0: map markers + legend
+import { installMusicHost } from './music-host.js?v=3.0.0-rc2';       // 3.0: shared Pro Music overlay
+import { dressCannon, pulseCannon } from './suit.js?v=3.0.0-rc2';     // 3.0 rc2: gunmetal cannon, closed FPS shell, mode pulse
+import { installIon } from './ion.js?v=3.0.0-rc2';                   // 3.0 rc2: Ion Wave Burst and Emergency Ion Wave Shield
+import { installScores } from './scores.js?v=3.0.0-rc2';             // 3.0 rc2: local high scores, no online table
 
 initInstall();                                           // 1.6.1: catch beforeinstallprompt early + register sw.js
 const RT = createRuntime();                              // one engine instance for the whole campaign
+const ION = installIon(RT);                              // 3.0 rc2: per-player ion meters; numbers come from campaign.json
+const SCORES = installScores();                          // 3.0 rc2: device-local high scores
+let GYRO = null;                                         // gyro module stays unloaded until the Options toggle is turned on
+function gyroNote(text) {                                // small note; never blocks play
+  try {
+    let n = document.getElementById('gyro-note');        // reuse one note
+    if (!n) { n = document.createElement('div'); n.id = 'gyro-note'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.textContent = text || 'Gyro unavailable';          // player-facing line
+    n.hidden = false;                                    // show
+    clearTimeout(gyroNote.t);                            // reset hide timer
+    gyroNote.t = setTimeout(() => { n.hidden = true; }, 4200); // then get out of the way
+  } catch (e) {}                                         // note failure is ignored
+}
+function gyroOff(why) {                                  // automatic shutdown
+  try { if (GYRO && GYRO.disable) GYRO.disable(); } catch (e) {}
+  GYRO = null;                                           // drop the module handle
+  if (why) gyroNote(why);                                // a manual off stays quiet; a failure shows Gyro unavailable
+}
+async function gyroEnable() {                            // dynamic import, only when the toggle turns on
+  try {
+    const mod = await import('./gyro.js?v=3.0.0-rc2');    // own module, not part of boot
+    GYRO = mod.installGyro({ onFail: gyroOff });         // setup is try/caught inside
+    const ok = await GYRO.enable();                      // permission + listeners
+    if (!ok) gyroOff('Gyro unavailable');                // enable already reported failure
+    return ok;
+  } catch (e) { gyroOff('Gyro unavailable'); return false; } // import or init failed
+}
+function gyroLook(dt) {                                  // engine callback; safe when gyro is off
+  try { return GYRO && GYRO.lookAdd ? GYRO.lookAdd(dt) : null; } catch (e) { gyroOff('Gyro unavailable'); return null; }
+}
+try {                                                    // restore a previous ON choice without blocking boot
+  const raw = JSON.parse(localStorage.getItem('retroengine.pro.gyro.v1') || '{}');
+  if (raw && raw.on) gyroEnable();                       // still OFF unless the player turned it on before
+} catch (e) {}
 const JUICE = installJuice(RT, { levels: () => (CFG ? CFG.levels : []) });   // modern-feel layer (pro/juice.js)
 const ATMOS = installAtmos(RT);                          // 2.1: alarms + searchlights (pro/atmos.js), driven by each chapter's "atmos" in campaign.json
 const DRESS = installDress();                            // 2.2: wall posters / graffiti, placed once per chapter
@@ -177,6 +214,18 @@ function visualTick(index, arg) {
   ATMOS.tick(handle, atmosOf, arg); DRESS.tick(handle, slug); IMPACT.tick(handle, arg);
   if (RESCUE) RESCUE.tick(handle);
   MAP.tick(handle);
+  dressViewCannon(handle);
+  ION.tick(typeof arg === 'number' ? arg : 0.016);            // 3.0 rc2: charge meters, burst countdown, shield decay
+}
+function dressViewCannon(h) {
+  const meshes = h && h.weaponMeshes; if (!meshes) return;
+  const wm = meshes[1] || meshes.find(m => m && m.userData && m.userData.glb);
+  if (!wm || !wm.userData.glb) return;
+  dressCannon(RT.THREE, wm.userData.glb);
+  if (wm.userData.glb.userData.glowMats) wm.userData.glowMats = wm.userData.glb.userData.glowMats;
+  const G = h.game; if (!G) return;
+  const mode = (h.cannon && h.cannon.index) ? ['pulse', 'rockets', 'emp', 'cal50'][h.cannon.index()] : 'pulse';
+  pulseCannon(wm.userData.glb, mode || 'pulse', (G.recoil || 0) > 0.15, G.time || 0);
 }
 function persistRun() {
   if (!handle || !handle.game) return;
@@ -213,13 +262,15 @@ function startAt(index, resume) {
     pauseExtras: [{ id: 'install', label: isInstalled() ? 'App installed · offline status' : 'Download / Install App' }, { id: 'promusic', label: 'Pro Music' }],
     onMenu: id => { if (id === 'install') installClick(); if (id === 'promusic' && MUSIC) MUSIC.open(); },
     onQuit: () => { persistRun(); ATMOS.stop(); MAP.stop(); if (handle) { JUICE.detach(); handle.destroy(); handle = null; } titleCard(); },
-    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev); if (ev === 'tick') visualTick(index, arg); if (ev === 'checkpoint') persistRun(); if (ev === 'won') { ATMOS.stop(); persistRun(); levelDone(arg); } },  // 'won' fires when you step on an open exit pad
-    suitUnlocks: (loadSave().unlocks || [])
+    onEvent: (ev, arg) => { trackRun(ev); JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev); if (ev === 'hit') ION.onHit(arg); if (ev === 'tick') visualTick(index, arg); if (ev === 'checkpoint') persistRun(); if (ev === 'won') { ATMOS.stop(); persistRun(); levelDone(arg); } },  // 'won' fires when you step on an open exit pad
+    suitUnlocks: (loadSave().unlocks || []),
+    lookAdd: gyroLook                                          // 3.0 rc2: gyro fine aim, or nothing if gyro is off
   });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);   // Pro HUD + feel layer for this run
   IMPACT.bind(handle, LOOK.tier(handle) === 'lo');
   if (RESCUE) RESCUE.bind(handle, { saved: loadSave() });
   MAP.bind(handle);
+  ION.bind(handle, host.querySelector('.dfg-root') || host, { cfg: CFG.ionWave, versus: false }); // meters reset; nothing about them is saved
   writeSave({ level: index, done: false });                   // remember the chapter you are on
   if (resume && resume.checkpoint && handle.checkpoint && handle.checkpoint.restore) {
     try { handle.checkpoint.restore(resume.checkpoint); handle.begin(); } catch (e) {}
@@ -243,13 +294,15 @@ function levelDone(i) {
   const RANK = { S: 5, A: 4, B: 3, C: 2, D: 1 };
   const best = prev && RANK[prev] >= RANK[g.letter] ? prev : g.letter;
   markCleared(i); writeSave({ grades: { [slug]: best } });
+  const hi = SCORES.recordChapter(activeIndex(), slug, { score: r.score, time: r.time, prisoners: r.prisonersN }); // local bests for this slot
+  const high = (hi.newScore || hi.qualifiesTop) ? { score: r.score, kind: 'chapter', difficulty: RT.S.difficulty || 'normal' } : null; // prompt only on a new best or a Top 10 place
   if (next >= LEVELS.length) {                                  // the Minotaur is dead: results, then the broadcast and the credits
     writeSave({ level: i, done: true });
-    return FRONT.results(Object.assign(r, { best, onNext: () => endingCard(), onTitle: quitToTitle }));
+    return FRONT.results(Object.assign(r, { best, high, scores: SCORES, onNext: () => endingCard(), onTitle: quitToTitle }));
   }
   writeSave({ level: next, done: false });                    // a reload now resumes at the next chapter
   const nx = CFG.levels[next];
-  FRONT.results(Object.assign(r, { best, nextName: nx.name, nextBrief: nx.brief, onTitle: quitToTitle, onNext: () => {
+  FRONT.results(Object.assign(r, { best, high, scores: SCORES, nextName: nx.name, nextBrief: nx.brief, onTitle: quitToTitle, onNext: () => {
     const b = host.querySelector('[data-a="next"]');         // the engine's own "Next level" button keeps your guns and ammo
     if (b) b.click(); else startAt(next);                    // fallback: open the next map fresh
   } }));
@@ -262,7 +315,8 @@ function endingCard() {
   const letters = Object.values(g), rank = { S: 5, A: 4, B: 3, C: 2, D: 1 };
   const avg = letters.length ? letters.reduce((a, l) => a + (rank[l] || 1), 0) / letters.length : 0;
   const overall = avg >= 4.5 ? 'S' : avg >= 3.5 ? 'A' : avg >= 2.5 ? 'B' : avg >= 1.5 ? 'C' : letters.length ? 'D' : '—';
-  FRONT.ending(CFG.ending, [['Chapters', (s.cleared || []).length + ' / ' + CFG.levels.length], ['Campaign grade', overall], ['Difficulty', (RT.S.difficulty || 'normal').toUpperCase()]], titleCard);
+  const camp = SCORES.recordCampaign(activeIndex(), s.score || 0); // best full-campaign score for this slot
+  FRONT.ending(CFG.ending, [['Chapters', (s.cleared || []).length + ' / ' + CFG.levels.length], ['Campaign grade', overall], ['Difficulty', (RT.S.difficulty || 'normal').toUpperCase()], ['Score', String(s.score || 0)]], titleCard, (camp.newCampaign || camp.qualifiesTop) ? { score: s.score || 0, kind: 'campaign', difficulty: RT.S.difficulty || 'normal', scores: SCORES } : null);
 }
 function titleCard() {
   closeLobbyUi(); hideCard();
@@ -468,7 +522,7 @@ function startAtMp(index, extra) {
   const lv = CFG.levels[index] || {};
   if (RESCUE) RESCUE.prepare({ saved: loadSave(), coop: !!(extra && extra.coop), versus: !!(extra && extra.multiplayer && !extra.coop) });
   handle = RT.play(host, project, Object.assign({
-    level: index, assetBase: '../', gameName: 'Pro', exitGate, ringShots: true, offHand: 1,
+    level: index, assetBase: '../', gameName: 'Pro', exitGate, ringShots: true, offHand: 1, lookAdd: gyroLook,
     musicNote: "Darcy D. Demby's tracks © DembySoftwareSystems, used in Pro with permission. Other tracks: CC0 or CC BY 4.0 (Kevin MacLeod, Shane Ivers, cinameng, Tsorthan Grove); see CREDITS.",
     musicShuffle: true, quitLabel: 'Quit to Title', lively: true,
     pack: CFG.pack || { inventory: false, regen: false },
@@ -481,7 +535,7 @@ function startAtMp(index, extra) {
     onMenu: id => { if (id === 'install') installClick(); if (id === 'promusic' && MUSIC) MUSIC.open(); },
     onQuit: () => { ATMOS.stop(); MAP.stop(); JUICE.detach(); if (handle) { try { handle.destroy(); } catch (e) {} handle = null; } closeLobbyUi(); titleCard(); },
     onEvent: (ev, arg) => {
-      JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev); if (ev === 'tick') visualTick(index, arg); if (ev === 'won') { ATMOS.stop(); markCleared(index); }
+      JUICE.onEvent(ev, arg); IMPACT.event(ev, arg, handle); if (RESCUE) RESCUE.event(ev, arg, handle); if (MUSIC) MUSIC.onEvent(ev);       if (ev === 'hit') ION.onHit(arg); if (ev === 'tick') visualTick(index, arg); if (ev === 'won') { ATMOS.stop(); markCleared(index); }
       // 2.0 r3: drive the room like the editor does. Pro never forwarded these, so the Ready countdown never reached FIGHT!,
       // poses only moved on the relay's own messages, and co-op kills / rockets / boss moves never reached the other players.
       if (!MP || !extra || !(extra.multiplayer || extra.coop)) return;
@@ -493,6 +547,9 @@ function startAtMp(index, extra) {
   writeSave({ mp: { slug: slugOf(index), mode: extra && extra.coop ? 'coop' : (extra && extra.multiplayer ? 'pvp' : (loadSave().mp || {}).mode) }, farthest: index });
   JUICE.attach(handle, host.querySelector('.dfg-root') || host);
   MAP.bind(handle);
+  const versus = !!(extra && extra.multiplayer && !extra.coop); // deathmatch
+  ION.bind(handle, host.querySelector('.dfg-root') || host, { cfg: CFG.ionWave, versus: versus && !(CFG.ionWave && CFG.ionWave.deathmatch) }); // co-op on, deathmatch off
+  ION.setSend(fx => { const s = MP && MP.session; if (s && s.mp && s.mp.sendFx) s.mp.sendFx(fx); }); // teammates see burst and shield FX
   if (RESCUE) {
     RESCUE.bind(handle, { saved: loadSave(), coop: !!(extra && extra.coop), versus: !!(extra && extra.multiplayer && !extra.coop) });
     RESCUE.setSend(fx => { const s = MP && MP.session; if (s && s.mp && s.mp.sendFx) s.mp.sendFx(fx); });
@@ -590,7 +647,7 @@ function splashReady() {                                      // everything load
 }
 async function boot() {
   try {
-    CFG = await (await fetch('campaign.json?v=3.0.0-rc1', { cache: 'no-store' })).json();
+    CFG = await (await fetch('campaign.json?v=3.0.0-rc2', { cache: 'no-store' })).json();
     dropOldSaves();                                           // 1.6.1: forget the pre-1.6.1 save (wrong chapter index)
     registerProEnemies();                                     // 1.6.0: troopers + Dystopia drones, Pro's runtime only
     RESCUE = installRescue({ RT, cfg: CFG, save: { load: () => loadSave(), write: s => writeSave(s) } });
@@ -606,7 +663,7 @@ async function boot() {
         },
         remove: i => { deleteSlot(i); if (activeIndex() === i) writeSave({ level: 0, done: false, cleared: [], farthest: 0 }); }
       },
-      act: { deploy: i => { const s = loadSave(); startAt(i, s.checkpoint && indexOfSlug((s.checkpoint && CFG.levels[s.checkpoint.index] && slugOf(s.checkpoint.index)) || '') === i ? s : null); }, openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard, music: () => MUSIC && MUSIC.open(),
+      act: { deploy: i => { const s = loadSave(); startAt(i, s.checkpoint && indexOfSlug((s.checkpoint && CFG.levels[s.checkpoint.index] && slugOf(s.checkpoint.index)) || '') === i ? s : null); }, openMP: openMultiplayer, install: installClick, trySkip, preview: () => { location.href = 'preview.html'; }, ending: endingCard, music: () => MUSIC && MUSIC.open(), scores: () => SCORES, slot: () => activeIndex(), gyroEnable, gyroOff, gyroNote,
         secretList: () => Object.keys(SECRET_CODES).map(k => ({ effect: SECRET_CODES[k].effect, label: SECRET_CODES[k].label })),
         setSecret: (effect, on) => applySecret(effect, on) } });
     document.body.classList.toggle('lefty', RT.S.touchLayout === 'lefty');
@@ -649,6 +706,6 @@ async function boot() {
 }
 // Test hook for the automated checks (the game never reads it).
 window.PRO_SPLASH = { spray, viewer: splashViewer };          // test hook: spray progress + charge level
-window.PRO_UI = { get front() { return FRONT; }, main: () => FRONT.main(), chapters: () => FRONT.chapters(), options: () => FRONT.options(), brief: i => FRONT.brief(i), codes: () => FRONT.codes(), ending: () => endingCard(), credits: () => FRONT.credits(), run: RUN };
+window.PRO_UI = { get front() { return FRONT; }, main: () => FRONT.main(), chapters: () => FRONT.chapters(), options: () => FRONT.options(), brief: i => FRONT.brief(i), codes: () => FRONT.codes(), ending: () => endingCard(), credits: () => FRONT.credits(), scores: () => FRONT.scores(), results: r => FRONT.results(r), run: RUN };
 window.PRO_CAMPAIGN = { installClick, levelDone, endingCard, installSheet, closeSheet, openMultiplayer, canPrompt, juice: JUICE, get handle() { return handle; }, get cfg() { return CFG; }, get levels() { return LEVELS; }, loadSave: () => loadSave(), startAt, startAtMp, titleCard, exitGate, trySkip, get mp() { return MP; }, get rescue() { return RESCUE; }, get map() { return MAP; }, get music() { return MUSIC; } };
 boot();
