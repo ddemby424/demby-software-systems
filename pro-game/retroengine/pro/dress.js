@@ -1,13 +1,14 @@
-/* dress.js — Pro 2.2 wall dressing (Pro's page only).
-   Procedural posters, surveillance notices and resistance graffiti, drawn on one small canvas atlas.
+/* dress.js — Pro 2.2 wall dressing, richer in 2.3 (Pro's page only).
+   Procedural posters, surveillance notices and resistance graffiti, drawn on one canvas atlas.
+   2.3 paints a figure, a stamp and a torn edge so the sheets read as printed propaganda, not captions.
    Nothing is downloaded. Every slogan is fictional Pandemonium Inc. / in-world resistance text:
    no real politicians, parties or brands.
    Placement is seeded by the chapter slug so co-op clients see the same walls.
    Phone budget: one atlas, MeshBasic planes, no extra lights. Low quality draws fewer decals. */
 import * as THREE from 'three';
 
-const ATLAS = 512;                                               // one 512 atlas, 4x4 cells of 128 px
-const CELL = 128;
+const ATLAS = 1024;                                              // 2.3: one 1024 atlas, 4x4 cells of 256 px
+const CELL = 256;
 
 // Fictional in-world copy. Keep it short so it stays readable on a phone.
 const ART = [
@@ -42,15 +43,29 @@ function atlasTexture() {
     const col = i % 4, row = (i / 4) | 0, ox = col * CELL, oy = row * CELL;
     x.save(); x.beginPath(); x.rect(ox, oy, CELL, CELL); x.clip();
     if (a.kind !== 'graffiti') {
-      x.fillStyle = a.bg; x.fillRect(ox + 6, oy + 8, CELL - 12, CELL - 16);
-      x.strokeStyle = a.fg; x.globalAlpha = 0.7; x.lineWidth = 3; x.strokeRect(ox + 10, oy + 12, CELL - 20, CELL - 24); x.globalAlpha = 1;
+      x.fillStyle = a.bg; x.fillRect(ox + 10, oy + 12, CELL - 20, CELL - 24);
+      x.strokeStyle = a.fg; x.globalAlpha = 0.75; x.lineWidth = 5; x.strokeRect(ox + 16, oy + 18, CELL - 32, CELL - 36); x.globalAlpha = 1;
+      // printed figure: a faceless bust under a watching eye, so the sheet reads as propaganda
+      x.fillStyle = a.fg; x.globalAlpha = 0.22;
+      x.beginPath(); x.arc(ox + CELL / 2, oy + 78, 22, 0, 6.3); x.fill();
+      x.fillRect(ox + CELL / 2 - 28, oy + 100, 56, 36);
+      x.globalAlpha = 0.85; x.beginPath(); x.ellipse(ox + CELL / 2, oy + 52, 16, 8, 0, 0, 6.3); x.stroke();
+      x.beginPath(); x.arc(ox + CELL / 2, oy + 52, 3.5, 0, 6.3); x.fill();
+      x.globalAlpha = 1;
+      x.fillStyle = a.fg; x.globalAlpha = 0.18; x.fillRect(ox + 18, oy + CELL - 48, CELL - 36, 18); x.globalAlpha = 1;
+    } else {
+      // spray bloom behind the letters
+      x.fillStyle = a.fg; x.globalAlpha = 0.12;
+      x.beginPath(); x.ellipse(ox + CELL / 2, oy + CELL / 2, 90, 48, -0.3, 0, 6.3); x.fill();
+      x.globalAlpha = 1;
     }
     x.fillStyle = a.fg; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = (a.kind === 'graffiti' ? '700 28px sans-serif' : '800 18px sans-serif');
-    x.fillText(a.title, ox + CELL / 2, oy + (a.sub ? 52 : 64), CELL - 20);
-    if (a.sub) { x.font = '600 12px sans-serif'; x.globalAlpha = 0.9; x.fillText(a.sub, ox + CELL / 2, oy + 82, CELL - 22); x.globalAlpha = 1; }
+    x.font = (a.kind === 'graffiti' ? '700 42px sans-serif' : '800 28px sans-serif');
+    x.fillText(a.title, ox + CELL / 2, oy + (a.kind === 'graffiti' ? (a.sub ? 112 : 128) : (a.sub ? 168 : 188)), CELL - 36);
+    if (a.sub) { x.font = '600 18px sans-serif'; x.globalAlpha = 0.92; x.fillText(a.sub, ox + CELL / 2, oy + (a.kind === 'graffiti' ? 156 : 200), CELL - 40); x.globalAlpha = 1; }
+    if (a.kind === 'notice') { x.strokeStyle = '#8a1010'; x.lineWidth = 4; x.globalAlpha = 0.7; x.strokeRect(ox + 150, oy + 28, 78, 28); x.fillStyle = '#8a1010'; x.font = '800 14px sans-serif'; x.fillText('FILED', ox + 189, oy + 43); x.globalAlpha = 1; }
     // cheap wear so the print sits in the world
-    for (let k = 0; k < 18; k++) { x.fillStyle = 'rgba(0,0,0,' + (0.04 + (k % 5) * 0.02) + ')'; x.fillRect(ox + (k * 17) % CELL, oy + (k * 29) % CELL, 8, 2); }
+    for (let k = 0; k < 28; k++) { x.fillStyle = 'rgba(0,0,0,' + (0.04 + (k % 5) * 0.02) + ')'; x.fillRect(ox + (k * 17) % CELL, oy + (k * 29) % CELL, 14, 3); }
     x.restore();
   });
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 2; t.needsUpdate = true;

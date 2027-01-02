@@ -1,7 +1,7 @@
 {
   "id": "pro",
   "name": "PRO",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "saveKey": "retroengine.pro.campaign.v2",
   "legacySaveKeys": [
     "retroengine.pro.campaign.v1"
@@ -1076,12 +1076,20 @@
         "_why": "2.0 r3: was too dark to read (76% of the frame near black). More ambient and fixture light, thinner fog and a gentler shadow curve: still candle-lit, but walls, floor and enemies read.",
         "fogTint": "#1a0c08",
         "fogTintK": 0.45,
-        "ambient": 2.3,
-        "bounce": 0.14,
-        "fixtures": 1.9,
-        "fixtureRange": 1.55,
-        "exposure": 1.24,
-        "fog": 0.6
+        "ambient": 1.15,
+        "bounce": 0.08,
+        "fixtures": 1.05,
+        "fixtureRange": 1.25,
+        "exposure": 0.74,
+        "fog": 0.6,
+        "marbleCap": true,
+        "marbleExposure": 0.74,
+        "marbleAmbient": 0.82,
+        "marbleFixtures": 0.92,
+        "fixtureMax": 1.15,
+        "lowExposure": 0.80,
+        "marbleLowExposure": 0.62,
+        "_why23": "2.3: Catacomb Relay floors are marble_stained / marble_veined. The 2.0 r3 brightness boost (ambient 2.3, exposure 1.24) blew that stone out on phones. Caps apply on every quality tier, including Auto with no post stack."
       },
       "_atmos": "2.1: server-room alarm (red beacon, siren, PA voice) . See pro/atmos.js.",
       "atmos": {
@@ -4717,12 +4725,18 @@
         "ambient": 0.58,
         "bounce": 0.06,
         "sun": 0.8,
-        "exposure": 0.9,
-        "fixtures": 0.85,
+        "exposure": 0.78,
+        "fixtures": 0.8,
         "fixtureRange": 1.0,
         "fog": 0.9,
         "fogLift": 0.04,
-        "_why": "1.6.6: office floors cancel most of the campaign brightness boost so carpet and dark panels read, and the rooms stay a bit grimy."
+        "marbleCap": true,
+        "marbleExposure": 0.70,
+        "marbleLowExposure": 0.62,
+        "fixtureMax": 1.15,
+        "lowExposure": 0.80,
+        "_why": "1.6.6: office floors cancel most of the campaign brightness boost so carpet and dark panels read, and the rooms stay a bit grimy.",
+        "_why23": "2.3: the Executive Floor has marble walls. Same marble light cap as the shrine and the relay, on every quality tier."
       },
       "grade": {
         "_mood": "warm executive wood",
@@ -4740,19 +4754,25 @@
       "lighting": {
         "lab": false,
         "preset": "clean",
-        "ambient": 0.28,
+        "ambient": 0.85,
         "ambientColor": "#c4b0a2",
-        "ground": 0.18,
+        "ground": 0.28,
         "bounce": 0,
-        "sun": 1.2,
+        "sun": 2.40,
         "sunColor": "#ffd2b4",
         "sky": "bloodsky",
-        "exposure": 0.86,
-        "lowExposure": 0.86,
-        "body": 0.62,
+        "exposure": 0.84,
+        "lowExposure": 0.78,
+        "marbleCap": true,
+        "marbleExposure": 0.82,
+        "marbleLowExposure": 0.62,
+        "marbleAmbient": 1.05,
+        "marbleSun": 0.72,
+        "marbleFixtures": 0.90,
+        "body": 0.70,
         "bodyRange": 1.15,
         "fixtures": 1.1,
-        "fog": 1.55,
+        "fog": 1.02,
         "fogLift": 0,
         "fogTint": "#3a1410",
         "fogTintK": 0.9,
@@ -4765,7 +4785,7 @@
         ],
         "_why21": "2.1: Darcy: the white marble got way too bright as the lights came on near you. The strongest lab-preset fixtures reached about 5x (2.2 x 1.45 x 1.6) on near-white marble, which blew out to white, worst on phones where Auto quality drops the post stack. Now fixtureMax 2.4 caps only the brightest fixtures (dimmer ones, the body light, exposure and the colour grade are unchanged from 2.0), so the hall is not darker anywhere.",
         "_why22": "2.2: still a white-out, worst on phones. The map sky is still 'lab', so the engine kept lab fill (hemi x1.85, sun 0.95, body light 0.55) even after the blood sky swap. lab:false turns that off. Lights, exposure and marble albedo come down so the hall reads as lit stone, including Low / Auto with no post stack (lowExposure).",
-        "fixtureMax": 1.65
+        "fixtureMax": 1.10
       },
       "file": "marble-shrine.retro",
       "_floorRetex": "2.0 r2: the shrine floor was pale white marble that washed out under any light. It now uses DMB Tech 1's darker, heavily veined shrine stone (slab joints, blood-red veins); stained marble and the dark marble trims stay.",
@@ -4774,11 +4794,11 @@
         "marble_veined": "marble_shrine"
       },
       "marbleTint": {
-        "_why": "2.1: Darcy: changing the colour of the marble may fix it. The shrine marble gets this albedo multiplier on copies of the shared materials (so Catacomb Relay and other chapters do not change): marble_dark walls and trims, marble_veined columns, marble_stained hall floor (water cells too), marble_shrine floor slabs. With marbleRough 0.85 (matte copies, less pale sheen) this is the look Darcy approved on Dec 15 (t3r shots).",
-        "marble_dark": 0.30,
-        "marble_veined": 0.28,
-        "marble_stained": 0.18,
-        "marble_shrine": 0.60
+        "_why": "2.3: the shared marble albedo is already mid-grey veined stone, so the shrine no longer multiplies it down (those 2.1 multipliers crushed High to black). Roughness stays matte.",
+        "marble_dark": 1.0,
+        "marble_veined": 1.0,
+        "marble_stained": 1.0,
+        "marble_shrine": 1.0
       },
       "marbleRough": 0.9,
       "name": "10 · The Marble Shrine",
@@ -4825,7 +4845,7 @@
         "gain": 0.88,
         "vig": 0.58,
         "th": 0.78,
-        "bloom": 0.22,
+        "bloom": 0.08,
         "liftK": 0.04,
         "gam": 1.22,
         "hi": 1.15
@@ -5348,7 +5368,7 @@
     "engine": [
       [
         "DMB Tech 1",
-        "engine 1.5.3"
+        "engine 1.5.4"
       ],
       [
         "RetroEngine",

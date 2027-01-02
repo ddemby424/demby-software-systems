@@ -1,5 +1,21 @@
 # Changelog
 
+## Pro 2.3.0 (2027-01-02): modern visual rebuild, impact debris, three save slots
+
+Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.
+
+Pro **2.3.0** on DMB Tech 1 **1.5.4**. Maps, collision, co-op and the 8-player server are unchanged.
+
+- **PBR materials.** CC0 ambientCG sets (concrete, brick, rusted metal, steel, marble, tile, asphalt, wood) with colour, normal, roughness and, on High, AO. WebP with mips. Low / phone Auto load 256 colour+normal; High loads 1024. Each chapter lazy-loads only the families its walls and floors use. Painted signs, hazard stripes, doors and water stay procedural so the facility still reads as Pandemonium Inc.
+- **Lighting.** PMREM environment (canvas on Low / Auto, Poly Haven Machine Shop 02 HDRI on High), ACES kept, High-only sun shadows, cheap additive light shafts, existing bloom / wall AO / per-chapter fog.
+- **Wall kit.** Instanced trim, pipes, cables, vents and visual crates. Nothing is solid, so corridors and pathing stay as drawn.
+- **Posters.** The 2.2 atlas is redrawn at 1024 with a printed figure, stamp and spray bloom. Fictional slogans only.
+- **Impact feedback.** Client-side only: material debris (concrete chunks, metal sparks, marble shards, wood splinters), dust, fading bullet holes / scorch, blast shake. Visual crates can be knocked. Caps drop on Low / phone Auto. Relay traffic is unchanged.
+- **Save slots.** New Game and Continue pick one of three slots. Each stores chapter, cleared list, latest checkpoint, score, ammo, keys, difficulty and suit colour, and shows chapter, play time, date and a small thumbnail. The old single save moves into Slot 1. Overwrite and delete ask first.
+- **Marble brightness, every marble map.** The shrine, Catacomb Relay and Executive Floor all use marble. The stone albedo is now mid-grey veined marble, not near-white. Exposure, ambient, sun, body light and fixtures are capped on every quality tier. Marble materials clamp their own output, so a phone Auto path that drops the post stack still cannot clip to white. When Auto sheds the post stack, the tighter Low exposure cap is applied again. Bloom and grade gain are capped on marble chapters. The service worker registers as `sw.js?v=2.3.0` with `updateViaCache: 'none'`, campaign.json is fetched with the version, and a newer version.json forces an update reload so an installed app does not keep an old copy.
+- **Download budget.** 2.2 first load was code + maps + models (no photo textures). 2.3 adds about 40 KB of Low maps for the Lab, about 0.3 MB at Medium, and about 2.9 MB of High maps plus a 1.7 MB HDRI only on High. Phone Auto never fetches the HDRI.
+- **Cache-busting:** ?v=2.3.0 on every local import, pro-files-2.3.0 service worker (pre-caches look.js, kit.js, impact.js, saves.js), pro/version.json 2.3.0 / DMB Tech 1 1.5.4.
+
 ## Pro 2.2.0 (2027-01-02): shrine light, co-op respawn, no friendly fire, ranged AI, a sleeker hall
 
 Darcy D. Demby, Chief Software Architect, DembySoftwareSystems.

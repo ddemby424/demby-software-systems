@@ -1,7 +1,7 @@
 {
   "_about": "Pro's live version check: the Download / Install App sheet fetches this file fresh (version.json?t=…, never cached) and compares it with the running build. Bump it with every release.",
-  "version": "2.2.0",
-  "engine": "1.5.3",
+  "version": "2.3.0",
+  "engine": "1.5.4",
   "date": "2027-01-02",
-  "notes": "Pro 2.2.0: darker Marble Shrine, co-op respawn and no friendly fire, ranged AI, a sleeker look, and in-world posters."
+  "notes": "Pro 2.3.0: PBR materials, modern lighting, wall kit, richer posters, impact debris, three save slots, and mid-grey marble that stays readable on phones."
 }
